@@ -341,7 +341,7 @@ function fillCalendar() {
     E_Solar.innerText = `${operator.getSolarDay(moment).toString()}`;
     E_Lunar.innerText = `${operator.getLunarDay(moment).toString().slice(5)}`;
     E_Week.innerText = `${operator.getWeek(moment).toString()}`;
-    document.getElementById("Julian").innerText = `${dateToMJD(new Date())}`;
+    document.getElementById("Julian").innerText = `${dateToMJD(new Date())%1000}`;
     E_Phenology.innerText = operator.getPhenology(moment).toString();
     if (operator.getSolarTermDay(moment).dayIndex == 0) {
         E_TermDay.innerText = operator
@@ -372,6 +372,10 @@ function fillCalendar() {
         let eventDay;
         if (event.getType() == EventType.SOLAR_DAY || event.getType() == EventType.SOLAR_WEEK) {
             eventDay = event.getSolarDay(currentSolarYear);
+            if(!eventDay){
+                console.log("eventDay不可用");
+                console.log(event);
+            }
             if (eventDay.equals(currentSolarDay)) {
                 eventFestivals.push(event);
             }
@@ -619,3 +623,4 @@ function touchMoveCalendar(mode) {
     }
     fillCalendar();
 }
+

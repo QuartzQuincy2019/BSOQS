@@ -3,7 +3,6 @@ const THEMES = ["bright", "dark"];
 
 function changeTheme() {
     let href = E_ThemeController.getAttribute("href");
-    console.log(href);
     var currentTheme = "";
     E_ThemeController.classList.contains("ExternalCSSLink")
         ? (currentTheme = href.slice(14, -4))

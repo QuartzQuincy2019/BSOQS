@@ -37,11 +37,14 @@ const ROLES = {
 
 const POSTS_IN_ONE_PAGE = 5;// 每页显示的博客数量
 
+
+
 // 节日注册
-EventManager.update('中国人民警察节', Event.builder().solarDay(1, 10, 0).startYear(2021).build());
-EventManager.update('人日', Event.builder().lunarDay(1, 7, 0).build());
+/*
 EventManager.update('情人节', Event.builder().solarDay(2, 14, 0).startYear(270).build());
 EventManager.update('世界地球日', Event.builder().solarDay(4, 22, 0).startYear(2009).build());
+EventManager.update('中国人民警察节', Event.builder().solarDay(1, 10, 0).startYear(2021).build());
+EventManager.update('人日', Event.builder().lunarDay(1, 7, 0).build());
 EventManager.update('世界读书日', Event.builder().solarDay(4, 23, 0).startYear(1996).build());
 EventManager.update('母亲节', Event.builder().solarWeek(5, 2, 0).startYear(1914).build());
 EventManager.update('父亲节', Event.builder().solarWeek(6, 3, 0).startYear(1910).build());
@@ -65,3 +68,4 @@ EventManager.update('圣诞节', Event.builder().solarDay(12, 25, 0).build());
 EventManager.update('下元节', Event.builder().lunarDay(10, 15, 0).build());
 EventManager.update('北方小年', Event.builder().lunarDay(12, 23, 0).build());
 EventManager.update('南方小年', Event.builder().lunarDay(12, 24, 0).build());
+*/

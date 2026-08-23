@@ -30,6 +30,21 @@ var blogs = [
     */
     {
         type: "blog",
+        id: "k111",
+        date: "2026-08-24",
+        edited: [""],
+        authors: [
+            { user: USERS.BLOG_OWNER, role: ROLES.FirstAuthor }
+        ],
+        title: "北半球秋季星空看点",
+        topics: ["秋季四边形", "飞马座"],
+        contents: [
+            "[“飞马当空，银河斜挂。”]",
+            "[%{TI}北半球秋季星空看点是v[{emphasis}秋季四边形]v，由s[毕宿二]s（仙女座α）]"
+        ],
+    },
+    {
+        type: "blog",
         id: "j110",
         date: "2026-07-25",
         edited: [""],
