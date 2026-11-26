@@ -16,6 +16,36 @@
     "blocks": 17
   },
   {
+    "file": "docs/samples/BaiGeZhiShi.v2.md",
+    "meta": {
+      "id": "BaiGeZhiShi",
+      "date": "2026-03-20",
+      "edited": [
+        "2026-03-21"
+      ],
+      "title": "Columbula's Poem 白鸽之诗",
+      "topics": [
+        "原神",
+        "挪德卡莱",
+        "拉丁语",
+        "空月之歌",
+        "HoYo-Mix"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 83
+  },
+  {
     "file": "docs/samples/BuZhuDongCi.v2.md",
     "meta": {
       "id": "BuZhuDongCi",

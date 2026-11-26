@@ -26,6 +26,7 @@ const files = {
   lading: path.join(root, 'docs/samples/LaDingYuFaYinYaoLing.v2.md'),
   buzhu: path.join(root, 'docs/samples/BuZhuDongCi.v2.md'),
   debug: path.join(root, 'docs/samples/Debug.v2.md'),
+  baige: path.join(root, 'docs/samples/BaiGeZhiShi.v2.md'),
 };
 
 function walk(node, fn) {
@@ -66,6 +67,7 @@ const ganying = parseDocument(fs.readFileSync(files.ganying, 'utf8'));
 const lading = parseDocument(fs.readFileSync(files.lading, 'utf8'));
 const buzhu = parseDocument(fs.readFileSync(files.buzhu, 'utf8'));
 const debug = parseDocument(fs.readFileSync(files.debug, 'utf8'));
+const baige = parseDocument(fs.readFileSync(files.baige, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -193,6 +195,18 @@ let debugRows = 0;
 walk(debug, n => { if (n.type === 'table') debugRows += n.rows.length; });
 assert.strictEqual(debugRows, 4);
 
+assert.strictEqual(baige.meta.id, 'BaiGeZhiShi');
+const baigeCounts = {};
+walk(baige, n => { if (n.type) baigeCounts[n.type] = (baigeCounts[n.type] || 0) + 1; });
+assert.strictEqual(baigeCounts.quote, 19);
+assert.strictEqual(baigeCounts.list, 2);
+assert.strictEqual(baigeCounts.hr, 18);
+assert.strictEqual(baigeCounts.em, 19);
+assert.strictEqual(baigeCounts.code, 16);
+let baigeItems = 0;
+walk(baige, n => { if (n.type === 'list') baigeItems += n.items.length; });
+assert.strictEqual(baigeItems, 10);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -211,6 +225,7 @@ const ganyingHtml = renderDocument(ganying);
 const ladingHtml = renderDocument(lading);
 const buzhuHtml = renderDocument(buzhu);
 const debugHtml = renderDocument(debug);
+const baigeHtml = renderDocument(baige);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -265,6 +280,9 @@ assert(debugHtml.includes('<td colspan="2" rowspan="2">'));
 assert(debugHtml.includes('<footer>— Socrates</footer>'));
 assert(debugHtml.includes('<li><ul><li>number</li><li>U780</li><li>f</li></ul></li>'));
 assert(debugHtml.includes('<p>456<q>I have a dream.</q>456</p>'));
+assert(baigeHtml.includes('<blockquote class="zigzag3d"><p>Columbina:<br>'));
+assert.strictEqual((baigeHtml.match(/<hr>/g) || []).length, 18);
+assert.strictEqual((baigeHtml.match(/<ol>/g) || []).length, 2);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -297,5 +315,6 @@ console.log('  GanYing: 1 cross container, 2 centered headings, 10 paragraphs, 1
 console.log('  LaDing: 12 paragraphs (10 outer + 2 quote), 2 quotes, 8 strong, 1 em');
 console.log('  BuZhuDongCi: 5 headings, 23 paragraphs, 5 lists/20 items, 5 quotes, 1 table');
 console.log('  Debug: 1 table/4 rows, 1 nested list, 1 quote+footer, 1 inline q');
+console.log('  BaiGe: 19 quotes, 18 hr, 2 lists/10 items, 19 em, 16 code');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

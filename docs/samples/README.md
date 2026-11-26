@@ -21,9 +21,10 @@
 - **LaDingYuFaYinYaoLing**：quote + 拉丁语重音 + 修正 v1 错误标签；
 - **BuZhuDongCi**：列表内嵌 quote、行内 q、无表头表格；
 - **Debug**：复杂合并表格、嵌套列表、footer、行内 q；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十八篇样本预览。
+- **BaiGeZhiShi**：19 个 quote、18 个分隔线、2 个讲解列表、大量斜体译文；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十九篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这十八篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这十九篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 

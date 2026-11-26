@@ -17,6 +17,37 @@
     "html": "<p class=\"TI\">关于博客页日历功能有以下几点说明：</p>\n<h1>即时显示</h1>\n<p class=\"TI\">日历功能包括黄历和时钟。黄历信息每隔<code>5</code>秒钟更新一次，时钟每隔<code>1</code>秒更新一次。</p>\n<p class=\"TI\">通过按快捷键<code>0</code>或点击按钮<code>Pause</code>可以暂停黄历的即时显示；在暂停状态下，按<code>0</code>或点击按钮<code>Now</code>可以恢复黄历的即时显示，同时黄历恢复显示当前时间的信息。</p>\n<h1>快捷键</h1>\n<p class=\"TI\">在暂停黄历即时显示的状态下，按键：</p>\n<ul><li><code>=</code> 下一时辰</li><li><code>-</code> 上一时辰</li><li><code>P</code> 下一日</li><li><code>O</code> 上一日</li><li><code>L</code> 下一月</li><li><code>K</code> 上一月</li><li><code>,</code> 下一年</li><li><code>M</code> 上一年</li><li><code>/</code> 下50年</li><li><code>.</code> 上50年</li></ul>\n<p class=\"TI\">或点击按钮：</p>\n<ul><li><code>+20Y/-20Y</code> 下20年/上20年</li><li><code>+Y/-Y</code> 下一年/上一年</li><li><code>+M/-M</code> 上一月/下一月</li><li><code>+D/-D</code> 上一日/下一日</li><li><code>+2H/-2H</code> 下一时辰/上一时辰</li></ul>\n<h1>响应式布局</h1>\n<p class=\"TI\">在较窄的(&lt;700像素)屏幕上将在顶部显示切换按钮。</p>\n<h1>历法问题</h1>\n<p class=\"TI\">格里高利历于1582年10月15日开始实行，在新历法中，1582年10月4日的下一天是10月15日，但是JavaScript的Date对象可以正常处理1582年10月4日和10月15日之间的日期。此外，在格里高利历施行之前，不存在“每400年置闰”的规则，但Date对象无视这一点。因此，为了与实际历法同步，BlogSpace的黄历功能依赖tyme.js库而非JavaScript的Date对象。</p>\n<blockquote><p>《三国志·魏书·少帝纪第四》</p>\n<p class=\"TI\">十二月，诏曰：“烈祖明皇帝以正月弃背天下，臣子永惟忌日之哀，其复用夏正；虽违先帝通三统之义，斯亦礼制所由变改也。又夏正於数为得天正，其以建寅之月为正始元年正月，以建丑月为后十二月。”</p></blockquote>\n<p class=\"TI\">故公元240年恢复，1月12日为十二月初一，之后BlogSpace的农历与实际历法相同。</p>\n<h1>算法库局限</h1>\n<p class=\"TI\">tyme.js所能支持计算的日期范围为<strong>公元2年3月3日</strong>（西汉平帝元始二年二月初一，<code>JD=1721850</code>）至<strong>公元9999年12月15日</strong>（己亥猪年十一月十六日，<code>JD=5373468</code>），因此BlogSpace的黄历功能也仅支持这一范围内的日期。</p>"
   },
   {
+    "file": "docs/samples/BaiGeZhiShi.v2.md",
+    "meta": {
+      "id": "BaiGeZhiShi",
+      "date": "2026-03-20",
+      "edited": [
+        "2026-03-21"
+      ],
+      "title": "Columbula's Poem 白鸽之诗",
+      "topics": [
+        "原神",
+        "挪德卡莱",
+        "拉丁语",
+        "空月之歌",
+        "HoYo-Mix"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 83,
+    "html": "<blockquote><p>Domina, O luna nostra, mitte lucem tuam.</p></blockquote>\n<p>呼格单数，叹+名呼格+形呼格，命令式单数+名宾格+形宾格</p>\n<p><em>主，我们的明月！降下你的光芒！</em></p>\n<hr>\n<blockquote class=\"zigzag3d\"><p>Columbina:<br> \"Quid tristes querimoniae, si non supplicio culpa reciditur?</p></blockquote>\n<p>副+形主格+名主格，连+副+名方式夺格+名主格+被动三单</p>\n<p><em>哥伦比娅：<br>“若罪不依法而诛，那么悲怨又有何益？</em></p>\n<hr>\n<blockquote class=\"zigzag3d\"><p>\"Sonitumne ferrorum audis?</p></blockquote>\n<p>名宾格附疑问助词+名属格+主动现在二单</p>\n<p><em>“你可听见兵戈之声？</em></p>\n<hr>\n<blockquote class=\"zigzag3d\"><p>\"Clamor gentium est ille, haud lamentum ergastuli.\"</p></blockquote>\n<p>名主格+名属格+现在三单+指代，副+名主格+名属格</p>\n<p><em>“这是苍生怒啸，绝非罪囚的悲吟！”</em></p>\n<hr>\n<blockquote><p>Caedes immanes, sopores necesse,</p></blockquote>\n<p>名主格+形主格，名主格+形(不可变格)</p>\n<p><em>血腥的屠戮，与命定的沉沦，</em></p>\n<hr>\n<blockquote><p>Non possent lucem et nostram spem necare.</p></blockquote>\n<p>副+主动现在三复+名宾格+连+形宾格+名宾格+不定式主动</p>\n<p><em>它们无法磨灭我们的光明和希望。</em></p>\n<hr>\n<blockquote><p>Vola, columbula nostra, vola!</p></blockquote>\n<p>命令式单数，名呼格+形呼格，命令式单数</p>\n<p><em>飞吧！我们的小鸽子！</em></p>\n<hr>\n<blockquote><p>Quom luce lunae.</p></blockquote>\n<p>连+名伴随夺格+名属格</p>\n<p><em>伴着月光</em></p>\n<hr>\n<blockquote><p>Vola, cara columbula, sine fine vola!</p></blockquote>\n<p>命令式单数，形呼格+名呼格，介+名夺格+命令式单数</p>\n<p><em>飞吧！亲爱的小鸽子！飞向无边天际。</em></p>\n<hr>\n<blockquote><p>Vola, cara columbula, ad sublunaria.</p></blockquote>\n<p>命令式单数，形呼格+介+名宾格</p>\n<p><em>飞吧！亲爱的小鸽子！直至月下人间。</em></p>\n<hr>\n<blockquote><p>Audite: fati campana sonat.</p></blockquote>\n<p>命令式复数，名属格+名主格+主动现在三单</p>\n<p><em>听：命运之铃，传来回响，</em></p>\n<hr>\n<blockquote><p>Aestus attulit spemque liberam.</p></blockquote>\n<p>名主格+主动完成三单+名宾格+连+名宾格</p>\n<p><em>海涛滚滚，送来希望。</em></p>\n<hr>\n<blockquote><p>Annorum mille mala, atra mala,</p></blockquote>\n<p><strong>详细</strong> n.m.Gen.pl. num. n.n.Nom.pl., adj.n.Nom.pl.</p>\n<p><strong>讲解</strong></p>\n<ol><li><strong>annōrum</strong> “数年的”，阳性属格复数。</li><li><strong>mīlle</strong> “一千”，数词，不可变格。</li><li><strong>mala</strong> “邪恶”，中性主格复数。</li><li><strong>ātra mala</strong> “黑色的邪恶”，形容词+名词结构。<code>ātra</code>，形容词，“黑色的；恶毒的；黑暗的，阴暗的；不祥的”。均为中性主格复数。</li></ol>\n<p>名属格+数+名主格，形主格+名主格</p>\n<p><em>千年之罪孽，毒黯之极恶，</em></p>\n<hr>\n<blockquote><p>A patria sub luna <span class=\"emphasis\">ablutum</span> abluta(?),</p></blockquote>\n<p><strong>详细</strong> prep. n.f.Abl.sing. prep. n.f.Abl.sing. Part.PP.n.Nom.Sing.</p>\n<p>介+名夺格+介+名夺格+过去被动分词中性主格单数（应为中性主格复数<code>abluta</code>？）</p>\n<p><em>在月下的故土被濯净，</em></p>\n<hr>\n<blockquote><p>Ad caeruleum mare <span class=\"emphasis\">rapietur</span> rapientur(?).</p></blockquote>\n<p>介+形宾格+名宾格+被动将来三单（应为三复<code>rapientur</code>？）</p>\n<p><em>携入蔚蓝之洋。</em></p>\n<hr>\n<blockquote><p>Assurge, O luna, tenebras illumina!</p></blockquote>\n<p>命令式单数，叹+名呼格，名宾格+命令式单数</p>\n<p><em>升起吧，新月！照亮黑暗！</em></p>\n<hr>\n<blockquote><p>Dum nulla supersit O sedes aerumnae.</p></blockquote>\n<p>连+形主格+虚拟主动三单+叹+名主格+形属格</p>\n<p><strong>详细</strong> conj. adj.f.Nom.pl. v.Subj.Pres.3Sing.Act. interj. n.f.Nom.pl. n.f.Gen.pl.</p>\n<p><strong>讲解</strong> <code>dum</code>为连词，意为“只要；直到”，在此处解为“直到”，引导时间状语从句，从句须使用虚拟式。故<code>superesse</code>使用虚拟式<code>supersit</code>。</p>\n<p><em>直至苦境消散，</em></p>\n<hr>\n<blockquote><p>Ut impii lunas usurpantes nullas sedes habeant hoc modo,</p></blockquote>\n<p>连+形主格+名宾格+现在主动分词阳性主格复数+形宾格+名宾格+虚拟主动三复+代夺格+名夺格</p>\n<p><strong>讲解</strong></p>\n<ol><li><strong>ut</strong> 连词，“以便，为了”，接虚拟式，构成目的状语从句。</li><li><strong>impiī</strong> 形容词，“不敬的，无礼的，不虔诚的”，阳性主格复数，修饰<code>lūnās ūsurpantēs</code>。前缀<code>im-</code>表示否定，<code>piī</code>，“虔敬的，虔诚的”，阳性主格复数。</li><li><strong>lūnās ūsurpantēs</strong> 动宾短语作名词，“窃月者们”，作<code>Ut…</code>目的状语从句的主语。<code>lūnās</code>，“月亮”，阴性宾格复数。<code>ūsurpantēs</code>，“窃取，夺取”，现在主动分词阳性主格复数，分词表人，即“窃取……的人”。</li><li><strong>nūllās sēdēs</strong> 形容词+名词结构，“绝无容身之处”。<code>nūllās</code>，“完全没有的，绝无的”。<code>sēdēs</code>，“场所”。均为阴性宾格复数。</li><li><strong>habeant</strong> 动词，“拥有”，虚拟语气现在时第三人称复数主动态，作<code>Ut...</code>目的状语从句的谓语。</li><li><strong>hōc modō</strong> 名词短语作方式状语，“如这般，像这样”。均为阳性夺格单数。</li></ol>\n<p><em>让不敬的窃月者们如此无法容身，</em></p>\n<hr>\n<blockquote><p>In <span class=\"alert\">atra</span> atris tenebris perpetuo mergantur!</p></blockquote>\n<p>介+形夺格（应为复数<code>ātrīs</code>）+名夺格+副+虚拟被动三复</p>\n<p><em>令其永堕黑暗！</em></p>"
+  },
+  {
     "file": "docs/samples/BuZhuDongCi.v2.md",
     "meta": {
       "id": "BuZhuDongCi",
