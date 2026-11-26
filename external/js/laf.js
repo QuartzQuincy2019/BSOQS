@@ -4,6 +4,15 @@
 
     var PUNCTUATION_REGEX = /[.,!?;:]+$/;
 
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     /**
      * 解析一个单元 token（可能包含花括号）
      * 支持 {attr...}word 或 word{attr...}
@@ -41,10 +50,10 @@
      * 生成单个外层 <span> 的 HTML（内部含主 <span> 和附加 <span>）
      */
     function generateSpan(data) {
-        var classAttr = data.mainClasses.length > 0 ? " class='" + data.mainClasses.join(' ') + "'" : '';
-        var html = "<span><span" + classAttr + ">" + data.word + "</span>";
+        var classAttr = data.mainClasses.length > 0 ? " class='" + escapeHtml(data.mainClasses.join(' ')) + "'" : '';
+        var html = "<span><span" + classAttr + ">" + escapeHtml(data.word) + "</span>";
         for (var i = 0; i < data.extraTags.length; i++) {
-            html += "<span class='dwarf'>." + data.extraTags[i] + "</span>";
+            html += "<span class='dwarf'>." + escapeHtml(data.extraTags[i]) + "</span>";
         }
         html += '</span>';
         return html;
@@ -72,7 +81,11 @@
         var units = parseInput(text);
         var parts = [];
         for (var i = 0; i < units.length; i++) {
-            parts.push(generateSpan(units[i]) + units[i].punctuation);
+            if (units[i].word) {
+                parts.push(generateSpan(units[i]) + units[i].punctuation);
+            } else if (units[i].punctuation) {
+                parts.push(units[i].punctuation);
+            }
         }
         return "<p class='latin TI'>" + parts.join(' ') + "</p>";
     }

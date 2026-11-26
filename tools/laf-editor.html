@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>laf · Latin 语法标注转换器</title>
+        <link rel="stylesheet" href="../css/general.css" />
+        <link rel="stylesheet" href="../css/external.css" />
+        <link
+            id="ThemeController"
+            rel="stylesheet"
+            href="../css/themes/bright.css"
+        />
+        <link rel="icon" href="../data/icon/QS.png" />
+        <style>
+            body.laf-editor {
+                max-width: 1500px;
+                margin: 0 auto;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            .laf-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 1em;
+                margin-bottom: 1.2em;
+            }
+
+            .laf-header h1 {
+                margin: 0;
+                line-height: 1;
+            }
+
+            .laf-subtitle {
+                margin: 0.35em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.85em;
+            }
+
+            .laf-toolbar {
+                display: flex;
+                gap: 0.5em;
+                flex-wrap: wrap;
+            }
+
+            .laf-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 1em;
+            }
+
+            .laf-panel {
+                min-width: 0;
+                padding: 1em;
+                border-radius: var(--default-border-radius);
+                background-color: var(--enhanced-bg-color-1);
+                box-shadow: 0 0 10px var(--card-shadow-1);
+            }
+
+            .laf-panel-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.8em;
+                margin-bottom: 0.6em;
+            }
+
+            .laf-panel-head h2 {
+                margin: 0;
+                font-size: 1.1em;
+            }
+
+            .laf-status {
+                color: var(--weak-text-color);
+                font-size: 0.78em;
+            }
+
+            #laf-source,
+            #laf-output {
+                width: 100%;
+                box-sizing: border-box;
+                resize: vertical;
+                font-family: var(--default-code-font-family);
+                font-size: 16px;
+                line-height: 1.65;
+                color: var(--text-color);
+                background-color: var(--background-color);
+                border: 2px solid var(--text-color);
+                border-radius: 10px;
+                padding: 0.7em;
+                outline: none;
+            }
+
+            #laf-source {
+                min-height: 360px;
+            }
+
+            #laf-source:focus,
+            #laf-output:focus {
+                border-color: var(--independent-emphasis-color);
+            }
+
+            #laf-preview {
+                min-height: 360px;
+                max-height: 620px;
+                overflow: auto;
+                padding: 0.3em;
+                border: 1px dashed var(--weak-text-color);
+                border-radius: 10px;
+            }
+
+            #laf-preview .latin {
+                margin: 0;
+            }
+
+            .laf-hint {
+                margin: 0.6em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.8em;
+                line-height: 1.5;
+            }
+
+            .laf-hint code {
+                font-size: 0.95em;
+            }
+
+            .laf-output-panel {
+                margin-top: 1em;
+            }
+
+            #laf-output {
+                min-height: 150px;
+            }
+
+            .laf-editor button {
+                font-family: var(--default-body-font-family);
+                font-size: 16px;
+                color: var(--text-color);
+                background-color: var(--button-bg-color);
+                border: none;
+                border-radius: 9px;
+                padding: 0.5em 0.9em;
+                cursor: pointer;
+            }
+
+            .laf-editor button:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            .laf-editor button.primary {
+                background-color: var(--button-bg-color-selected);
+            }
+
+            .laf-editor button.primary:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            .laf-error {
+                color: var(--independent-alert-color);
+            }
+
+            @media screen and (max-width: 900px) {
+                body.laf-editor {
+                    padding: 12px;
+                }
+
+                .laf-header {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .laf-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body class="laf-editor">
+        <header class="laf-header">
+            <div>
+                <h1>laf</h1>
+                <p class="laf-subtitle">
+                    Latin 语法标注 → 繁琐 HTML 标签
+                </p>
+            </div>
+            <div class="laf-toolbar">
+                <button id="laf-theme" type="button">切换主题</button>
+                <button id="laf-example" type="button">载入示例</button>
+                <button id="laf-clear" type="button">清空</button>
+            </div>
+        </header>
+
+        <main class="laf-grid">
+            <section class="laf-panel">
+                <div class="laf-panel-head">
+                    <h2>源文本</h2>
+                    <span class="laf-status" id="laf-source-status"></span>
+                </div>
+                <textarea
+                    id="laf-source"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="Latin 语法标注源文本"
+                ></textarea>
+                <p class="laf-hint">
+                    写法：<code>word{Class l-tag}</code> 或
+                    <code>{Class l-tag}word</code>。<code>l-</code>
+                    开头的标记会变成 <code>.dwarf</code> 后缀。生成的
+                    <code>&lt;p class='latin TI'&gt;</code>
+                    可直接粘贴到 external 页面，或 v2 的
+                    <code>:::html</code> 块中。
+                </p>
+            </section>
+
+            <section class="laf-panel">
+                <div class="laf-panel-head">
+                    <h2>预览</h2>
+                    <span class="laf-status" id="laf-preview-status"></span>
+                </div>
+                <div id="laf-preview" aria-live="polite"></div>
+            </section>
+        </main>
+
+        <section class="laf-panel laf-output-panel">
+            <div class="laf-panel-head">
+                <h2>生成的 HTML</h2>
+                <button id="laf-copy" class="primary" type="button">
+                    复制 HTML
+                </button>
+            </div>
+            <textarea
+                id="laf-output"
+                readonly
+                spellcheck="false"
+                aria-label="生成的 HTML"
+            ></textarea>
+        </section>
+
+        <script src="../external/js/laf.js"></script>
+        <script>
+            (function () {
+                var source = document.getElementById("laf-source");
+                var preview = document.getElementById("laf-preview");
+                var output = document.getElementById("laf-output");
+                var sourceStatus = document.getElementById("laf-source-status");
+                var previewStatus = document.getElementById("laf-preview-status");
+                var themeButton = document.getElementById("laf-theme");
+                var timer = 0;
+
+                var EXAMPLE =
+                    "Gallia{Nom l-f l-sing} est{lPred l-Ind l-Pres l-p3 l-sing l-A} omnis{Nom lAdj l-f l-sing} divisa{lPred l-PP l-f l-sing} in partes{Acc l-f l-pl} tres{Acc lAdj l-f l-pl}, quarum{Gen lRP l-f l-pl} unam{Acc lPro l-f l-sing} incolunt{lPred l-Ind l-Pres l-p3 l-pl l-A} Belgae{Nom l-m l-pl}, aliam{Acc lPro l-f l-sing} Aquitani{Nom l-m l-pl}, tertiam{Acc lPro l-f l-sing} qui{lRP Nom l-m l-pl} ipsorum{Gen lPro l-m l-pl} lingua{Abl l-f l-sing} Celtae{Nom l-m l-pl}, nostra{Abl lAdj l-f l-sing} Galli{Nom l-m l-pl} appellantur{lPred l-Ind l-Pres l-p3 l-pl l-P}.";
+
+                function setTheme(theme) {
+                    document.getElementById("ThemeController").setAttribute(
+                        "href",
+                        "../css/themes/" + theme + ".css",
+                    );
+                    try {
+                        localStorage.setItem("laf-editor-theme", theme);
+                    } catch (error) {
+                        /* file:// may block storage */
+                    }
+                }
+
+                function preferredTheme() {
+                    var saved = null;
+                    try {
+                        saved = localStorage.getItem("laf-editor-theme");
+                    } catch (error) {
+                        /* ignore */
+                    }
+                    if (saved === "bright" || saved === "dark") return saved;
+                    return window.matchMedia("(prefers-color-scheme: dark)")
+                        .matches
+                        ? "dark"
+                        : "bright";
+                }
+
+                function render() {
+                    var text = source.value;
+                    if (!text.trim()) {
+                        sourceStatus.textContent = "等待输入";
+                        preview.innerHTML = "";
+                        output.value = "";
+                        previewStatus.textContent = "";
+                        try {
+                            localStorage.setItem("laf-editor-source", "");
+                        } catch (error) {
+                            /* ignore */
+                        }
+                        return;
+                    }
+                    sourceStatus.textContent =
+                        text.trim().split(/\s+/).length + " 个空格分隔单元";
+                    try {
+                        var html = laf(text);
+                        preview.innerHTML = html;
+                        output.value = html;
+                        preview.classList.remove("laf-error");
+                        previewStatus.textContent = "已转换";
+                    } catch (error) {
+                        preview.textContent = String(error);
+                        output.value = "";
+                        preview.classList.add("laf-error");
+                        previewStatus.textContent = "转换失败";
+                    }
+                    try {
+                        localStorage.setItem("laf-editor-source", text);
+                    } catch (error) {
+                        /* ignore */
+                    }
+                }
+
+                function scheduleRender() {
+                    clearTimeout(timer);
+                    timer = setTimeout(render, 80);
+                }
+
+                function loadInitialSource() {
+                    var saved = null;
+                    try {
+                        saved = localStorage.getItem("laf-editor-source");
+                    } catch (error) {
+                        /* ignore */
+                    }
+                    source.value = saved === null ? EXAMPLE : saved;
+                }
+
+                async function copyOutput() {
+                    var value = output.value;
+                    if (!value) return;
+                    try {
+                        await navigator.clipboard.writeText(value);
+                        previewStatus.textContent = "已复制 HTML";
+                    } catch (error) {
+                        output.focus();
+                        output.select();
+                        try {
+                            document.execCommand("copy");
+                            previewStatus.textContent = "已复制 HTML";
+                        } catch (fallbackError) {
+                            previewStatus.textContent = "复制失败，请手动选择";
+                        }
+                    }
+                }
+
+                source.addEventListener("input", scheduleRender);
+                source.addEventListener("keydown", function (event) {
+                    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                        event.preventDefault();
+                        clearTimeout(timer);
+                        render();
+                    }
+                });
+                document.getElementById("laf-example").addEventListener("click", function () {
+                    source.value = EXAMPLE;
+                    render();
+                });
+                document.getElementById("laf-clear").addEventListener("click", function () {
+                    source.value = "";
+                    render();
+                    source.focus();
+                });
+                document.getElementById("laf-copy").addEventListener("click", copyOutput);
+                themeButton.addEventListener("click", function () {
+                    var current = document
+                        .getElementById("ThemeController")
+                        .getAttribute("href");
+                    setTheme(current.indexOf("dark.css") >= 0 ? "bright" : "dark");
+                });
+
+                setTheme(preferredTheme());
+                loadInitialSource();
+                render();
+            })();
+        </script>
+    </body>
+</html>
