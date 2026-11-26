@@ -423,6 +423,8 @@ assert.strictEqual((kaimiHtml.match(/<tr\b/g) || []).length, 164);
 assert(dexHtml.includes('<div class="suitcase"><div><table class="ex">'));
 assert(dexHtml.includes('<td><strong>Анна</strong><br>Anna<br>安娜</td>'));
 assert(dexHtml.includes('<q>lingua 在拉丁语中还有“语言”的意思。</q>'));
+assert(dexHtml.includes('<p class="float-right">——《诗经·小雅·正月》</p>'));
+assert(dexHtml.includes('<p class="float-right">——日本国語大辞典</p>'));
 assert(xinganHtml.includes('<div class="suitcase"><div><table>'));
 assert(xinganHtml.includes('<p class="float-right"><em>秦湘</em>'));
 assert.strictEqual((xinganHtml.match(/<table>/g) || []).length, 7);
@@ -450,6 +452,9 @@ assert.strictEqual(nested, '<ul><li>parent<ul><li>child A</li><li>child B</li></
 
 const multiBlock = renderDocument(parseDocument('- first\n\n  second paragraph\n'));
 assert.strictEqual(multiBlock, '<ul><li>first<p>second paragraph</p></li></ul>');
+
+const quotedAttrs = renderDocument(parseDocument(':::quote\nquoted text\n{.float-right} source\n:::\n'));
+assert.strictEqual(quotedAttrs, '<blockquote><p>quoted text</p>\n<p class="float-right">source</p></blockquote>');
 
 console.log('v2 parser/render tests: OK');
 console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');

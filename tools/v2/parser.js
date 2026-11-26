@@ -406,7 +406,8 @@ function isBlockStart(line) {
     || /^```/.test(line)
     || /^\s*([-+*]|\d+[.)])(?:\s+|$)/.test(line)
     || /^>\s?/.test(line)
-    || /^---\s*$/.test(line);
+    || /^---\s*$/.test(line)
+    || /^\{[^}\n]*\}\s+/.test(line);
 }
 
 function parseTable(contentLines, attrs, line) {
@@ -599,8 +600,9 @@ function parseBlocks(lines, context = {}) {
       continue;
     }
 
-    // paragraph
-    const paragraph = [];
+    // paragraph (the first line may be a block-attribute prefix)
+    const paragraph = [lines[i]];
+    i++;
     while (i < lines.length && !isBlank(lines[i]) && !isBlockStart(lines[i])) {
       paragraph.push(lines[i]);
       i++;
