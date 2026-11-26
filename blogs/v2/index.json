@@ -18,6 +18,35 @@
     "blocks": 1
   },
   {
+    "file": "docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
+    "meta": {
+      "id": "JiJiaChenBaYueShiSiZiShiTianXiang",
+      "date": "2024-09-16",
+      "title": "记甲辰八月十四子时天象",
+      "topics": [
+        "观星",
+        "秋季大三角",
+        "木星"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VDelta702",
+          "role": "CoAuthor"
+        },
+        {
+          "user": "VDelta46",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 7
+  },
+  {
     "file": "docs/samples/MyFirstPost.v2.md",
     "meta": {
       "id": "MyFirstPost",

@@ -17,6 +17,7 @@ const files = {
   tighnari: path.join(root, 'docs/samples/TighnariPronunciation.v2.md'),
   zhishu: path.join(root, 'docs/samples/ZhiShuSheng.v2.md'),
   myfirst: path.join(root, 'docs/samples/MyFirstPost.v2.md'),
+  jijia: path.join(root, 'docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md'),
 };
 
 function walk(node, fn) {
@@ -48,6 +49,7 @@ const epilogue = parseDocument(fs.readFileSync(files.epilogue, 'utf8'));
 const tighnari = parseDocument(fs.readFileSync(files.tighnari, 'utf8'));
 const zhishu = parseDocument(fs.readFileSync(files.zhishu, 'utf8'));
 const myfirst = parseDocument(fs.readFileSync(files.myfirst, 'utf8'));
+const jijia = parseDocument(fs.readFileSync(files.jijia, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -113,6 +115,12 @@ assert.strictEqual(count(myfirst.blocks, 'code'), 3);
 assert.strictEqual(count(myfirst.blocks, 'codeComponent'), 1);
 assert.strictEqual(count(myfirst.blocks, 'raw'), 1);
 
+assert.strictEqual(jijia.meta.id, 'JiJiaChenBaYueShiSiZiShiTianXiang');
+assert.strictEqual(count(jijia.blocks, 'container'), 1);
+assert.strictEqual(count(jijia.blocks, 'paragraph'), 9);
+assert.strictEqual(count(jijia.blocks, 'list'), 1);
+assert.strictEqual(count(jijia.blocks, 'strong'), 2);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -122,6 +130,7 @@ const eHtml = renderDocument(epilogue);
 const tHtml = renderDocument(tighnari);
 const zHtml = renderDocument(zhishu);
 const mHtml = renderDocument(myfirst);
+const jHtml = renderDocument(jijia);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -152,6 +161,8 @@ assert.strictEqual((zHtml.match(/<br>/g) || []).length, 14);
 assert(mHtml.includes('<img src="./data/icon/QS.png" alt="QS Icon" class="inlineblock">'));
 assert(mHtml.includes('<code><em>February 18 2026</em></code>'));
 assert(mHtml.includes('<button value="Change Theme" onclick="changeTheme();">Change Theme</button>'));
+assert(jHtml.includes('<div class="cross"><p class="centered"><strong>记甲辰八月十四子时天象</strong></p>'));
+assert.strictEqual((jHtml.match(/<li>/g) || []).length, 7);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -172,5 +183,6 @@ console.log('  Epilogue: 1 cross paragraph, 1 br');
 console.log('  Tighnari: 13 paragraphs, 8 ara, 3 naskh, 5 code');
 console.log('  ZhiShuSheng: 1 container, 4 centered headings, 14 br, 2 weak');
 console.log('  MyFirstPost: 7 paragraphs, 1 image, 6 links, raw button');
+console.log('  JiJia: 1 cross container, 9 paragraphs, 7 list items');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
