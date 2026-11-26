@@ -684,26 +684,5 @@
     },
     "blocks": 3,
     "html": "<p><strong>完整内容：<a href=\"./external/j110.html\" target=\"_blank\" rel=\"noopener\" class=\"external\">《高卢战记·第一卷·第二章》试讲</a></strong></p>\n<p>备注：进入页面后将新加载<code>Junicode</code>字体，总大小约<code>3.0 MB</code>，这将花费一些时间。</p>\n<p>原文来源：<a href=\"https://www.thelatinlibrary.com/caesar/gallic/gall1.shtml\" target=\"_blank\" rel=\"noopener\">C. IVLI CAESARIS COMMENTARIORVM DE BELLO GALLICO LIBER PRIMVS</a></p>"
-  },
-  {
-    "file": "docs/samples/k111.v2.md",
-    "meta": {
-      "id": "k111",
-      "date": "2026-08-24",
-      "title": "北半球秋季星空看点",
-      "topics": [
-        "秋季四边形",
-        "飞马座"
-      ],
-      "authors": [
-        {
-          "user": "BLOG_OWNER",
-          "role": "FirstAuthor"
-        }
-      ],
-      "format": 2
-    },
-    "blocks": 2,
-    "html": "<p>“飞马当空，银河斜挂。”</p>\n<p class=\"TI\">北半球秋季星空看点是<span class=\"emphasis\">秋季四边形</span>，由<strong>毕宿二</strong>（仙女座α）</p>"
   }
 ]

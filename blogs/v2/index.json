@@ -657,25 +657,5 @@
       "format": 2
     },
     "blocks": 3
-  },
-  {
-    "file": "docs/samples/k111.v2.md",
-    "meta": {
-      "id": "k111",
-      "date": "2026-08-24",
-      "title": "北半球秋季星空看点",
-      "topics": [
-        "秋季四边形",
-        "飞马座"
-      ],
-      "authors": [
-        {
-          "user": "BLOG_OWNER",
-          "role": "FirstAuthor"
-        }
-      ],
-      "format": 2
-    },
-    "blocks": 2
   }
 ]

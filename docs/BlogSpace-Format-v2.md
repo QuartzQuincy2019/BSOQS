@@ -126,7 +126,7 @@ blogs.js（27 篇，contents 字符串数组）
 blogs/
   index.json              # 构建生成的文章索引
   posts/
-    k111.md
+    example.md
     h107.md
     Dex.md
     ...
@@ -138,7 +138,7 @@ blogs/
 如果坚持纯 HTML，也可以使用：
 
 ```text
-blogs/posts/k111.html
+blogs/posts/example.html
 ```
 
 HTML 文件顶部用一段 JSON 元数据或构建脚本旁挂 `.json`。两种方案共用同一份 AST 和渲染器。
@@ -147,7 +147,7 @@ HTML 文件顶部用一段 JSON 元数据或构建脚本旁挂 `.json`。两种�
 
 ```yaml
 ---
-id: k111
+id: example
 date: 2026-08-24
 edited:
   - 2026-08-25
@@ -822,7 +822,7 @@ body.innerHTML = blog.html; // 构建产物，可信
 ```text
 h107.md:42:3  error  unclosed component ":::table"
 h107.md:18:1  error  image not found: ./blogs/resources/h107_11.jpg
-k111.md:7:1   error  duplicate id "castor"
+example.md:7:1   error  duplicate id "castor"
 blogs/Dex.md  error  table row 4 has 5 cells, expected 4
 ```
 

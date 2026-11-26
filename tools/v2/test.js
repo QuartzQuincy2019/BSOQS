@@ -10,7 +10,6 @@ const root = path.resolve(__dirname, '../..');
 const files = {
   h107: path.join(root, 'docs/samples/h107.v2.md'),
   sample: path.join(root, 'docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md'),
-  k111: path.join(root, 'docs/samples/k111.v2.md'),
   j110: path.join(root, 'docs/samples/j110.v2.md'),
   j109: path.join(root, 'docs/samples/j109.v2.md'),
   epilogue: path.join(root, 'docs/samples/Epilogue.v2.md'),
@@ -60,7 +59,6 @@ function count(blocks, type) {
 
 const h107 = parseDocument(fs.readFileSync(files.h107, 'utf8'));
 const sample = parseDocument(fs.readFileSync(files.sample, 'utf8'));
-const k111 = parseDocument(fs.readFileSync(files.k111, 'utf8'));
 const j110 = parseDocument(fs.readFileSync(files.j110, 'utf8'));
 const j109 = parseDocument(fs.readFileSync(files.j109, 'utf8'));
 const epilogue = parseDocument(fs.readFileSync(files.epilogue, 'utf8'));
@@ -106,11 +104,6 @@ assert.strictEqual(count(sample.blocks, 'list'), 7);
 let orderedLists = 0;
 walk(sample, n => { if (n.type === 'list' && n.ordered) orderedLists++; });
 assert.strictEqual(orderedLists, 1);
-
-assert.strictEqual(k111.meta.id, 'k111');
-assert.strictEqual(k111.meta.format, 2);
-assert.strictEqual(count(k111.blocks, 'paragraph'), 2);
-assert.strictEqual(count(k111.blocks, 'heading'), 0);
 
 for (const doc of [j110, j109]) {
   assert.strictEqual(doc.meta.format, 2);
@@ -322,7 +315,6 @@ assert.strictEqual(newrulesCounts.span, 3);
 
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
-const kHtml = renderDocument(k111);
 const j110Html = renderDocument(j110);
 const j109Html = renderDocument(j109);
 const eHtml = renderDocument(epilogue);
@@ -360,8 +352,6 @@ assert(sHtml.includes('<td colspan="4">'));
 assert(sHtml.includes('lang="ar" dir="rtl"'));
 assert(!sHtml.includes('[فَعَلَ]'), 'v1 paragraph brackets must not be retained');
 assert(sHtml.includes('<tbody><tr><td>过去式变位</td>'), 'header=false table must not emit thead');
-assert(kHtml.includes('<p>“飞马当空，银河斜挂。”</p>'));
-assert(kHtml.includes('<p class="TI">北半球秋季星空看点是<span class="emphasis">秋季四边形</span>，由<strong>毕宿二</strong>（仙女座α）</p>'));
 assert(j110Html.includes('class="external"'));
 assert(j110Html.includes('target="_blank" rel="noopener"'));
 assert(j109Html.includes('./external/j109.html'));
@@ -459,7 +449,6 @@ assert.strictEqual(quotedAttrs, '<blockquote><p>quoted text</p>\n<p class="float
 console.log('v2 parser/render tests: OK');
 console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');
 console.log('  sample: 7 headings, 10 tables, 4 columns, 7 lists');
-console.log('  k111: 2 paragraphs, 1 emphasis, 1 strong');
 console.log('  j109/j110: 3 paragraphs, 2 links, 1 strong');
 console.log('  Epilogue: 1 cross paragraph, 1 br');
 console.log('  Tighnari: 13 paragraphs, 8 ara, 3 naskh, 5 code');
@@ -485,4 +474,4 @@ console.log('  XinGan: 22 headings, 7 tables, 7 lists/25 items, 3 quotes');
 console.log('  g106: 16 headings, 9 tables/64 rows, 114 ruby');
 console.log('  NewBlogEditRules: 11 headings, 3 tables, 3 code blocks, ruby/RTL');
 console.log('  nested list: OK');
-console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
+console.log('  rendered chars:', hHtml.length, '+', sHtml.length);

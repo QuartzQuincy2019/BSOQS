@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const readline = require('readline');
@@ -101,6 +102,84 @@ function writeAndSyntaxCheck(file, text) {
     }
 }
 
+function syntaxOk(text) {
+    const temp = path.join(os.tmpdir(), 'bs-test-' + process.pid + '-' + Date.now() + '.js');
+    try {
+        fs.writeFileSync(temp, text, 'utf8');
+        execFileSync(process.execPath, ['--check', temp], { stdio: 'pipe' });
+        return true;
+    } catch (error) {
+        return false;
+    } finally {
+        try { fs.unlinkSync(temp); } catch (error) { /* ignore */ }
+    }
+}
+
+// Remove simple single-line fixture tests left behind by a deletion.
+// If a line also contains another fixture's variables, leave everything untouched.
+function removeTestReferences(text, id) {
+    const sourceNeedle = 'docs/samples/' + id + '.v2.md';
+    const lines = text.split(/\r?\n/);
+    const fileLine = lines.findIndex(line => line.includes(sourceNeedle) && line.includes('path.join'));
+    if (fileLine < 0) return { removed: false, reason: 'no fixture entry' };
+
+    const keyMatch = lines[fileLine].match(/^\s*([A-Za-z_$][\w$]*)\s*:/);
+    if (!keyMatch) return { removed: false, reason: 'fixture key not found' };
+    const key = keyMatch[1];
+
+    const declaration = lines.findIndex(line => {
+        const re = new RegExp('\\bconst\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*parseDocument\\(fs\\.readFileSync\\(files\\.' + key + '\\b');
+        return re.test(line);
+    });
+    if (declaration < 0) return { removed: false, reason: 'fixture declaration not found' };
+    const docVar = lines[declaration].match(/\bconst\s+([A-Za-z_$][\w$]*)\s*=/)[1];
+
+    const renderDeclaration = lines.findIndex(line => {
+        const re = new RegExp('\\bconst\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*renderDocument\\(' + docVar + '\\)');
+        return re.test(line);
+    });
+    const htmlVar = renderDeclaration >= 0
+        ? lines[renderDeclaration].match(/\bconst\s+([A-Za-z_$][\w$]*)\s*=/)[1]
+        : null;
+
+    const knownVars = new Set();
+    for (const line of lines) {
+        let match = line.match(/\bconst\s+([A-Za-z_$][\w$]*)\s*=\s*(?:parseDocument|renderDocument)\(/);
+        if (match) knownVars.add(match[1]);
+    }
+    const targetVars = new Set([docVar, htmlVar].filter(Boolean));
+    const remove = new Set([fileLine, declaration]);
+    if (renderDeclaration >= 0) remove.add(renderDeclaration);
+
+    for (let i = 0; i < lines.length; i++) {
+        if (remove.has(i)) continue;
+        const line = lines[i];
+        if (line.includes(docVar) || (htmlVar && line.includes(htmlVar))) {
+            if (/^\s*console\.log\(/.test(line)) {
+                remove.add(i);
+                continue;
+            }
+            const otherVars = [...knownVars].filter(v => {
+                if (targetVars.has(v)) return false;
+                return new RegExp('\\b' + v + '\\b').test(line);
+            });
+            if (otherVars.length) {
+                return {
+                    removed: false,
+                    reason: 'shared test line with ' + otherVars.join(', '),
+                };
+            }
+            remove.add(i);
+        } else if (new RegExp('^\\s*console\\.log\\([^\\n]*\\b' + key + '\\b').test(line)) {
+            remove.add(i);
+        }
+    }
+
+    const updated = lines.filter((line, index) => !remove.has(index)).join('\n');
+    if (!syntaxOk(updated)) return { removed: false, reason: 'syntax check failed' };
+    return { removed: true, text: updated };
+}
+
 function deleteBlog(id) {
     if (!validId(id)) fail('invalid blog id');
     const sample = v2Path(id);
@@ -113,7 +192,17 @@ function deleteBlog(id) {
     if (result.removed) writeAndSyntaxCheck(blogsFile, result.text);
 
     const testText = fs.existsSync(testFile) ? fs.readFileSync(testFile, 'utf8') : '';
-    const testRef = testText.includes("'" + id + "'") || testText.includes('"' + id + '"');
+    let testRef = testText.includes("'" + id + "'") || testText.includes('"' + id + '"');
+    if (testRef) {
+        const cleaned = removeTestReferences(testText, id);
+        if (cleaned.removed) {
+            writeAndSyntaxCheck(testFile, cleaned.text);
+            testRef = false;
+            console.log('removed test references: yes');
+        } else {
+            console.log('test cleanup skipped: ' + cleaned.reason);
+        }
+    }
     console.log('deleted sample: ' + (hadSample ? 'yes' : 'no'));
     console.log('deleted legacy entry: ' + (result.removed ? 'yes' : 'no'));
     if (fs.existsSync(path.join(root, 'external', id + '.html'))) {
@@ -174,4 +263,4 @@ if (require.main === module) {
     }
 }
 
-module.exports = { bracePairs, legacyRange, removeLegacyBlog, replaceLegacyTitle };
+module.exports = { bracePairs, legacyRange, removeLegacyBlog, replaceLegacyTitle, removeTestReferences };

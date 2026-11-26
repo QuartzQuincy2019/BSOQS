@@ -83,7 +83,7 @@ node tools/v2/test.js
 4. 全量构建并运行测试；
 5. 退出。
 
-删除会同时处理 v2 文件和旧的 `blogs.js` 条目；如果 `test.js` 仍引用该文章，会提示手动删除对应测试块并跳过本次测试。标题修改会同步更新 v2 frontmatter 和旧的 `blogs.js` 标题。
+删除会同时处理 v2 文件和旧的 `blogs.js` 条目；简单的单行测试引用会自动清理，若测试引用与其他文章共享则保留并提示手动处理。标题修改会同步更新 v2 frontmatter 和旧的 `blogs.js` 标题。
 
 对应的底层命令在 [admin.js](admin.js)：
 
@@ -96,8 +96,8 @@ node tools/v2/admin.js title <id>
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前已接入页面的是 28 篇 v2 正文。
+当前已接入页面的是 27 篇 v2 正文。
 
 ## 当前阶段
 
-这是 v2 重写的 bootstrap 与首批页面接入。下一步是补全嵌套列表、更多组件、迁移脚本，并把 25 篇 v1 文章逐步迁到 v2。
+这是 v2 重写的 bootstrap 与页面接入阶段。下一步是补全嵌套列表、更多组件，并把剩余 v1 文章逐步迁到 v2。
