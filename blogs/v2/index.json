@@ -68,6 +68,36 @@
     "blocks": 14
   },
   {
+    "file": "docs/samples/ZhiShuSheng.v2.md",
+    "meta": {
+      "id": "ZhiShuSheng",
+      "date": "2026-02-09",
+      "title": "《致书生·独击洪钟》",
+      "topics": [
+        "高考",
+        "山东高考",
+        "2026高考",
+        "丙午马年",
+        "春节",
+        "北河",
+        "北河二",
+        "木星"
+      ],
+      "authors": [
+        {
+          "user": "VDelta46",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VDelta702",
+          "role": "Contributor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 1
+  },
+  {
     "file": "docs/samples/h107.v2.md",
     "meta": {
       "id": "h107",

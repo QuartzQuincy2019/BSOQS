@@ -15,6 +15,7 @@ const files = {
   j109: path.join(root, 'docs/samples/j109.v2.md'),
   epilogue: path.join(root, 'docs/samples/Epilogue.v2.md'),
   tighnari: path.join(root, 'docs/samples/TighnariPronunciation.v2.md'),
+  zhishu: path.join(root, 'docs/samples/ZhiShuSheng.v2.md'),
 };
 
 function walk(node, fn) {
@@ -44,6 +45,7 @@ const j110 = parseDocument(fs.readFileSync(files.j110, 'utf8'));
 const j109 = parseDocument(fs.readFileSync(files.j109, 'utf8'));
 const epilogue = parseDocument(fs.readFileSync(files.epilogue, 'utf8'));
 const tighnari = parseDocument(fs.readFileSync(files.tighnari, 'utf8'));
+const zhishu = parseDocument(fs.readFileSync(files.zhishu, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -95,6 +97,12 @@ walk(tighnari, node => {
 assert.strictEqual(araSpans, 8);
 assert.strictEqual(naskhSpans, 3);
 
+assert.strictEqual(zhishu.meta.id, 'ZhiShuSheng');
+assert.strictEqual(count(zhishu.blocks, 'container'), 1);
+assert.strictEqual(count(zhishu.blocks, 'heading'), 4);
+assert.strictEqual(count(zhishu.blocks, 'br'), 14);
+assert.strictEqual(count(zhishu.blocks, 'span'), 2);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -102,6 +110,7 @@ const j110Html = renderDocument(j110);
 const j109Html = renderDocument(j109);
 const eHtml = renderDocument(epilogue);
 const tHtml = renderDocument(tighnari);
+const zHtml = renderDocument(zhishu);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -126,6 +135,9 @@ assert(tHtml.includes('class="naskh"'));
 assert(tHtml.includes('class="ara"'));
 assert(tHtml.includes('lang="ar" dir="rtl"'));
 assert(!tHtml.includes('v[%{ara}'));
+assert(zHtml.includes('<div class="cross"><h1 class="centered-text">一</h1>'));
+assert(zHtml.includes('<p class="weak">①河戍'));
+assert.strictEqual((zHtml.match(/<br>/g) || []).length, 14);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -144,5 +156,6 @@ console.log('  k111: 2 paragraphs, 1 emphasis, 1 strong');
 console.log('  j109/j110: 3 paragraphs, 2 links, 1 strong');
 console.log('  Epilogue: 1 cross paragraph, 1 br');
 console.log('  Tighnari: 13 paragraphs, 8 ara, 3 naskh, 5 code');
+console.log('  ZhiShuSheng: 1 container, 4 centered headings, 14 br, 2 weak');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

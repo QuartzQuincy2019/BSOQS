@@ -68,7 +68,9 @@ ${cards}
   const v2Dir = path.join(root, 'blogs/v2');
   const byId = {};
   for (const article of articles) {
-    if (article.meta && article.meta.id) byId[article.meta.id] = article.html;
+    if (article.meta && article.meta.id) {
+      byId[article.meta.id] = { html: article.html, meta: article.meta };
+    }
   }
   const safeJson = JSON.stringify(byId)
     .replace(/<\/script/gi, '<\\/script')
@@ -79,10 +81,29 @@ ${cards}
     var v2Posts = ${safeJson};
     if (typeof blogs === "undefined") return;
     for (var i = 0; i < blogs.length; i++) {
-        var html = v2Posts[blogs[i].id];
-        if (html !== undefined) {
-            blogs[i].format = 2;
-            blogs[i].html = html;
+        var post = v2Posts[blogs[i].id];
+        if (!post) continue;
+        var blog = blogs[i];
+        var meta = post.meta || {};
+        blog.format = 2;
+        blog.html = post.html;
+        if (meta.title) blog.title = meta.title;
+        if (meta.date) blog.date = meta.date;
+        if (meta.edited) blog.edited = meta.edited;
+        if (meta.topics) blog.topics = meta.topics;
+        if (meta.authors) {
+            blog.authors = meta.authors.map(function (author) {
+                var user = (typeof USERS !== "undefined" && USERS[author.user])
+                    ? USERS[author.user]
+                    : { codeName: author.user, signName: author.user };
+                var entry = { user: user };
+                if (author.role) {
+                    entry.role = (typeof ROLES !== "undefined" && ROLES[author.role])
+                        ? ROLES[author.role]
+                        : author.role;
+                }
+                return entry;
+            });
         }
     }
 })();

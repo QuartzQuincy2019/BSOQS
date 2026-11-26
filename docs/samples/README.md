@@ -10,9 +10,10 @@
 - **j109 / j110**：链接、代码、外部页面入口；
 - **Epilogue**：`.cross` 段落 + `<br>`；
 - **TighnariPronunciation**：阿拉伯语 RTL span + 注释；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的七篇样本预览。
+- **ZhiShuSheng**：`.cross` 容器 + 居中标题 + `<br>` 诗行；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的八篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这七篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这八篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 
