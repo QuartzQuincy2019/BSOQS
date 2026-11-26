@@ -48,7 +48,7 @@ node tools/v2/build.js --check
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前已接入页面的是 24 篇 v2 正文；其余 3 篇仍是 v1，分别是 `Dex`、`g106`、`XinGanZhiFa`。
+当前 27 篇文章全部通过 `compiled.js` 接入 v2 正文；v1 渲染链路仍保留，用于兼容旧数据或回退。
 
 ## 当前阶段
 

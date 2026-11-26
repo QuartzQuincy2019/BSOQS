@@ -32,6 +32,9 @@ const files = {
   theme: path.join(root, 'docs/samples/TheThemeSongOfNodKrai.v2.md'),
   rules: path.join(root, 'docs/samples/BlogSpaceEditRules.v2.md'),
   kaimi: path.join(root, 'docs/samples/KaiMiSiQiGuoMingRenMingDan.v2.md'),
+  dex: path.join(root, 'docs/samples/Dex.v2.md'),
+  xingan: path.join(root, 'docs/samples/XinGanZhiFa.v2.md'),
+  g106: path.join(root, 'docs/samples/g106.v2.md'),
 };
 
 function walk(node, fn) {
@@ -78,6 +81,9 @@ const columbina = parseDocument(fs.readFileSync(files.columbina, 'utf8'));
 const theme = parseDocument(fs.readFileSync(files.theme, 'utf8'));
 const rules = parseDocument(fs.readFileSync(files.rules, 'utf8'));
 const kaimi = parseDocument(fs.readFileSync(files.kaimi, 'utf8'));
+const dex = parseDocument(fs.readFileSync(files.dex, 'utf8'));
+const xingan = parseDocument(fs.readFileSync(files.xingan, 'utf8'));
+const g106 = parseDocument(fs.readFileSync(files.g106, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -265,6 +271,41 @@ let kaimiRows = 0;
 walk(kaimi, n => { if (n.type === 'table') kaimiRows += (n.header ? 1 : 0) + n.rows.length; });
 assert.strictEqual(kaimiRows, 164);
 
+assert.strictEqual(dex.meta.id, 'Dex');
+const dexCounts = {};
+walk(dex, n => { if (n.type) dexCounts[n.type] = (dexCounts[n.type] || 0) + 1; });
+assert.strictEqual(dexCounts.heading, 5);
+assert.strictEqual(dexCounts.table, 3);
+assert.strictEqual(dexCounts.list, 9);
+assert.strictEqual(dexCounts.quote, 5);
+assert.strictEqual(dexCounts.columns, 1);
+let dexItems = 0;
+walk(dex, n => { if (n.type === 'list') dexItems += n.items.length; });
+assert.strictEqual(dexItems, 48);
+
+assert.strictEqual(xingan.meta.id, 'XinGanZhiFa');
+const xinganCounts = {};
+walk(xingan, n => { if (n.type) xinganCounts[n.type] = (xinganCounts[n.type] || 0) + 1; });
+assert.strictEqual(xinganCounts.heading, 22);
+assert.strictEqual(xinganCounts.table, 7);
+assert.strictEqual(xinganCounts.quote, 3);
+assert.strictEqual(xinganCounts.list, 7);
+assert.strictEqual(xinganCounts.columns, 2);
+let xinganItems = 0;
+walk(xingan, n => { if (n.type === 'list') xinganItems += n.items.length; });
+assert.strictEqual(xinganItems, 25);
+
+assert.strictEqual(g106.meta.id, 'g106');
+const g106Counts = {};
+walk(g106, n => { if (n.type) g106Counts[n.type] = (g106Counts[n.type] || 0) + 1; });
+assert.strictEqual(g106Counts.heading, 16);
+assert.strictEqual(g106Counts.table, 9);
+assert.strictEqual(g106Counts.quote, 2);
+assert.strictEqual(g106Counts.ruby, 114);
+let g106Rows = 0;
+walk(g106, n => { if (n.type === 'table') g106Rows += (n.header ? 1 : 0) + n.rows.length; });
+assert.strictEqual(g106Rows, 64);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -289,6 +330,9 @@ const columbinaHtml = renderDocument(columbina);
 const themeHtml = renderDocument(theme);
 const rulesHtml = renderDocument(rules);
 const kaimiHtml = renderDocument(kaimi);
+const dexHtml = renderDocument(dex);
+const xinganHtml = renderDocument(xingan);
+const g106Html = renderDocument(g106);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -361,6 +405,16 @@ assert.strictEqual((rulesHtml.match(/<ul>/g) || []).length, 2);
 assert.strictEqual((kaimiHtml.match(/<table class="zebtable">/g) || []).length, 12);
 assert(kaimiHtml.includes('<tr class="nebucoffee">'));
 assert.strictEqual((kaimiHtml.match(/<tr\b/g) || []).length, 164);
+assert(dexHtml.includes('<div class="suitcase"><div><table class="ex">'));
+assert(dexHtml.includes('<td><strong>Анна</strong><br>Anna<br>安娜</td>'));
+assert(dexHtml.includes('<q>lingua 在拉丁语中还有“语言”的意思。</q>'));
+assert(xinganHtml.includes('<div class="suitcase"><div><table>'));
+assert(xinganHtml.includes('<p class="float-right"><em>秦湘</em>'));
+assert.strictEqual((xinganHtml.match(/<table>/g) || []).length, 7);
+assert(g106Html.includes('<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>'));
+assert(g106Html.includes('<ruby>几天<rp>(</rp><rt>WTGD</rt><rp>)</rp></ruby>'));
+assert.strictEqual((g106Html.match(/<ruby>/g) || []).length, 114);
+assert.strictEqual((g106Html.match(/<table class="ex">/g) || []).length, 4);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -399,5 +453,8 @@ console.log('  Columbina: 10 headings, 80 paragraphs, 10 quotes, 1 container');
 console.log('  ThemeSong: 5 headings, 143 paragraphs, 38 quotes');
 console.log('  EditRules: 8 headings, 54 paragraphs, 175 code, 2 lists/14 items');
 console.log('  KaiMi: 15 headings, 12 tables, 164 rows');
+console.log('  Dex: 5 headings, 3 tables, 9 lists/48 items, 5 quotes, suitcase');
+console.log('  XinGan: 22 headings, 7 tables, 7 lists/25 items, 3 quotes');
+console.log('  g106: 16 headings, 9 tables/64 rows, 114 ruby');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

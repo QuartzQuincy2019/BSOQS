@@ -155,6 +155,28 @@
     "blocks": 6
   },
   {
+    "file": "docs/samples/Dex.v2.md",
+    "meta": {
+      "id": "Dex",
+      "date": "2026-07-15",
+      "edited": [
+        ""
+      ],
+      "title": "指小词与左右",
+      "topics": [
+        "指小词",
+        "英语",
+        "俄语",
+        "阿拉伯语",
+        "梵语",
+        "空之神殿",
+        "原神"
+      ],
+      "format": 2
+    },
+    "blocks": 48
+  },
+  {
     "file": "docs/samples/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",
@@ -455,6 +477,26 @@
     "blocks": 14
   },
   {
+    "file": "docs/samples/XinGanZhiFa.v2.md",
+    "meta": {
+      "id": "XinGanZhiFa",
+      "date": "2026-04-15",
+      "edited": [
+        "2026-04-16"
+      ],
+      "title": "新干支法",
+      "topics": [
+        "干支历",
+        "八字",
+        "《尔雅》",
+        "干支",
+        "太岁纪年法"
+      ],
+      "format": 2
+    },
+    "blocks": 84
+  },
+  {
     "file": "docs/samples/ZhiShuSheng.v2.md",
     "meta": {
       "id": "ZhiShuSheng",
@@ -483,6 +525,23 @@
       "format": 2
     },
     "blocks": 1
+  },
+  {
+    "file": "docs/samples/g106.v2.md",
+    "meta": {
+      "id": "g106",
+      "date": "2026-06-18",
+      "edited": [
+        "2026-06-22"
+      ],
+      "title": "26键五笔(98版)打字学习札记",
+      "topics": [
+        "输入法",
+        "五笔输入法"
+      ],
+      "format": 2
+    },
+    "blocks": 65
   },
   {
     "file": "docs/samples/h107.v2.md",
