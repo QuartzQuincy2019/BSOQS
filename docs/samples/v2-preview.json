@@ -106,6 +106,31 @@
     "html": "<div class=\"cross\"><p class=\"centered\"><strong>记甲辰八月十四子时天象</strong></p>\n<p class=\"centered\">皎皎玉盘攀南天，瑞星逐月羽垒穿，</p>\n<p class=\"centered\">七斗擎座望帝酒，东升明岁耀人间。</p>\n<p class=\"TI\">（皎洁满月攀上南方夜空，土星穿过羽林军、垒壁阵追逐明月，【南天】北斗七星伏于地平线上托举太微垣与酒杯相望【北天】，木星东升即将照耀人间。【东天】）</p></div>\n<p>------------------观星记录---------------</p>\n<p>观测时间：2024年9月16日（八月十四） 21:00-22:20【东八区】</p>\n<p>地点：山东省烟台市开发区北部、西北部</p>\n<p>光污染：较严重 天气：晴→少云 方式：裸眼 今夜MVP/最佳看点：满月、<strong>土星、织女一（织女星）、河鼓二（牛郎星）、天津四</strong></p>\n<p>可见星体（按可见度降序）：</p>\n<ol><li>【南天】满月</li><li>【南天·满月附近】土星、北落师门</li><li>【天顶】夏季大三角（河鼓二、天津四，织女一）（天鹰座、天鹅座、天琴座）</li><li>【东北天、东天】五车二（御夫座）、秋季四边形（星宿一、星宿二、壁宿一，壁宿二）（飞马座、仙女座）和飞马座诸星、天船三（英仙座）</li><li>【北天】勾陈一（北极星）（小熊座）、仙后座W形（王良四、王良一、策、阁道三、阁道二）、天钩五（仙王座）、北极二（小熊座）、北斗一（大熊座）、北斗五（大熊座）、北斗六（大熊座）</li><li>【西北天】天棓四（天龙座）、天棓三（天龙座）</li><li>【西天】侯（蛇夫座）</li></ol>"
   },
   {
+    "file": "docs/samples/LaDingYuFaYinYaoLing.v2.md",
+    "meta": {
+      "id": "LaDingYuFaYinYaoLing",
+      "date": "2025-02-10",
+      "title": "（古典）拉丁语发音要领",
+      "topics": [
+        "拉丁语",
+        "发音"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 12,
+    "html": "<p>拉丁语字母表（23个，没有J U W）：</p>\n<p>ABCDEFGHIKLMNOPQRSTVXYZ abcdefghiklmnopqrstuxyz</p>\n<p>注：含k的拉丁语词汇极少，其发音与c完全一致</p>\n<p>拉丁语的字母一般有固定的发音，固定的字母组合也有固定的发音。</p>\n<p>元音：<strong>Ae Ee Ii Oo Vu Yy</strong>（啊，欸，噫，哦，呜，鱼）</p>\n<p><strong>Ii</strong> 在i+元音时，会变成半元音 <strong>/j/</strong>。如 <em>iam /jam/，Iūnō /ju:no:/，iactātus /jakta:tus/，huius /hujus/。</em></p>\n<blockquote><p>字母“J”在公元9世纪后出现，起初是为了区分词首或辅音位置的“I”。因此如果见到带有字母“j”的拉丁语词汇，其发音为/j/，如“Julius”尤里乌斯，“Janus”雅努斯，“Juno”尤诺（不是朱诺），“Juppiter”尤匹特（不是朱庇特），“Janusapolis”雅努萨珀利斯（）</p></blockquote>\n<p>双元音：ae 'eye', au 'ou(t)', ei 'ai(d)', oe 'oi(l)' ,eu /eu/, ui '(q)ui(ck)'</p>\n<p>辅音：Rr为大舌颤音 ；Cc /k/ ；Gg /g/</p>\n<p>重音：单双音节重音在前。多音节的，如果倒数第二个音节是重读闭音节、或者包含长元音或者双元音，那么重音在倒数第二个音节，否则在倒数第三个音节。例如</p>\n<blockquote><p>Caesar: <strong>'Cae</strong> sar 凯撒<br> dominus：<strong>'do</strong> mi nus<br> rēgīna：rē <strong>'gī</strong> na<br> Centaurus: Cen <strong>'tau</strong> rus<br> ambulāmus: am bu <strong>'lā</strong> mus</p></blockquote>\n<p>还有其他规则，比如-ius/-ium单词的属格和呼格单数重读倒数第二个音节，比如Vergili: Ver 'gī li等，不多赘述。</p>"
+  },
+  {
     "file": "docs/samples/MJDDateConversionTable.v2.md",
     "meta": {
       "id": "MJDDateConversionTable",

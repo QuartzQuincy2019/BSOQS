@@ -23,6 +23,7 @@ const files = {
   mjd: path.join(root, 'docs/samples/MJDDateConversionTable.v2.md'),
   calendar: path.join(root, 'docs/samples/AboutBlogSpaceCalendar.v2.md'),
   ganying: path.join(root, 'docs/samples/GanYing.v2.md'),
+  lading: path.join(root, 'docs/samples/LaDingYuFaYinYaoLing.v2.md'),
 };
 
 function walk(node, fn) {
@@ -60,6 +61,7 @@ const mouban = parseDocument(fs.readFileSync(files.mouban, 'utf8'));
 const mjd = parseDocument(fs.readFileSync(files.mjd, 'utf8'));
 const calendar = parseDocument(fs.readFileSync(files.calendar, 'utf8'));
 const ganying = parseDocument(fs.readFileSync(files.ganying, 'utf8'));
+const lading = parseDocument(fs.readFileSync(files.lading, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -160,6 +162,12 @@ assert.strictEqual(count(ganying.blocks, 'heading'), 2);
 assert.strictEqual(count(ganying.blocks, 'paragraph'), 10);
 assert.strictEqual(count(ganying.blocks, 'image'), 1);
 
+assert.strictEqual(lading.meta.id, 'LaDingYuFaYinYaoLing');
+assert.strictEqual(count(lading.blocks, 'paragraph'), 12);
+assert.strictEqual(count(lading.blocks, 'quote'), 2);
+assert.strictEqual(count(lading.blocks, 'strong'), 8);
+assert.strictEqual(count(lading.blocks, 'em'), 1);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -175,6 +183,7 @@ const moHtml = renderDocument(mouban);
 const mjHtml = renderDocument(mjd);
 const calHtml = renderDocument(calendar);
 const ganyingHtml = renderDocument(ganying);
+const ladingHtml = renderDocument(lading);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -219,6 +228,9 @@ assert(calHtml.includes('<blockquote><p>《三国志·魏书·少帝纪第四》
 assert.strictEqual((calHtml.match(/<li>/g) || []).length, 15);
 assert(ganyingHtml.includes('<h2 class="centered-text">感樱</h2>'));
 assert(ganyingHtml.includes('<img src="./blogs/resources/e5b0ee.png" alt="濯村樱花节" width="300" title="濯村街景">'));
+assert(ladingHtml.includes('<strong>Ii</strong> 在i+元音时'));
+assert(ladingHtml.includes("<strong>'Cae</strong> sar 凯撒"));
+assert.strictEqual((ladingHtml.match(/<blockquote>/g) || []).length, 2);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -245,5 +257,6 @@ console.log('  MouBan: 1 quote, 7 headings, 11 paragraphs, literal [PPP]');
 console.log('  MJD: 3 zebtable tables, 32 rows');
 console.log('  Calendar: 5 headings, 11 paragraphs, 2 lists, 15 items');
 console.log('  GanYing: 1 cross container, 2 centered headings, 10 paragraphs, 1 image');
+console.log('  LaDing: 12 paragraphs (10 outer + 2 quote), 2 quotes, 8 strong, 1 em');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

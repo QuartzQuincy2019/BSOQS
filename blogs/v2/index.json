@@ -101,6 +101,30 @@
     "blocks": 7
   },
   {
+    "file": "docs/samples/LaDingYuFaYinYaoLing.v2.md",
+    "meta": {
+      "id": "LaDingYuFaYinYaoLing",
+      "date": "2025-02-10",
+      "title": "（古典）拉丁语发音要领",
+      "topics": [
+        "拉丁语",
+        "发音"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 12
+  },
+  {
     "file": "docs/samples/MJDDateConversionTable.v2.md",
     "meta": {
       "id": "MJDDateConversionTable",
