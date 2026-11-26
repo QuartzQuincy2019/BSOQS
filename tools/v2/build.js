@@ -6,6 +6,7 @@ const { parseDocument } = require('./parser');
 const { renderDocument, escapeText } = require('./render');
 
 const root = path.resolve(__dirname, '../..');
+const checkOnly = process.argv.includes('--check');
 const sampleDir = path.join(root, 'docs/samples');
 const files = fs.readdirSync(sampleDir)
   .filter(name => name.endsWith('.v2.md'))
@@ -64,12 +65,7 @@ ${cards}
 
   const outHtml = path.join(root, 'docs/samples/v2-preview.html');
   const outJson = path.join(root, 'docs/samples/v2-preview.json');
-  fs.writeFileSync(outHtml, html, 'utf8');
-  fs.writeFileSync(outJson, JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks, html: a.html })), null, 2), 'utf8');
-
-  // Runtime bootstrap: replace matching v1 posts with compiled v2 bodies.
   const v2Dir = path.join(root, 'blogs/v2');
-  fs.mkdirSync(v2Dir, { recursive: true });
   const byId = {};
   for (const article of articles) {
     if (article.meta && article.meta.id) byId[article.meta.id] = article.html;
@@ -91,8 +87,33 @@ ${cards}
     }
 })();
 `;
-  fs.writeFileSync(path.join(v2Dir, 'compiled.js'), runtime, 'utf8');
-  fs.writeFileSync(path.join(v2Dir, 'index.json'), JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks })), null, 2), 'utf8');
+  const previewJson = JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks, html: a.html })), null, 2);
+  const indexJson = JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks })), null, 2);
+  const outputs = [
+    [outHtml, html],
+    [outJson, previewJson],
+    [path.join(v2Dir, 'compiled.js'), runtime],
+    [path.join(v2Dir, 'index.json'), indexJson],
+  ];
+
+  if (checkOnly) {
+    const stale = [];
+    for (const [file, content] of outputs) {
+      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+      if (current !== content) stale.push(path.relative(root, file));
+    }
+    if (stale.length) {
+      console.error('v2 generated files are stale:');
+      stale.forEach(f => console.error('  ' + f));
+      process.exitCode = 1;
+    } else {
+      console.log('v2 generated files are up to date');
+    }
+    return;
+  }
+
+  fs.mkdirSync(v2Dir, { recursive: true });
+  for (const [file, content] of outputs) fs.writeFileSync(file, content, 'utf8');
   console.log('wrote', path.relative(root, outHtml), 'and', path.relative(root, outJson));
   console.log('wrote', path.relative(root, path.join(v2Dir, 'compiled.js')), 'and', path.relative(root, path.join(v2Dir, 'index.json')));
 }

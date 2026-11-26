@@ -14,6 +14,7 @@ const files = {
   j110: path.join(root, 'docs/samples/j110.v2.md'),
   j109: path.join(root, 'docs/samples/j109.v2.md'),
   epilogue: path.join(root, 'docs/samples/Epilogue.v2.md'),
+  tighnari: path.join(root, 'docs/samples/TighnariPronunciation.v2.md'),
 };
 
 function walk(node, fn) {
@@ -42,6 +43,7 @@ const k111 = parseDocument(fs.readFileSync(files.k111, 'utf8'));
 const j110 = parseDocument(fs.readFileSync(files.j110, 'utf8'));
 const j109 = parseDocument(fs.readFileSync(files.j109, 'utf8'));
 const epilogue = parseDocument(fs.readFileSync(files.epilogue, 'utf8'));
+const tighnari = parseDocument(fs.readFileSync(files.tighnari, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -78,12 +80,28 @@ assert.strictEqual(epilogue.meta.id, 'Epilogue');
 assert.strictEqual(count(epilogue.blocks, 'paragraph'), 1);
 assert.strictEqual(count(epilogue.blocks, 'br'), 1);
 
+assert.strictEqual(tighnari.meta.id, 'TighnariPronunciation');
+assert.strictEqual(count(tighnari.blocks, 'paragraph'), 13);
+assert.strictEqual(count(tighnari.blocks, 'heading'), 1);
+assert.strictEqual(count(tighnari.blocks, 'code'), 5);
+let araSpans = 0;
+let naskhSpans = 0;
+walk(tighnari, node => {
+  if (node.type === 'span' && node.attrs) {
+    if (node.attrs.classes.includes('ara')) araSpans++;
+    if (node.attrs.classes.includes('naskh')) naskhSpans++;
+  }
+});
+assert.strictEqual(araSpans, 8);
+assert.strictEqual(naskhSpans, 3);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
 const j110Html = renderDocument(j110);
 const j109Html = renderDocument(j109);
 const eHtml = renderDocument(epilogue);
+const tHtml = renderDocument(tighnari);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -103,6 +121,11 @@ assert(j110Html.includes('target="_blank" rel="noopener"'));
 assert(j109Html.includes('./external/j109.html'));
 assert(eHtml.includes('<p class="cross">'));
 assert(eHtml.includes('<br>'));
+assert(tHtml.includes('<h3>注释</h3>'));
+assert(tHtml.includes('class="naskh"'));
+assert(tHtml.includes('class="ara"'));
+assert(tHtml.includes('lang="ar" dir="rtl"'));
+assert(!tHtml.includes('v[%{ara}'));
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -120,5 +143,6 @@ console.log('  sample: 7 headings, 10 tables, 4 columns, 7 lists');
 console.log('  k111: 2 paragraphs, 1 emphasis, 1 strong');
 console.log('  j109/j110: 3 paragraphs, 2 links, 1 strong');
 console.log('  Epilogue: 1 cross paragraph, 1 br');
+console.log('  Tighnari: 13 paragraphs, 8 ara, 3 naskh, 5 code');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

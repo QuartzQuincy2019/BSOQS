@@ -9,9 +9,10 @@
 - **k111**：最短迁移样本，普通段落 + 行内强调；
 - **j109 / j110**：链接、代码、外部页面入口；
 - **Epilogue**：`.cross` 段落 + `<br>`；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的六篇样本预览。
+- **TighnariPronunciation**：阿拉伯语 RTL span + 注释；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的七篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这六篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这七篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 
