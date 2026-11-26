@@ -53,6 +53,25 @@
     "blocks": 7
   },
   {
+    "file": "docs/samples/GanYing.v2.md",
+    "meta": {
+      "id": "GanYing",
+      "date": "2026-04-19",
+      "edited": [
+        "2026-04-16"
+      ],
+      "title": "《感樱》",
+      "authors": [
+        {
+          "user": "VDelta46",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 1
+  },
+  {
     "file": "docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
     "meta": {
       "id": "JiJiaChenBaYueShiSiZiShiTianXiang",

@@ -17,9 +17,10 @@
 - **MouBanHuiLaDingYuJieXi**：quote + h2/h3，`[PPP]` 修正为字面文本；
 - **MJDDateConversionTable**：3 个 `.zebtable` 纯表格；
 - **AboutBlogSpaceCalendar**：标题 + 两列快捷键表 + quote + 字面 `<700`；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十四篇样本预览。
+- **GanYing**：`.cross` 容器 + 居中标题 + 长段落 + 题图；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十五篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这十四篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这十五篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 
