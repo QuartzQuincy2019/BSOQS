@@ -187,9 +187,14 @@ function generatePostBody(blog) {
     var bodyHr2 = document.createElement("hr");
     bodyHr2.classList.add("body_hr2");
     bodyArea.append(bodyHr2, bodyHr1);
-    var totalText = blog.contents.join(" ");
-    // 只解析并追加正文，避免用 innerHTML += 重新解析已生成的作者区和分隔线
-    bodyArea.insertAdjacentHTML("beforeend", parseMixed(totalText));
+    if (blog.format === 2 && blog.html) {
+        // v2 正文由构建阶段编译，运行时只负责插入可信 HTML
+        bodyArea.insertAdjacentHTML("beforeend", blog.html);
+    } else {
+        var totalText = blog.contents.join(" ");
+        // 只解析并追加正文，避免用 innerHTML += 重新解析已生成的作者区和分隔线
+        bodyArea.insertAdjacentHTML("beforeend", parseMixed(totalText));
+    }
     return bodyArea;
 }
 

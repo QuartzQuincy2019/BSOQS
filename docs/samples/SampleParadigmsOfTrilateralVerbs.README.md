@@ -1,4 +1,4 @@
-# SampleParadigmsOfTrilateralVerbs 的 v2 转写样本
+﻿# SampleParadigmsOfTrilateralVerbs 的 v2 转写样本
 
 第二篇样本，重点验证：
 
@@ -86,7 +86,7 @@ v2：
 ```text
 :::columns {.suitcase}
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 过去式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | {colspan=4} فَعلْتُ `faꜥ?ltu` |
 | 复数 | {colspan=4} فَعلْنَا `faꜥ?lnā` |
@@ -119,13 +119,13 @@ v2：
 ```text
 :::columns {.suitcase}
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?la` | `yafꜥ?lu` | 第三人称阳性单数 |
 :::
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?lat` | `tafꜥ?lu` | 第三人称阴性单数 |
@@ -153,3 +153,4 @@ v2：
 - 表格行数按视觉行统计，`colspan` 行会少于“逻辑列数”；
 - 当前 v1 页面不受影响；
 - 如果这个写法认可，下一步可以开始实现 v2 的最小解析器（先支持 h107 + 本篇用到的子集）。
+

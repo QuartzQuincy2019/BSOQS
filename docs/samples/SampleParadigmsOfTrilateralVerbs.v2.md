@@ -1,4 +1,4 @@
----
+﻿---
 id: SampleParadigmsOfTrilateralVerbs
 date: 2026-02-20
 title: 三母简式动词的6种范式和变位体系
@@ -74,7 +74,7 @@ format: 2
 
 :::columns {.suitcase}
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?la` | `yafꜥ?lu` | 第三人称阳性单数 |
@@ -86,7 +86,7 @@ format: 2
 | فَعُلَ | يَفْعُلُ | u-u |
 :::
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?lat` | `tafꜥ?lu` | 第三人称阴性单数 |
@@ -98,7 +98,7 @@ format: 2
 | فَعُلَتْ | تَفْعُلُ | u-u |
 :::
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?lā` | `yafꜥ?lāni` | 第三人称阳性双数 |
@@ -110,7 +110,7 @@ format: 2
 | فَعُلَا | يَفْعُلَانِ | u-u |
 :::
 
-:::table {.ara inlineblock}
+:::table {.ara .inlineblock}
 | 过去式 | 现在式 | 注释 |
 | --- | --- | --- |
 | `faꜥ?latā` | `tafꜥ?lāni` | 第三人称阴性双数 |
@@ -132,14 +132,14 @@ format: 2
 
 :::columns {.suitcase}
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 过去式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | فَعلَ | `faꜥ?la` | فَعلَتْ | `faꜥ?lat` |
 | 双数 | فَعلَا | `faꜥ?lā` | فَعلَتَا | `faꜥ?latā` |
 | 复数 | فَعلُوا | `faꜥ?lū` | فَعلْنَ | `faꜥ?lna` |
 :::
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 现在式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | يَفْعلُ | `yafꜥ?lu` | تَفْعلُ | `tafꜥ?lu` |
 | 双数 | يَفْعلَانِ | `yafꜥ?lāni` | تَفْعلَانِ | `tafꜥ?lāni` |
@@ -154,13 +154,13 @@ format: 2
 
 :::columns {.suitcase}
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 过去式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | {colspan=4} فَعلْتُ `faꜥ?ltu` |
 | 复数 | {colspan=4} فَعلْنَا `faꜥ?lnā` |
 :::
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 现在式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | {colspan=4} أفْعلُ `'afaꜥ?lu` |
 | 复数 | {colspan=4} نَفْعلُ `nafꜥ?lu` |
@@ -172,14 +172,14 @@ format: 2
 
 :::columns {.suitcase}
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 过去式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | فَعلْتَ | `faꜥ?lta` | فَعلْتِ | `faꜥ?lti` |
 | 双数 | {colspan=4} فَعلْتُمَا `faꜥ?ltumā` |
 | 复数 | فَعلْتُمْ | `faꜥ?ltum` | فَعلْتُنَّ | `faꜥ?ltunna` |
 :::
 
-:::table {.ara inlineblock header=false}
+:::table {.ara .inlineblock header=false}
 | 现在式变位 | 阳性 | 转写 | 阴性 | 转写 |
 | 单数 | تَفْعلُ | `tafꜥ?lu` | تَفْعلِينَ | `tafꜥ?līna` |
 | 双数 | {colspan=4} تَفْعلَانِ `tafꜥ?lāni` |
@@ -193,3 +193,4 @@ format: 2
 阿拉伯字母分为**刚母**和**柔母**。[ا و ي]{.ara}三个字母属于柔母，剩余的字母属于刚母。词根不包含任何柔母的动词，叫做**刚性动词**，包含的，叫做**柔性动词**。刚性动词的变位往往非常规则，而柔性动词的变位略复杂。
 
 上面展示的这一套动词变位规则，适用于所有动词。只是根据动词的种类不同略有变体罢了。
+

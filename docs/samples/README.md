@@ -6,6 +6,9 @@
 
 - **h107**：本篇，图片 / 表格合并 / 引用出处为主；
 - [SampleParadigmsOfTrilateralVerbs](SampleParadigmsOfTrilateralVerbs.README.md)：列表 / 多表并排 / 合并单元格为主。
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的两篇样本预览。
+
+页面已通过 `blogs/v2/compiled.js` 接入这两篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 

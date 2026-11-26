@@ -280,7 +280,8 @@ blockquote {
         padding-left: 0.5em;
     }
 
-    quote {
+    quote,
+    q {
         margin: 0.3em;
     }
 }
@@ -290,14 +291,20 @@ blockquote * {
     font-style: italic;
 }
 
-quote {
+quote,
+q {
     display: inline;
     margin: 0.5em;
     font-style: italic;
     color: var(--weak-text-color);
 }
 
-quote strong {
+q {
+    quotes: none;
+}
+
+quote strong,
+q strong {
     color: var(--weak-text-color);
 }
 

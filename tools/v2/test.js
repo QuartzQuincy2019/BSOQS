@@ -1,0 +1,83 @@
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { parseDocument, parseInline } = require('./parser');
+const { renderDocument, renderInline } = require('./render');
+
+const root = path.resolve(__dirname, '../..');
+const files = {
+  h107: path.join(root, 'docs/samples/h107.v2.md'),
+  sample: path.join(root, 'docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md'),
+};
+
+function walk(node, fn) {
+  if (!node || typeof node !== 'object') return;
+  fn(node);
+  if (Array.isArray(node.blocks)) node.blocks.forEach(n => walk(n, fn));
+  if (Array.isArray(node.children)) node.children.forEach(n => walk(n, fn));
+  if (Array.isArray(node.items)) node.items.forEach(n => walk(n, fn));
+  if (Array.isArray(node.header)) node.header.cells.forEach(n => walk(n, fn));
+  if (Array.isArray(node.rows)) node.rows.forEach(r => r.cells.forEach(n => walk(n, fn)));
+  if (Array.isArray(node.caption)) node.caption.forEach(n => walk(n, fn));
+}
+
+function count(blocks, type) {
+  let n = 0;
+  for (const b of blocks) {
+    if (b.type === type) n++;
+    if (b.children) n += count(b.children, type);
+  }
+  return n;
+}
+
+const h107 = parseDocument(fs.readFileSync(files.h107, 'utf8'));
+const sample = parseDocument(fs.readFileSync(files.sample, 'utf8'));
+
+assert.strictEqual(h107.meta.id, 'h107');
+assert.strictEqual(h107.meta.format, 2);
+assert.strictEqual(count(h107.blocks, 'heading'), 16);
+assert.strictEqual(count(h107.blocks, 'table'), 5);
+assert.strictEqual(count(h107.blocks, 'quote'), 5);
+assert.strictEqual(count(h107.blocks, 'image'), 10);
+
+let h107Rows = 0;
+walk(h107, n => { if (n.type === 'table') h107Rows += (n.header ? 1 : 0) + n.rows.length; });
+assert.strictEqual(h107Rows, 83);
+
+assert.strictEqual(sample.meta.id, 'SampleParadigmsOfTrilateralVerbs');
+assert.strictEqual(count(sample.blocks, 'heading'), 7);
+assert.strictEqual(count(sample.blocks, 'table'), 10);
+assert.strictEqual(count(sample.blocks, 'columns'), 4);
+assert.strictEqual(count(sample.blocks, 'list'), 7);
+let orderedLists = 0;
+walk(sample, n => { if (n.type === 'list' && n.ordered) orderedLists++; });
+assert.strictEqual(orderedLists, 1);
+
+const hHtml = renderDocument(h107);
+const sHtml = renderDocument(sample);
+
+assert(hHtml.includes('<p class="TI">'));
+assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
+assert(!hHtml.includes('source='), 'internal quote attributes must not leak into HTML');
+assert(hHtml.includes('<cite>——老舍《鼓书艺人》(1938)</cite>'));
+assert(hHtml.includes('<div class="TW"><table>'));
+assert(sHtml.includes('<div class="suitcase"><div><table class="ara inlineblock">'));
+assert(!sHtml.includes('<div class="suitcase"><div><div class="TW">'), 'tables in columns must not get a TW wrapper');
+assert(sHtml.includes('<td colspan="4">'));
+assert(sHtml.includes('lang="ar" dir="rtl"'));
+assert(!sHtml.includes('[فَعَلَ]'), 'v1 paragraph brackets must not be retained');
+assert(sHtml.includes('<tbody><tr><td>过去式变位</td>'), 'header=false table must not emit thead');
+
+const ruby = renderInline(parseInline('ruby[这|P]'));
+assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
+
+const arabic = renderInline(parseInline('[الطغنري]{.naskh}'));
+assert(arabic.includes('lang="ar" dir="rtl"'));
+assert(arabic.includes('class="naskh"'));
+
+console.log('v2 parser/render tests: OK');
+console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');
+console.log('  sample: 7 headings, 10 tables, 4 columns, 7 lists');
+console.log('  rendered chars:', hHtml.length, '+', sHtml.length);
