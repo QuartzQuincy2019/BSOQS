@@ -430,6 +430,8 @@ assert(g106Html.includes('<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>'));
 assert(g106Html.includes('<ruby>几天<rp>(</rp><rt>WTGD</rt><rp>)</rp></ruby>'));
 assert.strictEqual((g106Html.match(/<ruby>/g) || []).length, 114);
 assert.strictEqual((g106Html.match(/<table class="ex">/g) || []).length, 4);
+assert.strictEqual((g106Html.match(/href="\.\/external\/g106[1-4]\.html"/g) || []).length, 4);
+assert(g106Html.includes('class="external"'));
 assert(newrulesHtml.includes('<h1>一、行内元素</h1>'));
 assert(newrulesHtml.includes('<h1>二、块状元素</h1>'));
 assert(newrulesHtml.includes('<h1>三、其他</h1>'));
