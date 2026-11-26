@@ -3,6 +3,9 @@
 
 var searchActive = false;
 var searchIndex = null;
+var searchResults = [];
+var searchQuery = "";
+var searchSavedPage = 1;
 var searchTimer = 0;
 var searchElements = null;
 
@@ -211,6 +214,8 @@ function openSearchResult(blogId) {
     defaultSearchMeta();
     leaveSearchMode();
     searchActive = false;
+    searchResults = [];
+    searchQuery = "";
     showPageControls();
 
     currentPage = Math.floor(index / POSTS_IN_ONE_PAGE) + 1;
@@ -224,18 +229,42 @@ function openSearchResult(blogId) {
     if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function renderSearchPage(pageNumber) {
+    var totalPages = Math.max(1, Math.ceil(searchResults.length / POSTS_IN_ONE_PAGE));
+    pageNumber = Math.min(Math.max(1, pageNumber), totalPages);
+    currentPage = pageNumber;
+
+    var host = getSearchResultsHost();
+    host.innerHTML = "";
+    var list = document.createElement("div");
+    list.className = "card search-results-card";
+    searchResults
+        .slice((pageNumber - 1) * POSTS_IN_ONE_PAGE, pageNumber * POSTS_IN_ONE_PAGE)
+        .forEach(function (result) {
+            list.appendChild(createSearchResultRow(result));
+        });
+    host.appendChild(list);
+
+    showPageControls();
+    regeneratePageButtons();
+    generatePageInfo(pageNumber);
+}
+
 function renderSearchResults(query, results) {
     var elements = getSearchElements();
     var host = getSearchResultsHost();
-    enterSearchMode();
-    hidePageControls();
+    if (!searchActive) searchSavedPage = currentPage;
     searchActive = true;
+    searchQuery = query;
+    searchResults = results;
+    enterSearchMode();
 
     if (!results.length) {
         var empty = document.createElement("div");
         empty.className = "search-empty";
         empty.textContent = "没有找到与“" + query + "”匹配的帖子。";
         host.appendChild(empty);
+        hidePageControls();
         if (elements.meta) {
             elements.meta.textContent = "“" + query + "” 没有匹配结果。";
         }
@@ -245,16 +274,13 @@ function renderSearchResults(query, results) {
     var titleCount = 0;
     var topicCount = 0;
     var contentCount = 0;
-    var list = document.createElement("div");
-    list.className = "card search-results-card";
-
     results.forEach(function (result) {
         if (result.titleHits) titleCount++;
         if (result.topicHits) topicCount++;
         if (result.contentHits) contentCount++;
-        list.appendChild(createSearchResultRow(result));
     });
-    host.appendChild(list);
+
+    renderSearchPage(1);
 
     if (elements.meta) {
         elements.meta.textContent =
@@ -279,9 +305,13 @@ function clearSearch() {
     if (elements.input) elements.input.value = "";
     defaultSearchMeta();
     if (!searchActive) return;
+    var restorePage = searchSavedPage || currentPage || 1;
     leaveSearchMode();
     searchActive = false;
+    searchResults = [];
+    searchQuery = "";
     showPageControls();
+    currentPage = restorePage;
     renderPage(currentPage);
     regeneratePageButtons();
     generatePageInfo(currentPage);

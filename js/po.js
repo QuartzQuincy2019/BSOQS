@@ -78,15 +78,18 @@ pageButtonRenderObserver.observe(document.getElementById("BlogSpace"), { childLi
 
 
 //根据当前页数显示按钮
+function getTotalPageCount() {
+    if (searchActive) {
+        return Math.max(1, Math.ceil(searchResults.length / POSTS_IN_ONE_PAGE));
+    }
+    return Math.ceil(blogs.length / POSTS_IN_ONE_PAGE);
+}
+
 function regeneratePageButtons() {
     var pageButtonArea = document.getElementById("pageButtonArea");
-    if (searchActive) {
-        pageButtonArea.style.display = "none";
-        return;
-    }
     pageButtonArea.style.display = "";
     pageButtonArea.innerHTML = "";
-    var totalPages = Math.ceil(blogs.length / POSTS_IN_ONE_PAGE);
+    var totalPages = getTotalPageCount();
     if (totalPages < 1) return;
 
     //首尾页常驻，中间只显示当前页附近的页码
@@ -155,10 +158,24 @@ function getPagePostTitles(pageNumber) {
 }
 
 function generatePageInfo(pageNumber) {
-    if (searchActive) return;
     var E_PageInfo = document.getElementById("PageInfo");
     E_PageInfo.innerHTML = "";
-    var totalPages = Math.ceil(blogs.length / POSTS_IN_ONE_PAGE);
+    if (searchActive) {
+        var searchTotal = getTotalPageCount();
+        var searchInfo1 = document.createElement("p");
+        searchInfo1.id = "PageInfoTimeSpan";
+        searchInfo1.innerHTML =
+            "Search Page " + pageNumber + " / " + searchTotal + " | “" + searchQuery + "”";
+        var searchInfo2 = document.createElement("p");
+        searchInfo2.id = "PageInfoTitles";
+        searchInfo2.innerHTML = searchResults
+            .slice((pageNumber - 1) * POSTS_IN_ONE_PAGE, pageNumber * POSTS_IN_ONE_PAGE)
+            .map(result => result.blog.title)
+            .join(", &nbsp;&nbsp;&nbsp;");
+        E_PageInfo.append(searchInfo1, searchInfo2);
+        return;
+    }
+    var totalPages = getTotalPageCount();
     var info1 = document.createElement("p");
     info1.id = "PageInfoTimeSpan";
     info1.innerHTML = "Page " + pageNumber + " / " + totalPages + " | " + getPageTimeSpan(pageNumber);
@@ -193,7 +210,17 @@ function filterBlogWithTopics(_topics) {
 
 // 封包换页函数，供外部调用
 function switchToPage(pageNumber) {
-    if (searchActive) return;
+    if (searchActive) {
+        if (!searchResults.length) return;
+        if (pageNumber < 1 || pageNumber > getTotalPageCount()) return;
+        currentPage = pageNumber;
+        renderSearchPage(pageNumber);
+        document.getElementById("PostSearchArea").scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+        return;
+    }
     currentPage = pageNumber;
     generatePageInfo(currentPage);
     renderPage(currentPage);
@@ -205,10 +232,9 @@ function switchToPage(pageNumber) {
 
 window.addEventListener("keydown", (e) => {
     if (isTypingTarget(e.target) || e.isComposing) return;
-    if (searchActive) return;
     if (e.key == "]") {
         e.preventDefault();
-        if (currentPage < Math.ceil(blogs.length / POSTS_IN_ONE_PAGE)) {
+        if (currentPage < getTotalPageCount()) {
             switchToPage(currentPage + 1);
         }
     }
