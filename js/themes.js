@@ -26,6 +26,7 @@ function changeTheme() {
 }
 
 window.addEventListener("keydown", (e) => {
+    if (isTypingTarget(e.target) || e.isComposing) return;
     if (e.key == "c") {
         e.preventDefault();
         changeTheme();

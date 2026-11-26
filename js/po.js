@@ -204,6 +204,7 @@ function switchToPage(pageNumber) {
 }
 
 window.addEventListener("keydown", (e) => {
+    if (isTypingTarget(e.target) || e.isComposing) return;
     if (searchActive) return;
     if (e.key == "]") {
         e.preventDefault();

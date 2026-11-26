@@ -301,6 +301,7 @@ function initSearch() {
     });
 
     elements.input.addEventListener("keydown", function (event) {
+        if (event.isComposing) return;
         if (event.key === "Enter") {
             event.preventDefault();
             clearTimeout(searchTimer);

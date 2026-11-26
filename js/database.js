@@ -37,6 +37,18 @@ const ROLES = {
 
 const POSTS_IN_ONE_PAGE = 5;// 每页显示的博客数量
 
+// 全局快捷键必须让位给输入框、文本域和可编辑区域。
+function isTypingTarget(target) {
+    if (!target || typeof target !== "object") return false;
+    const tag = (target.tagName || "").toLowerCase();
+    return (
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        target.isContentEditable === true
+    );
+}
+
 
 
 // 节日注册

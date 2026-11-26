@@ -499,6 +499,7 @@ function resumeCalendarRefresher() {
 }
 
 window.addEventListener("keydown", (e) => {
+    if (isTypingTarget(e.target) || e.isComposing) return;
     let keySet = ["-", "=", "o", "p", "k", "l", "m", ",", ".", "/", "0"];
     if (keySet.includes(e.key)) {
         e.preventDefault();
