@@ -26,9 +26,10 @@
 - **AboutColumbinaHyposelenia**：10 个标题、80 个段落、10 个 quote、`.cross.centered-text` 容器；
 - **TheThemeSongOfNodKrai**：5 个标题、143 个段落、38 个 quote；
 - **BlogSpaceEditRules**：8 个标题、54 个段落、175 个行内代码、2 个列表；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十三篇样本预览。
+- **KaiMiSiQiGuoMingRenMingDan**：15 个标题、12 个 `.zebtable`、164 行；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十四篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这二十三篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这二十四篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 

@@ -31,6 +31,7 @@ const files = {
   columbina: path.join(root, 'docs/samples/AboutColumbinaHyposelenia.v2.md'),
   theme: path.join(root, 'docs/samples/TheThemeSongOfNodKrai.v2.md'),
   rules: path.join(root, 'docs/samples/BlogSpaceEditRules.v2.md'),
+  kaimi: path.join(root, 'docs/samples/KaiMiSiQiGuoMingRenMingDan.v2.md'),
 };
 
 function walk(node, fn) {
@@ -76,6 +77,7 @@ const participle = parseDocument(fs.readFileSync(files.participle, 'utf8'));
 const columbina = parseDocument(fs.readFileSync(files.columbina, 'utf8'));
 const theme = parseDocument(fs.readFileSync(files.theme, 'utf8'));
 const rules = parseDocument(fs.readFileSync(files.rules, 'utf8'));
+const kaimi = parseDocument(fs.readFileSync(files.kaimi, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -254,6 +256,15 @@ let rulesItems = 0;
 walk(rules, n => { if (n.type === 'list') rulesItems += n.items.length; });
 assert.strictEqual(rulesItems, 14);
 
+assert.strictEqual(kaimi.meta.id, 'KaiMiSiQiGuoMingRenMingDan');
+const kaimiCounts = {};
+walk(kaimi, n => { if (n.type) kaimiCounts[n.type] = (kaimiCounts[n.type] || 0) + 1; });
+assert.strictEqual(kaimiCounts.heading, 15);
+assert.strictEqual(kaimiCounts.table, 12);
+let kaimiRows = 0;
+walk(kaimi, n => { if (n.type === 'table') kaimiRows += (n.header ? 1 : 0) + n.rows.length; });
+assert.strictEqual(kaimiRows, 164);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -277,6 +288,7 @@ const participleHtml = renderDocument(participle);
 const columbinaHtml = renderDocument(columbina);
 const themeHtml = renderDocument(theme);
 const rulesHtml = renderDocument(rules);
+const kaimiHtml = renderDocument(kaimi);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -346,6 +358,9 @@ assert.strictEqual((themeHtml.match(/<blockquote>/g) || []).length, 38);
 assert(rulesHtml.includes('<h2>4.2 单字母标识符</h2>'));
 assert(rulesHtml.includes('<code>&lt;p&gt;</code>'));
 assert.strictEqual((rulesHtml.match(/<ul>/g) || []).length, 2);
+assert.strictEqual((kaimiHtml.match(/<table class="zebtable">/g) || []).length, 12);
+assert(kaimiHtml.includes('<tr class="nebucoffee">'));
+assert.strictEqual((kaimiHtml.match(/<tr\b/g) || []).length, 164);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -383,5 +398,6 @@ console.log('  Participle: 15 headings, 85 paragraphs, 18 quotes, 2 lists/8 item
 console.log('  Columbina: 10 headings, 80 paragraphs, 10 quotes, 1 container');
 console.log('  ThemeSong: 5 headings, 143 paragraphs, 38 quotes');
 console.log('  EditRules: 8 headings, 54 paragraphs, 175 code, 2 lists/14 items');
+console.log('  KaiMi: 15 headings, 12 tables, 164 rows');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
