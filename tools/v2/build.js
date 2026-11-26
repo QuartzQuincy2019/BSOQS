@@ -6,10 +6,11 @@ const { parseDocument } = require('./parser');
 const { renderDocument, escapeText } = require('./render');
 
 const root = path.resolve(__dirname, '../..');
-const files = [
-  path.join(root, 'docs/samples/h107.v2.md'),
-  path.join(root, 'docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md'),
-];
+const sampleDir = path.join(root, 'docs/samples');
+const files = fs.readdirSync(sampleDir)
+  .filter(name => name.endsWith('.v2.md'))
+  .sort()
+  .map(name => path.join(sampleDir, name));
 
 function build() {
   const articles = files.map(file => {

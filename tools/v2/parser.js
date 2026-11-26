@@ -544,20 +544,47 @@ function parseBlocks(lines, context = {}) {
       continue;
     }
 
-    // list (flat; nested lists are handled by indentation in a later pass)
+    // list (supports indented nested lists)
     const listStart = line.match(/^(\s*)([-+*]|\d+[.)])\s+(.*)$/);
     if (listStart) {
       const baseIndent = listStart[1].length;
       const ordered = /\d/.test(listStart[2]);
+      const start = ordered ? parseInt(listStart[2], 10) : null;
       const items = [];
+      const listRegex = /^(\s*)([-+*]|\d+[.)])\s+(.*)$/;
       while (i < lines.length) {
-        const m = lines[i].match(/^(\s*)([-+*]|\d+[.)])\s+(.*)$/);
-        if (!m || m[1].length < baseIndent) break;
-        if (m[1].length > baseIndent) { i++; continue; }
-        items.push({ attrs: emptyAttrs(), children: parseInline(m[3]) });
+        const m = lines[i].match(listRegex);
+        if (!m || m[1].length !== baseIndent) break;
+        const item = { attrs: emptyAttrs(), children: parseInline(m[3]) };
         i++;
+        const continuation = [];
+        while (i < lines.length) {
+          const raw = lines[i];
+          if (isBlank(raw)) {
+            let k = i + 1;
+            while (k < lines.length && isBlank(lines[k])) k++;
+            if (k < lines.length && lines[k].match(listRegex) && lines[k].match(listRegex)[1].length > baseIndent) {
+              continuation.push('');
+              i++;
+              continue;
+            }
+            break;
+          }
+          const indent = (raw.match(/^\s*/) || [''])[0].length;
+          const next = raw.match(listRegex);
+          if (next && next[1].length === baseIndent) break;
+          if (indent <= baseIndent) break;
+          continuation.push(raw);
+          i++;
+        }
+        if (continuation.some(l => l.trim())) {
+          const indents = continuation.filter(l => l.trim()).map(l => (l.match(/^\s*/) || [''])[0].length);
+          const minIndent = indents.length ? Math.min.apply(null, indents) : 0;
+          item.blocks = parseBlocks(continuation.map(l => l.slice(Math.min(minIndent, l.length))));
+        }
+        items.push(item);
       }
-      blocks.push({ type: 'list', ordered, items, attrs: emptyAttrs(), line: i + 1 });
+      blocks.push({ type: 'list', ordered, start: start && start !== 1 ? start : null, items, attrs: emptyAttrs(), line: i + 1 });
       continue;
     }
 

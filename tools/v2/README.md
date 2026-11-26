@@ -25,7 +25,7 @@ node tools/v2/build.js
 - frontmatter：id/date/edited/title/authors/topics/format
 - 段落、`.TI` 等块级属性
 - `#`–`######` 标题
-- `-` / `1.` 列表
+- `-` / `1.` 列表，含缩进嵌套
 - `>` 引用
 - `:::table`（thead/tbody、`header=false`、`colspan`/`rowspan`、caption、`|>` 行属性）
 - `:::columns {.suitcase}`
@@ -37,17 +37,15 @@ node tools/v2/build.js
 
 ## 尚未覆盖
 
-- 嵌套列表缩进
 - 表格行属性的完整语法
 - 多 `<rt>` / 复杂 ruby
-- 与 `BlogSpace.html` 的运行时接线
 - 现有 27 篇文章的迁移
 
 ## 页面接入
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前已接入页面的是 h107 和 SampleParadigmsOfTrilateralVerbs；其余 25 篇仍是 v1。
+当前已接入页面的是 h107、SampleParadigmsOfTrilateralVerbs 和 k111；其余 24 篇仍是 v1。
 
 ## 当前阶段
 

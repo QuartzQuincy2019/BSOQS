@@ -10,6 +10,7 @@ const root = path.resolve(__dirname, '../..');
 const files = {
   h107: path.join(root, 'docs/samples/h107.v2.md'),
   sample: path.join(root, 'docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md'),
+  k111: path.join(root, 'docs/samples/k111.v2.md'),
 };
 
 function walk(node, fn) {
@@ -34,6 +35,7 @@ function count(blocks, type) {
 
 const h107 = parseDocument(fs.readFileSync(files.h107, 'utf8'));
 const sample = parseDocument(fs.readFileSync(files.sample, 'utf8'));
+const k111 = parseDocument(fs.readFileSync(files.k111, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -55,8 +57,14 @@ let orderedLists = 0;
 walk(sample, n => { if (n.type === 'list' && n.ordered) orderedLists++; });
 assert.strictEqual(orderedLists, 1);
 
+assert.strictEqual(k111.meta.id, 'k111');
+assert.strictEqual(k111.meta.format, 2);
+assert.strictEqual(count(k111.blocks, 'paragraph'), 2);
+assert.strictEqual(count(k111.blocks, 'heading'), 0);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
+const kHtml = renderDocument(k111);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -69,6 +77,8 @@ assert(sHtml.includes('<td colspan="4">'));
 assert(sHtml.includes('lang="ar" dir="rtl"'));
 assert(!sHtml.includes('[فَعَلَ]'), 'v1 paragraph brackets must not be retained');
 assert(sHtml.includes('<tbody><tr><td>过去式变位</td>'), 'header=false table must not emit thead');
+assert(kHtml.includes('<p>“飞马当空，银河斜挂。”</p>'));
+assert(kHtml.includes('<p class="TI">北半球秋季星空看点是<span class="emphasis">秋季四边形</span>，由<strong>毕宿二</strong>（仙女座α）</p>'));
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -77,7 +87,12 @@ const arabic = renderInline(parseInline('[الطغنري]{.naskh}'));
 assert(arabic.includes('lang="ar" dir="rtl"'));
 assert(arabic.includes('class="naskh"'));
 
+const nested = renderDocument(parseDocument('- parent\n  - child A\n  - child B\n- sibling\n'));
+assert.strictEqual(nested, '<ul><li>parent<ul><li>child A</li><li>child B</li></ul></li><li>sibling</li></ul>');
+
 console.log('v2 parser/render tests: OK');
 console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');
 console.log('  sample: 7 headings, 10 tables, 4 columns, 7 lists');
-console.log('  rendered chars:', hHtml.length, '+', sHtml.length);
+console.log('  k111: 2 paragraphs, 1 emphasis, 1 strong');
+console.log('  nested list: OK');
+console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

@@ -84,7 +84,11 @@ function renderBlocks(blocks, context = {}) {
       case 'list': {
         const tag = block.ordered ? 'ol' : 'ul';
         const start = block.ordered && block.start && block.start !== 1 ? ` start="${block.start}"` : '';
-        return `<${tag}${start}${attrsToString(block.attrs || { classes: [] })}>${block.items.map(item => `<li${attrsToString(item.attrs || { classes: [] })}>${renderInline(item.children)}</li>`).join('')}</${tag}>`;
+        const items = block.items.map(item => {
+          const nested = item.blocks && item.blocks.length ? renderBlocks(item.blocks, context) : '';
+          return `<li${attrsToString(item.attrs || { classes: [] })}>${renderInline(item.children)}${nested}</li>`;
+        }).join('');
+        return `<${tag}${start}${attrsToString(block.attrs || { classes: [] })}>${items}</${tag}>`;
       }
       case 'blockquote':
         return `<blockquote${attrsToString(block.attrs || { classes: [] })}>${renderBlocks(block.children)}</blockquote>`;
