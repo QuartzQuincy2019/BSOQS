@@ -18,6 +18,25 @@
     "blocks": 1
   },
   {
+    "file": "docs/samples/MyFirstPost.v2.md",
+    "meta": {
+      "id": "MyFirstPost",
+      "date": "2026-02-18",
+      "edited": [
+        "2026-06-25",
+        "2026-04-19"
+      ],
+      "title": "My First Post",
+      "authors": [
+        {
+          "user": "BLOG_OWNER"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 8
+  },
+  {
     "file": "docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md",
     "meta": {
       "id": "SampleParadigmsOfTrilateralVerbs",

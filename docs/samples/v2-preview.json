@@ -19,6 +19,26 @@
     "html": "<p class=\"cross\">All of humanity shares a common mind and similar ways of life. Five thousand years ago, just like the ancient Egyptians, we honored heaven and earth, farmed the land, hunted, managed floods, developed skills, studied the stars, celebrated festivals, and fought against invaders.<br> Human civilizations have never been separate islands. They are meant to coexist, to blend, and to grow independently. In our turbulent(动荡的) world today, we must hold firm to the idea of \"a community with a shared future for mankind\" and do our part from China to support the progress of all civilizations and the stability of societies worldwide.</p>"
   },
   {
+    "file": "docs/samples/MyFirstPost.v2.md",
+    "meta": {
+      "id": "MyFirstPost",
+      "date": "2026-02-18",
+      "edited": [
+        "2026-06-25",
+        "2026-04-19"
+      ],
+      "title": "My First Post",
+      "authors": [
+        {
+          "user": "BLOG_OWNER"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 8,
+    "html": "<p><img src=\"./data/icon/QS.png\" alt=\"QS Icon\" class=\"inlineblock\"></p>\n<p>This blog was created on <code><em>February 18 2026</em></code>.</p>\n<p>To seek information, please visit <a href=\"https://github.com/QuartzQuincy2019\">@QuartzQuincy2019</a></p>\n<p>My Recommended Repositories:</p>\n<p><a href=\"https://quartzquincy2019.github.io/OTFWC/OTFWC.html\">OTFWC</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/SVBOD/index.html\">SVBOD</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/TEBOS/index.html\">TEBOS</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/SPWTT/Home.html\">SPWTT</a>;<br> <a href=\"https://quartzquincy2019.github.io/AGHGC/AGHGC.html\">AGHGC</a>;<br></p>\n<p>Click on the Clock Area or press the key <code>C</code> or click on the button below to change the theme.</p>\n<p>Press key <code>[</code> to switch to the previous page, or <code>]</code> to switch to the next page.</p>\n<button value=\"Change Theme\" onclick=\"changeTheme();\">Change Theme</button>"
+  },
+  {
     "file": "docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md",
     "meta": {
       "id": "SampleParadigmsOfTrilateralVerbs",
