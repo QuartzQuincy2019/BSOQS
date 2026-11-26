@@ -34,6 +34,8 @@
 
 页面已通过 `blogs/v2/compiled.js` 接入全部 27 篇 v2 正文。
 
+新增文章只需在 `docs/samples/` 添加 `<id>.v2.md`，运行 `node tools/v2/build.js` 即可；不再需要修改 `blogs/blogs.js`。frontmatter 至少要有 `id`、`date`、`title`，并写 `format: 2`。
+
 ## 为什么选 h107
 
 按 v1 标识符种类统计，h107 是 27 篇里最多的一篇（14 类）：

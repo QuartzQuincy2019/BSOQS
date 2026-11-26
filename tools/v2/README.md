@@ -44,11 +44,41 @@ node tools/v2/build.js --check
 - 多 `<rt>` / 复杂 ruby
 - 现有 27 篇文章的迁移
 
+## 新增文章
+
+只需在 `docs/samples/` 新建一个 `.v2.md` 文件，不再需要修改 `blogs/blogs.js`：
+
+```text
+docs/samples/my-new-post.v2.md
+```
+
+frontmatter 至少包含：
+
+```yaml
+id: my-new-post
+date: 2026-11-26
+title: 新文章标题
+authors:
+  - user: BLOG_OWNER
+    role: FirstAuthor
+format: 2
+```
+
+然后运行：
+
+```powershell
+node tools/v2/build.js
+node tools/v2/build.js --check
+node tools/v2/test.js
+```
+
+`compiled.js` 会先覆盖同 id 的旧文章；如果 v2 id 不存在，则自动追加为新文章，参与排序和分页。
+
 ## 页面接入
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前 27 篇文章全部通过 `compiled.js` 接入 v2 正文；v1 渲染链路仍保留，用于兼容旧数据或回退。
+当前已接入页面的是 27 篇 v2 正文。
 
 ## 当前阶段
 

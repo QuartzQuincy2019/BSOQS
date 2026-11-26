@@ -68,9 +68,12 @@ ${cards}
   const v2Dir = path.join(root, 'blogs/v2');
   const byId = {};
   for (const article of articles) {
-    if (article.meta && article.meta.id) {
-      byId[article.meta.id] = { html: article.html, meta: article.meta };
-    }
+    const meta = article.meta || {};
+    if (!meta.id) throw new Error(`${article.file}: missing id`);
+    if (!meta.title) throw new Error(`${article.file}: missing title`);
+    if (!meta.date) throw new Error(`${article.file}: missing date`);
+    if (byId[meta.id]) throw new Error(`duplicate v2 id: ${meta.id}`);
+    byId[meta.id] = { html: article.html, meta };
   }
   const safeJson = JSON.stringify(byId)
     .replace(/<\/script/gi, '<\\/script')
@@ -80,31 +83,54 @@ ${cards}
 (function () {
     var v2Posts = ${safeJson};
     if (typeof blogs === "undefined") return;
-    for (var i = 0; i < blogs.length; i++) {
-        var post = v2Posts[blogs[i].id];
-        if (!post) continue;
-        var blog = blogs[i];
-        var meta = post.meta || {};
+
+    function mapAuthor(author) {
+        var user = (typeof USERS !== "undefined" && USERS[author.user])
+            ? USERS[author.user]
+            : { codeName: author.user, signName: author.user };
+        var entry = { user: user };
+        if (author.role) {
+            entry.role = (typeof ROLES !== "undefined" && ROLES[author.role])
+                ? ROLES[author.role]
+                : author.role;
+        }
+        return entry;
+    }
+
+    function applyMeta(blog, meta) {
         blog.format = 2;
-        blog.html = post.html;
         if (meta.title) blog.title = meta.title;
         if (meta.date) blog.date = meta.date;
         if (meta.edited) blog.edited = meta.edited;
         if (meta.topics) blog.topics = meta.topics;
-        if (meta.authors) {
-            blog.authors = meta.authors.map(function (author) {
-                var user = (typeof USERS !== "undefined" && USERS[author.user])
-                    ? USERS[author.user]
-                    : { codeName: author.user, signName: author.user };
-                var entry = { user: user };
-                if (author.role) {
-                    entry.role = (typeof ROLES !== "undefined" && ROLES[author.role])
-                        ? ROLES[author.role]
-                        : author.role;
-                }
-                return entry;
-            });
-        }
+        if (meta.authors) blog.authors = meta.authors.map(mapAuthor);
+    }
+
+    var seen = {};
+    for (var i = 0; i < blogs.length; i++) {
+        var post = v2Posts[blogs[i].id];
+        if (!post) continue;
+        seen[blogs[i].id] = true;
+        applyMeta(blogs[i], post.meta);
+        blogs[i].html = post.html;
+    }
+
+    // A v2 file without a matching legacy entry becomes a new page post.
+    for (var id in v2Posts) {
+        if (seen[id]) continue;
+        var meta = v2Posts[id].meta || {};
+        blogs.push({
+            type: "blog",
+            id: id,
+            date: meta.date || "",
+            edited: meta.edited || [""],
+            authors: (meta.authors || []).map(mapAuthor),
+            title: meta.title || id,
+            topics: meta.topics || [],
+            contents: [],
+            format: 2,
+            html: v2Posts[id].html
+        });
     }
 })();
 `;
