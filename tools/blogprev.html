@@ -169,6 +169,69 @@
                 box-shadow: 0 8px 24px var(--card-shadow-1);
             }
 
+            body.blogprev.pc-fullscreen {
+                max-width: none;
+                padding: 0;
+                overflow: hidden;
+            }
+
+            body.pc-fullscreen * {
+                transition: none !important;
+            }
+
+            body.pc-fullscreen .preview-header,
+            body.pc-fullscreen .preview-grid > .preview-panel:first-child {
+                display: none;
+            }
+
+            body.pc-fullscreen .preview-grid {
+                display: block;
+            }
+
+            body.pc-fullscreen #preview-panel {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                margin: 0;
+                padding: 0;
+                border-radius: 0;
+                background-color: var(--background-color);
+                box-shadow: none;
+            }
+
+            body.pc-fullscreen #preview-panel > .preview-panel-head {
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 0.6em 1em;
+                border-bottom: 1px solid var(--weak-text-color);
+                background-color: var(--enhanced-bg-color-1);
+            }
+
+            body.pc-fullscreen #preview-stage {
+                flex: 1 1 auto;
+                min-height: 0;
+                max-height: none;
+                padding: 0;
+                border: 0;
+                border-radius: 0;
+                overflow: auto;
+            }
+
+            body.pc-fullscreen #preview-article {
+                margin: 0;
+                min-height: 100%;
+                padding: 2em 4vw;
+                border-radius: 0;
+                box-shadow: none;
+                box-sizing: border-box;
+            }
+
+            body.pc-fullscreen #preview-frame {
+                display: none;
+            }
+
             #preview-article {
                 margin: 0;
                 overflow-wrap: anywhere;
@@ -230,6 +293,10 @@
                 display: none;
             }
 
+            #preview-exit[hidden] {
+                display: none;
+            }
+
             @media screen and (max-width: 1000px) {
                 body.blogprev {
                     padding: 12px;
@@ -285,6 +352,7 @@
                 <p class="preview-hint">
                     支持 frontmatter、标题、列表、表格、quote、container、
                     html、ruby 等 v2 语法。也可以把 .md 文件拖到左侧编辑区。
+                    PC 会进入全屏预览，Esc 或“退出全屏”返回编辑。
                 </p>
                 <input
                     id="preview-file"
@@ -293,19 +361,20 @@
                 />
             </section>
 
-            <section class="preview-panel">
+            <section class="preview-panel" id="preview-panel">
                 <div class="preview-panel-head">
                     <h2>实时预览</h2>
                     <div class="preview-panel-tools">
                         <span class="preview-status" id="preview-status"></span>
                         <div class="view-toggle" role="group" aria-label="预览视图">
-                            <button id="view-pc" type="button" class="active" aria-pressed="true">
+                            <button id="view-pc" type="button" aria-pressed="false" title="全屏 PC 预览">
                                 PC
                             </button>
                             <button id="view-mobile" type="button" aria-pressed="false">
                                 Mobile
                             </button>
                         </div>
+                        <button id="preview-exit" type="button" hidden>退出全屏</button>
                         <button id="preview-copy" type="button">复制正文 HTML</button>
                     </div>
                 </div>
@@ -333,9 +402,10 @@
                 var frame = document.getElementById("preview-frame");
                 var pcButton = document.getElementById("view-pc");
                 var mobileButton = document.getElementById("view-mobile");
+                var exitButton = document.getElementById("preview-exit");
                 var timer = 0;
                 var lastBodyHtml = "";
-                var viewMode = "pc";
+                var viewMode = "split";
 
                 var EXAMPLE = `---
 id: preview-demo
@@ -440,16 +510,22 @@ format: 2
                 }
 
                 function setView(mode, persist) {
-                    viewMode = mode === "mobile" ? "mobile" : "pc";
-                    var isMobile = viewMode === "mobile";
+                    var next = mode === "pc" || mode === "mobile" ? mode : "split";
+                    viewMode = next;
+                    var isMobile = next === "mobile";
+                    var isFullscreen = next === "pc";
+
+                    document.body.classList.toggle("pc-fullscreen", isFullscreen);
                     stage.classList.toggle("mobile-view", isMobile);
-                    pcButton.classList.toggle("active", !isMobile);
+                    pcButton.classList.toggle("active", isFullscreen);
                     mobileButton.classList.toggle("active", isMobile);
-                    pcButton.setAttribute("aria-pressed", String(!isMobile));
+                    pcButton.setAttribute("aria-pressed", String(isFullscreen));
                     mobileButton.setAttribute("aria-pressed", String(isMobile));
+                    exitButton.hidden = !isFullscreen;
+
                     if (persist !== false) {
                         try {
-                            localStorage.setItem("blogprev-view", viewMode);
+                            localStorage.setItem("blogprev-view", next);
                         } catch (error) {
                             /* ignore */
                         }
@@ -614,10 +690,18 @@ format: 2
                 });
                 document.getElementById("preview-copy").addEventListener("click", copyBody);
                 pcButton.addEventListener("click", function () {
-                    setView("pc");
+                    setView(viewMode === "pc" ? "split" : "pc");
                 });
                 mobileButton.addEventListener("click", function () {
                     setView("mobile");
+                });
+                exitButton.addEventListener("click", function () {
+                    setView("split");
+                });
+                document.addEventListener("keydown", function (event) {
+                    if (event.key === "Escape" && viewMode === "pc") {
+                        setView("split");
+                    }
                 });
                 themeButton.addEventListener("click", function () {
                     var current = document
@@ -634,11 +718,11 @@ format: 2
                     source.value = EXAMPLE;
                 }
                 render();
-                var initialView = "pc";
+                var initialView = "split";
                 try {
                     var savedView = localStorage.getItem("blogprev-view");
-                    if (savedView === "mobile" || savedView === "pc") {
-                        initialView = savedView;
+                    if (savedView === "mobile") {
+                        initialView = "mobile";
                     }
                 } catch (error) {
                     /* ignore */
