@@ -383,6 +383,28 @@
     "html": "<p><img src=\"./data/icon/QS.png\" alt=\"QS Icon\" class=\"inlineblock\"></p>\n<p>This blog was created on <code><em>February 18 2026</em></code>.</p>\n<p>To seek information, please visit <a href=\"https://github.com/QuartzQuincy2019\">@QuartzQuincy2019</a></p>\n<p>My Recommended Repositories:</p>\n<p><a href=\"https://quartzquincy2019.github.io/OTFWC/OTFWC.html\">OTFWC</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/SVBOD/index.html\">SVBOD</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/TEBOS/index.html\">TEBOS</a>(permanent);<br> <a href=\"https://quartzquincy2019.github.io/SPWTT/Home.html\">SPWTT</a>;<br> <a href=\"https://quartzquincy2019.github.io/AGHGC/AGHGC.html\">AGHGC</a>;<br></p>\n<p>Click on the Clock Area or press the key <code>C</code> or click on the button below to change the theme.</p>\n<p>Press key <code>[</code> to switch to the previous page, or <code>]</code> to switch to the next page.</p>\n<button value=\"Change Theme\" onclick=\"changeTheme();\">Change Theme</button>"
   },
   {
+    "file": "docs/samples/NewBlogEditRules.v2.md",
+    "meta": {
+      "id": "NewBlogEditRules",
+      "date": "2026-11-26",
+      "title": "New Blog Edit Rules",
+      "topics": [
+        "BlogSpace",
+        "DSL",
+        "文档"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 35,
+    "html": "<h1>一、总则</h1>\n<p>v2 的正文由构建脚本预编译，浏览器不再解析 <code>[...]</code>。因此，裸 <code>[</code>、<code>]</code> 是普通字符；只有 <code>[文本]{...}</code> 与 <code>[文本](url)</code> 才是标记。</p>\n<p>正文按空行分块。块级属性写在块首，行内属性写在标记之后。两者不要混用。</p>\n<h1>二、段落、标题与属性</h1>\n<p>普通段落直接书写。需要首行缩进时，在段首写 <code>{.TI}</code>：</p>\n<p class=\"TI\">这是首行缩进段落。</p>\n<p>标题用 <code>#</code> 到 <code>######</code>，级别与 HTML 的 <code>h1</code>–<code>h6</code> 对应：</p>\n<h2>二级标题</h2>\n<p>块级属性写在标题文字之前，例如 <code>## {.centered-text} 标题</code>。一个块只写一组属性，属性组与内容之间保留一个空格。</p>\n<h1>三、行内标记</h1>\n<ul><li>粗体用 <code>**文本**</code>；</li><li>斜体用 <code>*文本*</code>；</li><li>行内代码用一对反引号包围；</li><li>链接写 <code>[文本](https://example.com)</code>；</li><li>图片写 <code>![替代文本](./blogs/resources/a.png)</code>；</li><li>行内 span 写 <code>[文本]{.emphasis}</code>，属性在 <code>]</code> 之后；</li><li>代码组件写 <code>code[代码中的**强调**]</code>，内部仍可解析行内标记；</li><li>原文 HTML 写 <code>raw[&lt;span&gt;原文&lt;/span&gt;]</code>。</li></ul>\n<p>普通文本中的 <code>*</code>、<code>[</code>、<code>]</code>、反引号如需字面显示，用反斜杠转义。HTML 默认转义，只有 <code>raw[...]</code> 与 <code>:::html</code> 例外。</p>\n<h1>四、表格</h1>\n<p>表格必须放在 <code>:::table</code> 组件中：</p>\n<div class=\"TW\"><table class=\"ex\"><thead><tr><th>列 A</th><th>列 B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>\n<p>表头由第二行的 <code>---</code> 分隔行确定；没有表头时写 <code>:::table {header=false}</code>。单元格属性前置，例如 <code>| {colspan=2} 合并 |</code>；行属性单独一行，例如 <code>|&gt; {.new}</code>。单元格内的 <code>|</code> 写成 <code>\\|</code>。</p>\n<h1>五、列表、引用与容器</h1>\n<p>列表用 <code>-</code> 或 <code>1.</code>，缩进两个空格表示嵌套。列表项中的多段内容也缩进两个空格：</p>\n<ul><li>第一项<ul><li>子项</li></ul></li><li>第二项</li></ul>\n<p>引用与多栏使用围栏组件：</p>\n<blockquote><p>引用内容</p></blockquote>\n<div class=\"suitcase\"><div><table class=\"ex\"><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div></div>\n<p><code>:::container {.cross}</code> 用于通用容器；<code>:::html</code> 用于整段原文 HTML。组件以单独的 <code>:::</code> 结束，结束行不写属性。</p>\n<h1>六、阿拉伯语与 ruby</h1>\n<p>阿拉伯语行内文本用 <code>.ara</code> 或 <code>.naskh</code>，渲染器自动补 <code>lang=\"ar\"</code> 与 <code>dir=\"rtl\"</code>：</p>\n<p><span lang=\"ar\" dir=\"rtl\" class=\"ara\">ط</span></p>\n<p><span lang=\"ar\" dir=\"rtl\" class=\"naskh\">الطغنري</span></p>\n<p>表格中的阿拉伯语单元格仍建议显式写 <code>{lang=ar dir=rtl}</code>；不要给整张混合表设置 <code>dir=rtl</code>。</p>\n<p>Ruby 写作 <code>ruby[基准|注音]</code>：</p>\n<p><ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby></p>\n<p>Ruby 的分隔符在表格单元格中写成 <code>\\|</code>。<code>rp</code> 括号由渲染器自动生成，不要手写。</p>\n<h1>七、文件与检查</h1>\n<p>每篇文章一个 <code>.v2.md</code> 文件，frontmatter 至少包含 <code>id</code>、<code>date</code>、<code>title</code>，并写 <code>format: 2</code>。<code>id</code> 必须唯一。新增 v2 文件后运行：</p>\n<p><code>node tools/v2/build.js</code></p>\n<p>构建会覆盖同 id 的旧文章，或把新 id 追加为新文章。提交前运行 <code>node tools/v2/build.js --check</code> 与 <code>node tools/v2/test.js</code>，不要手改 <code>blogs/v2/compiled.js</code>。</p>"
+  },
+  {
     "file": "docs/samples/ParticipleSystemOfLatin.v2.md",
     "meta": {
       "id": "ParticipleSystemOfLatin",

@@ -367,6 +367,27 @@
     "blocks": 8
   },
   {
+    "file": "docs/samples/NewBlogEditRules.v2.md",
+    "meta": {
+      "id": "NewBlogEditRules",
+      "date": "2026-11-26",
+      "title": "New Blog Edit Rules",
+      "topics": [
+        "BlogSpace",
+        "DSL",
+        "文档"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 35
+  },
+  {
     "file": "docs/samples/ParticipleSystemOfLatin.v2.md",
     "meta": {
       "id": "ParticipleSystemOfLatin",

@@ -42,7 +42,6 @@ node tools/v2/build.js --check
 
 - 表格行属性的完整语法
 - 多 `<rt>` / 复杂 ruby
-- 现有 27 篇文章的迁移
 
 ## 新增文章
 
@@ -78,7 +77,7 @@ node tools/v2/test.js
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前已接入页面的是 27 篇 v2 正文。
+当前已接入页面的是 28 篇 v2 正文。
 
 ## 当前阶段
 

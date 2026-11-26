@@ -35,6 +35,7 @@ const files = {
   dex: path.join(root, 'docs/samples/Dex.v2.md'),
   xingan: path.join(root, 'docs/samples/XinGanZhiFa.v2.md'),
   g106: path.join(root, 'docs/samples/g106.v2.md'),
+  newrules: path.join(root, 'docs/samples/NewBlogEditRules.v2.md'),
 };
 
 function walk(node, fn) {
@@ -84,6 +85,7 @@ const kaimi = parseDocument(fs.readFileSync(files.kaimi, 'utf8'));
 const dex = parseDocument(fs.readFileSync(files.dex, 'utf8'));
 const xingan = parseDocument(fs.readFileSync(files.xingan, 'utf8'));
 const g106 = parseDocument(fs.readFileSync(files.g106, 'utf8'));
+const newrules = parseDocument(fs.readFileSync(files.newrules, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -306,6 +308,16 @@ let g106Rows = 0;
 walk(g106, n => { if (n.type === 'table') g106Rows += (n.header ? 1 : 0) + n.rows.length; });
 assert.strictEqual(g106Rows, 64);
 
+assert.strictEqual(newrules.meta.id, 'NewBlogEditRules');
+const newrulesCounts = {};
+walk(newrules, n => { if (n.type) newrulesCounts[n.type] = (newrulesCounts[n.type] || 0) + 1; });
+assert.strictEqual(newrulesCounts.heading, 8);
+assert.strictEqual(newrulesCounts.table, 2);
+assert.strictEqual(newrulesCounts.quote, 1);
+assert.strictEqual(newrulesCounts.columns, 1);
+assert.strictEqual(newrulesCounts.ruby, 1);
+assert.strictEqual(newrulesCounts.span, 2);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -333,6 +345,7 @@ const kaimiHtml = renderDocument(kaimi);
 const dexHtml = renderDocument(dex);
 const xinganHtml = renderDocument(xingan);
 const g106Html = renderDocument(g106);
+const newrulesHtml = renderDocument(newrules);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -415,6 +428,9 @@ assert(g106Html.includes('<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>'));
 assert(g106Html.includes('<ruby>几天<rp>(</rp><rt>WTGD</rt><rp>)</rp></ruby>'));
 assert.strictEqual((g106Html.match(/<ruby>/g) || []).length, 114);
 assert.strictEqual((g106Html.match(/<table class="ex">/g) || []).length, 4);
+assert(newrulesHtml.includes('<h1>一、总则</h1>'));
+assert(newrulesHtml.includes('<span lang="ar" dir="rtl" class="ara">ط</span>'));
+assert(newrulesHtml.includes('<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>'));
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -456,5 +472,6 @@ console.log('  KaiMi: 15 headings, 12 tables, 164 rows');
 console.log('  Dex: 5 headings, 3 tables, 9 lists/48 items, 5 quotes, suitcase');
 console.log('  XinGan: 22 headings, 7 tables, 7 lists/25 items, 3 quotes');
 console.log('  g106: 16 headings, 9 tables/64 rows, 114 ruby');
+console.log('  NewBlogEditRules: 8 headings, 2 tables, 1 quote, ruby/RTL');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
