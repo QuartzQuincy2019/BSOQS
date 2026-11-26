@@ -15,9 +15,10 @@
 - **JiJiaChenBaYueShiSiZiShiTianXiang**：`.cross` 容器 + 居中诗句 + 有序列表；
 - **GGGGSStopUpdateNotice**：纯段落通知；
 - **MouBanHuiLaDingYuJieXi**：quote + h2/h3，`[PPP]` 修正为字面文本；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十二篇样本预览。
+- **MJDDateConversionTable**：3 个 `.zebtable` 纯表格；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十三篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这十二篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这十三篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 

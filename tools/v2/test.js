@@ -20,6 +20,7 @@ const files = {
   jijia: path.join(root, 'docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md'),
   ggggs: path.join(root, 'docs/samples/GGGGSStopUpdateNotice.v2.md'),
   mouban: path.join(root, 'docs/samples/MouBanHuiLaDingYuJieXi.v2.md'),
+  mjd: path.join(root, 'docs/samples/MJDDateConversionTable.v2.md'),
 };
 
 function walk(node, fn) {
@@ -54,6 +55,7 @@ const myfirst = parseDocument(fs.readFileSync(files.myfirst, 'utf8'));
 const jijia = parseDocument(fs.readFileSync(files.jijia, 'utf8'));
 const ggggs = parseDocument(fs.readFileSync(files.ggggs, 'utf8'));
 const mouban = parseDocument(fs.readFileSync(files.mouban, 'utf8'));
+const mjd = parseDocument(fs.readFileSync(files.mjd, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -132,6 +134,13 @@ assert.strictEqual(count(mouban.blocks, 'quote'), 1);
 assert.strictEqual(count(mouban.blocks, 'heading'), 7);
 assert.strictEqual(count(mouban.blocks, 'paragraph'), 11);
 
+assert.strictEqual(mjd.meta.id, 'MJDDateConversionTable');
+assert.strictEqual(count(mjd.blocks, 'paragraph'), 3);
+assert.strictEqual(count(mjd.blocks, 'table'), 3);
+let mjdRows = 0;
+walk(mjd, node => { if (node.type === 'table') mjdRows += (node.header ? 1 : 0) + node.rows.length; });
+assert.strictEqual(mjdRows, 32);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -144,6 +153,7 @@ const mHtml = renderDocument(myfirst);
 const jHtml = renderDocument(jijia);
 const gHtml = renderDocument(ggggs);
 const moHtml = renderDocument(mouban);
+const mjHtml = renderDocument(mjd);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -180,6 +190,9 @@ assert.strictEqual((gHtml.match(/<p>/g) || []).length, 7);
 assert(moHtml.includes('<blockquote><p>verba volant, scripta manent.</p></blockquote>'));
 assert(moHtml.includes('v.III.[PPP]N.Nom.Pl.'));
 assert(!moHtml.includes('<p>PPP</p>'));
+assert.strictEqual((mjHtml.match(/<table class="zebtable">/g) || []).length, 3);
+assert.strictEqual((mjHtml.match(/<thead>/g) || []).length, 3);
+assert.strictEqual((mjHtml.match(/<tr>/g) || []).length, 32);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -203,5 +216,6 @@ console.log('  MyFirstPost: 7 paragraphs, 1 image, 6 links, raw button');
 console.log('  JiJia: 1 cross container, 9 paragraphs, 7 list items');
 console.log('  GGGGS: 7 paragraphs');
 console.log('  MouBan: 1 quote, 7 headings, 11 paragraphs, literal [PPP]');
+console.log('  MJD: 3 zebtable tables, 32 rows');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

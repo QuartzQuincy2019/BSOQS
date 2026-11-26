@@ -66,6 +66,24 @@
     "blocks": 7
   },
   {
+    "file": "docs/samples/MJDDateConversionTable.v2.md",
+    "meta": {
+      "id": "MJDDateConversionTable",
+      "date": "2026-02-23",
+      "title": "MJD日期对照表",
+      "topics": [
+        "MJD"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 6
+  },
+  {
     "file": "docs/samples/MouBanHuiLaDingYuJieXi.v2.md",
     "meta": {
       "id": "MouBanHuiLaDingYuJieXi",
