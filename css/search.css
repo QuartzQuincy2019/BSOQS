@@ -1,0 +1,89 @@
+/* search.css */
+#PostSearchArea {
+    margin: 1em 1.5em;
+    padding: 1em 1.4em;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    flex-wrap: wrap;
+}
+
+.search-label {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+#PostSearchInput {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-family: var(--default-body-font-family);
+    font-size: var(--default-font-size);
+    color: var(--text-color);
+    background-color: var(--enhanced-bg-color-1);
+    border: 2px solid var(--text-color);
+    border-radius: 9px;
+    padding: 0.35em 0.65em;
+    outline: none;
+}
+
+#PostSearchInput::placeholder {
+    color: var(--weak-text-color);
+}
+
+#PostSearchInput:focus {
+    border-color: var(--independent-emphasis-color);
+    box-shadow: 0 0 0 3px var(--emphasis-bg-color-2);
+}
+
+#PostSearchArea button {
+    font-family: var(--default-body-font-family);
+    font-size: 0.9em;
+    color: var(--text-color);
+    background-color: var(--button-bg-color);
+    border: none;
+    border-radius: 9px;
+    padding: 0.5em 0.9em;
+    cursor: pointer;
+}
+
+#PostSearchArea button:hover {
+    background-color: var(--emphasis-bg-color-2);
+}
+
+#PostSearchArea button:active {
+    background-color: var(--button-bg-color-selected);
+}
+
+#PostSearchMeta {
+    min-height: 1.4em;
+    margin: 0.55em 0 0;
+    font-size: 0.8em;
+    color: var(--weak-text-color);
+}
+
+.search-empty {
+    margin: 1.5em;
+    padding: 2em 1em;
+    text-align: center;
+    color: var(--weak-text-color);
+}
+
+@media screen and (max-width: 900px) {
+    #PostSearchArea {
+        margin: 1em 0.2em;
+        padding: 0.8em;
+    }
+
+    #PostSearchInput {
+        flex-basis: 100%;
+    }
+
+    .search-label {
+        display: none;
+    }
+}

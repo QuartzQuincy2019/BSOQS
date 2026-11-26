@@ -11,6 +11,7 @@
         <link rel="stylesheet" href="./css/calendar.css" />
         <link rel="stylesheet" href="./css/blocks.css" />
         <link rel="stylesheet" href="./css/candy.css" />
+        <link rel="stylesheet" href="./css/search.css" />
         <link rel="icon" href="./data/icon/QS.png" />
         <!-- DEFAULT THEME -->
         <link
@@ -208,6 +209,21 @@
         </div>
         <hr class="body_hr2" />
         <hr class="body_hr1" />
+        <section id="PostSearchArea" class="card search-card" role="search" aria-label="帖子检索">
+            <div class="search-bar">
+                <label class="search-label" for="PostSearchInput">检索</label>
+                <input
+                    id="PostSearchInput"
+                    type="search"
+                    placeholder="标题 / 主题词 / 内容"
+                    autocomplete="off"
+                    aria-label="输入标题、主题词或内容关键词"
+                />
+                <button id="PostSearchButton" type="button">检索</button>
+                <button id="PostSearchClear" type="button">清除</button>
+            </div>
+            <p id="PostSearchMeta" aria-live="polite">按标题、主题词、内容依次检索。</p>
+        </section>
         <div id="BlogSpace"></div>
         <div id="pageButtonArea"></div>
         <div id="PageInfo"></div>
@@ -218,6 +234,7 @@
         <script type="text/javascript" src="./js/bop.js"></script>
         <script type="text/javascript" src="./js/logic.js"></script>
         <script type="text/javascript" src="./js/generate.js"></script>
+        <script type="text/javascript" src="./js/search.js"></script>
         <script type="text/javascript" src="./js/po.js"></script>
         <script type="text/javascript" src="./js/calentime.js"></script>
         <script type="text/javascript" src="./js/themes.js"></script>
