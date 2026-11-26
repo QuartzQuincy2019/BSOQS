@@ -17,6 +17,39 @@
     "html": "<p class=\"TI\">关于博客页日历功能有以下几点说明：</p>\n<h1>即时显示</h1>\n<p class=\"TI\">日历功能包括黄历和时钟。黄历信息每隔<code>5</code>秒钟更新一次，时钟每隔<code>1</code>秒更新一次。</p>\n<p class=\"TI\">通过按快捷键<code>0</code>或点击按钮<code>Pause</code>可以暂停黄历的即时显示；在暂停状态下，按<code>0</code>或点击按钮<code>Now</code>可以恢复黄历的即时显示，同时黄历恢复显示当前时间的信息。</p>\n<h1>快捷键</h1>\n<p class=\"TI\">在暂停黄历即时显示的状态下，按键：</p>\n<ul><li><code>=</code> 下一时辰</li><li><code>-</code> 上一时辰</li><li><code>P</code> 下一日</li><li><code>O</code> 上一日</li><li><code>L</code> 下一月</li><li><code>K</code> 上一月</li><li><code>,</code> 下一年</li><li><code>M</code> 上一年</li><li><code>/</code> 下50年</li><li><code>.</code> 上50年</li></ul>\n<p class=\"TI\">或点击按钮：</p>\n<ul><li><code>+20Y/-20Y</code> 下20年/上20年</li><li><code>+Y/-Y</code> 下一年/上一年</li><li><code>+M/-M</code> 上一月/下一月</li><li><code>+D/-D</code> 上一日/下一日</li><li><code>+2H/-2H</code> 下一时辰/上一时辰</li></ul>\n<h1>响应式布局</h1>\n<p class=\"TI\">在较窄的(&lt;700像素)屏幕上将在顶部显示切换按钮。</p>\n<h1>历法问题</h1>\n<p class=\"TI\">格里高利历于1582年10月15日开始实行，在新历法中，1582年10月4日的下一天是10月15日，但是JavaScript的Date对象可以正常处理1582年10月4日和10月15日之间的日期。此外，在格里高利历施行之前，不存在“每400年置闰”的规则，但Date对象无视这一点。因此，为了与实际历法同步，BlogSpace的黄历功能依赖tyme.js库而非JavaScript的Date对象。</p>\n<blockquote><p>《三国志·魏书·少帝纪第四》</p>\n<p class=\"TI\">十二月，诏曰：“烈祖明皇帝以正月弃背天下，臣子永惟忌日之哀，其复用夏正；虽违先帝通三统之义，斯亦礼制所由变改也。又夏正於数为得天正，其以建寅之月为正始元年正月，以建丑月为后十二月。”</p></blockquote>\n<p class=\"TI\">故公元240年恢复，1月12日为十二月初一，之后BlogSpace的农历与实际历法相同。</p>\n<h1>算法库局限</h1>\n<p class=\"TI\">tyme.js所能支持计算的日期范围为<strong>公元2年3月3日</strong>（西汉平帝元始二年二月初一，<code>JD=1721850</code>）至<strong>公元9999年12月15日</strong>（己亥猪年十一月十六日，<code>JD=5373468</code>），因此BlogSpace的黄历功能也仅支持这一范围内的日期。</p>"
   },
   {
+    "file": "docs/samples/AboutColumbinaHyposelenia.v2.md",
+    "meta": {
+      "id": "AboutColumbinaHyposelenia",
+      "date": "2026-01-16",
+      "edited": [
+        "2026-04-16"
+      ],
+      "title": "About Columbina Hyposelenia",
+      "topics": [
+        "原神",
+        "挪德卡莱",
+        "拉丁语"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        },
+        {
+          "user": "VDelta46",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 64,
+    "html": "<p>可能含剧透吧，但影响不大。</p>\n<p>我见过很多二次元角色的名字，而这个哥伦比娅•希珀塞莱尼娅是我见到过的最典雅而优美的。《原神》角色哥伦比娅，即「少女」哥伦比娅，“少女”为代号，对应英文为“The Damselette”。其中damselette为合成词，由damsel+(-ette)合成。damsel意为“小姑娘”，而-ette为表示小的后缀(diminutive ending)。因此damselette直译“小姑娘”。</p>\n<p>而有关于哥伦比娅·希珀塞莱妮娅，我指的是英文名，准确来讲是拉丁名。详见原文：</p>\n<p><strong><em>Columbina Hyposelenia</em></strong></p>\n<p>古典拉丁语复原读音：/ko'lumbina hyposɛ'lɛnia/</p>\n<h1>一、名前の解析</h1>\n<h2>pre.有关ñ的误解</h2>\n<p>第一次碰见这个名字，Columbina翻译成“哥伦比娅”，我以为是借用了西班牙语的字母ñ（/ɳ/），导致汉语音译成“娅”而非“娜”。比较厄尔尼诺El Niño，西班牙语Español。以及桑多涅Sandrone，我也以为是ñ，虽然如果是ñ的话音译将极其准确，但其实不是。</p>\n<p>我不知道为什么将Columbina音译成“哥伦比娅”，就像不知道Furina为什么被音译成“芙宁娜”一样，这里面的“娅”和“宁”从原语言（意大利语、法语）音素上来说是不准确的。</p>\n<p>也许是借鉴了国名“哥伦比亚”Colombia吧，毕竟这个音译是准确的，而且读起来更顺口。如果是“伦比娜”的话，也许(Lu)N-B(i)-N(a)比较绕，把N去掉就不绕了，因为“娅”的声母/j/与前一个字“比”的韵母/i/由于舌位相同而形成了自然过渡。</p>\n<p>但是“芙宁娜”两个N连在一起，难道不绕吗？我不明白。2年前我说过芙宁娜建议改成“弗希娜”，芙卡洛斯建议改成“弗松龙”（笑）。</p>\n<h2>a.前半部分Columbina</h2>\n<p>源自拉丁语columba, -ae“鸽子”，同源词有其阳性人名变体Columbus“哥伦布”，Colomb“库仑”/电荷量单位，以及Columbus之地名变体Colombia“哥伦比亚（南美洲国家，-ia为阴性地名后缀）”。添加派生后缀-inus, a, um“与……有关的”，即columbina（阴性）“鸽子的，与鸽子有关的”。</p>\n<h2>b.后半部分Hyposelenia</h2>\n<p>典型词根hypo-，源自古希腊语，“低，下”，派生词如hypothesis“假设”。其反义词根为hyper-，即upper，“向上，超过”，如hyperlinks“超链接”，hyperventilation“过度换气”。词根selenia，源自古希腊月亮女神Selene塞勒涅，同词根的有Selenium“硒元素”，塞勒涅对应罗马月亮女神Luna露娜。</p>\n<p>不要混淆另一个英语词汇serene“宁静的”，来自拉丁语serenus, a, um清楚的，明亮的，宁静的，同源英语单词有serenade“小夜曲”。</p>\n<p>游戏台词，节选自第六幕：</p>\n<blockquote class=\"cross\"><p><strong>哥伦比娅</strong></p>\n<p>谢谢你们，我的朋友。多亏你们，我才得到了自己的「名字」。</p>\n<p><strong>奈芙尔</strong></p>\n<p>哥伦比娅·希珀塞莱尼娅。后半部分是你自己取的吗？</p>\n<p><strong>哥伦比娅</strong></p>\n<p>没错，意为…</p>\n<p><strong>菈乌玛</strong></p>\n<p>「诞生于月下的」。</p>\n<p><strong>哥伦比娅</strong></p>\n<p>嗯，还可延伸为「诞生于此世界之下的」。</p>\n<p><strong>「仆人」</strong></p>\n<p>是个好名字。</p></blockquote>\n<p>整个名字一个来自古罗马，一个来自古希腊，这个名字因此获得了它的最明显的特色——古典美感。有如此古典美感的名字是不多见的。</p>\n<h2>c.哥伦比娅的主题曲有一句</h2>\n<p><q>O cara filia lunae</q></p>\n<p><q>/o kara filia lunai/</q></p>\n<p>叹词O/形容词阴性呼格单数cara“亲爱的”/名词阴性呼格单数filia“女儿”/形容词阴性属格单数lunae“月亮的”。</p>\n<p>直译“哦！月亮的亲爱的女儿/月之爱女。”</p>\n<p>拉丁语语序自由。其中cara向后修饰filia，lunae向前限定filia，一前一后，突出中间的filia，亦给人包围之感。月神崇拜者称呼亲爱的cara，以及月之所属lunae，前后紧紧包裹着珍惜的filia，众星拱月的同时又写出月之女儿的脆弱。</p>\n<p>补充：希腊语有φιλία，这是个名词，意为“友爱”“爱”。现代希腊语对这个词的读法是/fi.ˈli.a/，这和拉丁语古典式发音的filia（女儿）相同。</p>\n<h2>d.音素影响</h2>\n<p>Columbina中，C和b是硬的，l、m和n是软的，软硬交替。Hyposelenia中，p是硬的，H、l、n是软的，s是中性的，软硬交替。</p>\n<p>软硬交替，富有韵律感，流畅自然。而Columbina Hyposelenia整体偏向软的，契合女名柔和的一般特征（对比男名Gaius Iulius Caesar盖乌斯•尤里乌斯•凯撒，男名Octavius屋大维，男名Nicador尼卡多尔，男名Pompeius庞贝/庞培，Augustus奥古斯都(斯)，Peter彼得）。</p>\n<h1>二、人物のイメージ</h1>\n<p>没有文采，这一段不写了，自己看图。</p>\n<h1>三、音楽と歌詞</h1>\n<p>主旋律，即后半段旋律，同挪德卡莱主题曲旋律。主题曲旋律下行，沉郁绵长，但是音色空灵，能够营造一种凄凉宁静之感。</p>\n<p>而少女主题曲有其独有旋律，在前半部分。该段旋律轻盈俏皮可爱，如同水珠在水面上有节奏地跳跃，起起伏伏，富有动感。</p>\n<p>下面是歌词，语种为拉丁语，附语法分析</p>\n<p>乐段1</p>\n<blockquote><p>①Dormi cara columbula,</p>\n<p>睡吧，亲爱的小鸽子</p></blockquote>\n<p>(dormīre,第四变位法)命令式单数-adj.阴性主格单数-n.阴性主格单数</p>\n<blockquote><p>②O columbula mea.</p>\n<p>哦，我的小鸽子</p></blockquote>\n<p>叹词-n.阴性呼格单数-adj.阴性呼格单数</p>\n<blockquote><p>Splendeat fenestra,</p>\n<p>在窗棂边闪耀</p></blockquote>\n<p>v.(splendēre,第二变位法)现在时虚拟式第三人称单数主动态-n.阴性夺格单数（方位夺格）</p>\n<blockquote><p>adsint somnia flora.</p>\n<p>仿佛花儿就是（你的）梦</p></blockquote>\n<p>v.(adsum)现在时虚拟式第三人称单数主动态-n.中性主格复数-*n.阴性主格单数</p>\n<p>乐段2</p>\n<blockquote><p>O cara filia lunae.</p>\n<p>哦，月亮的爱女</p></blockquote>\n<p>叹词-adj.阴性呼格单数-n.阴性呼格单数-n.阴性属格单数</p>\n<blockquote><p>Neve plumam pulvis foedet tuam.</p>\n<p>不要让尘土玷污你的羽毛</p></blockquote>\n<p>连词-n.阴性宾格单数-n.阳性主格单数-v.(foedere,第三变位法)现在时虚拟式第三人称单数主动态-adj.阴性宾格单数</p>\n<p>祈愿句，使用虚拟式。</p>\n<blockquote><p>Nec iam complexum (dabat) alma.</p>\n<p>（尽管）慈爱的（她）已不再［给予］拥抱</p></blockquote>\n<p>连词-副词-n.阳性宾格单数-adj.阴性主格单数（此句缺乏或省略一个动词）</p>\n<blockquote><p>Capias bona somnia<strong class=\"alert\">s</strong> a luna.</p>\n<p>（也只）愿你（能）从月亮那里得到美梦</p></blockquote>\n<p>v.(capere,第三变位法i词干)现在时虚拟式第二人称单数主动态-adj.中性宾格复数-n.中性宾格复数-介词-n.阴性夺格单数</p>\n<p>祈愿句，采用虚拟式。</p>\n<blockquote><p>此句<strong class=\"emphasis\">somnias</strong>有语法错误。</p>\n<p>若不做改动，则为v.(somniāre)现在时陈述式第二人称单数主动态，与上一个动词capias虚拟式不匹配，且句子<span class=\"alert\">缺乏宾语</span>（愿你有-美好的-你做梦-从月亮），无法翻译。</p>\n<p>若改为somnia，则为n.中性宾格复数，bona修饰somnia，somnia作capias的宾语，整个句子（愿你有-美好的-梦-从月亮）具有含义“愿你从月亮那里得到美梦”。</p></blockquote>\n<p>Quincy的续写：</p>\n<div class=\"cross centered-text\"><p><em>1 in floribus ambulat,</em></p>\n<p><em>2 pulchra claraque est.</em></p>\n<p><em>3 timeo ne accusetur ea,</em></p>\n<p><em>4 vereor ne lacrimet illa.</em></p>\n<p><em>5 ea nos a luna somniet,</em></p>\n<p><em>6 sedens supra astra.</em></p></div>\n<p>其中1用了方位夺格，3和4用了恐惧从句，5用了祈愿虚拟，6用了一个现在主动分词。</p>\n<h1>四、締め括りと後書き</h1>\n<p>这一位角色，绝对是设计者投入大量心血的。从衣着到名字到音乐都很有推敲之处，给人多感官方面的审美冲击。</p>\n<p>是不是连月卡图案也换掉了？</p>\n<h2>关于拉丁语古典发音的r</h2>\n<p>这个r和西班牙语的r、俄语的p是一样的，都是齿龈颤音（俗称大舌音）。说实话我4年前练的大舌音，用力部位和舌位出现了问题，导致今天在拉丁语的词尾的r，比如amor, amabantur, 以及词中的单r，如dormi，cetera发音漏气。我跟其他人发的大舌音比较，我发的始终漏气（夹杂h在里面，总觉得在发t）。纠正舌位之后就不漏气了。</p>"
+  },
+  {
     "file": "docs/samples/BaiGeZhiShi.v2.md",
     "meta": {
       "id": "BaiGeZhiShi",

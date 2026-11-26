@@ -28,6 +28,7 @@ const files = {
   debug: path.join(root, 'docs/samples/Debug.v2.md'),
   baige: path.join(root, 'docs/samples/BaiGeZhiShi.v2.md'),
   participle: path.join(root, 'docs/samples/ParticipleSystemOfLatin.v2.md'),
+  columbina: path.join(root, 'docs/samples/AboutColumbinaHyposelenia.v2.md'),
 };
 
 function walk(node, fn) {
@@ -70,6 +71,7 @@ const buzhu = parseDocument(fs.readFileSync(files.buzhu, 'utf8'));
 const debug = parseDocument(fs.readFileSync(files.debug, 'utf8'));
 const baige = parseDocument(fs.readFileSync(files.baige, 'utf8'));
 const participle = parseDocument(fs.readFileSync(files.participle, 'utf8'));
+const columbina = parseDocument(fs.readFileSync(files.columbina, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -220,6 +222,16 @@ let participleItems = 0;
 walk(participle, n => { if (n.type === 'list') participleItems += n.items.length; });
 assert.strictEqual(participleItems, 8);
 
+assert.strictEqual(columbina.meta.id, 'AboutColumbinaHyposelenia');
+const columbinaCounts = {};
+walk(columbina, n => { if (n.type) columbinaCounts[n.type] = (columbinaCounts[n.type] || 0) + 1; });
+assert.strictEqual(columbinaCounts.heading, 10);
+assert.strictEqual(columbinaCounts.paragraph, 80);
+assert.strictEqual(columbinaCounts.quote, 10);
+assert.strictEqual(columbinaCounts.container, 1);
+assert.strictEqual(columbinaCounts.strong, 9);
+assert.strictEqual(columbinaCounts.em, 7);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -240,6 +252,7 @@ const buzhuHtml = renderDocument(buzhu);
 const debugHtml = renderDocument(debug);
 const baigeHtml = renderDocument(baige);
 const participleHtml = renderDocument(participle);
+const columbinaHtml = renderDocument(columbina);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -300,6 +313,9 @@ assert.strictEqual((baigeHtml.match(/<ol>/g) || []).length, 2);
 assert(participleHtml.includes('<h3>1. 使用现在分词：</h3>'));
 assert(participleHtml.includes('<h1>二、绝对夺格（又称独立夺格）</h1>'));
 assert.strictEqual((participleHtml.match(/<blockquote>/g) || []).length, 18);
+assert(columbinaHtml.includes('<div class="cross centered-text">'));
+assert(columbinaHtml.includes('<p><strong><em>Columbina Hyposelenia</em></strong></p>'));
+assert.strictEqual((columbinaHtml.match(/<blockquote/g) || []).length, 10);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -334,5 +350,6 @@ console.log('  BuZhuDongCi: 5 headings, 23 paragraphs, 5 lists/20 items, 5 quote
 console.log('  Debug: 1 table/4 rows, 1 nested list, 1 quote+footer, 1 inline q');
 console.log('  BaiGe: 19 quotes, 18 hr, 2 lists/10 items, 19 em, 16 code');
 console.log('  Participle: 15 headings, 85 paragraphs, 18 quotes, 2 lists/8 items');
+console.log('  Columbina: 10 headings, 80 paragraphs, 10 quotes, 1 container');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
