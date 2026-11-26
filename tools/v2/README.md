@@ -73,6 +73,25 @@ node tools/v2/test.js
 
 `compiled.js` 会先覆盖同 id 的旧文章；如果 v2 id 不存在，则自动追加为新文章，参与排序和分页。
 
+## update.bat
+
+根目录的 [update.bat](../../update.bat) 提供交互菜单：
+
+1. 编译并打开指定博客；
+2. 删除指定博客；
+3. 修改指定博客标题；
+4. 全量构建并运行测试；
+5. 退出。
+
+删除会同时处理 v2 文件和旧的 `blogs.js` 条目；如果 `test.js` 仍引用该文章，会提示手动删除对应测试块并跳过本次测试。标题修改会同步更新 v2 frontmatter 和旧的 `blogs.js` 标题。
+
+对应的底层命令在 [admin.js](admin.js)：
+
+```powershell
+node tools/v2/admin.js delete <id>
+node tools/v2/admin.js title <id>
+```
+
 ## 页面接入
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
