@@ -889,7 +889,7 @@ blogs/Dex.md  error  table row 4 has 5 cells, expected 4
 
 ## 7. 实际文章改写示例
 
-完整样本见 [docs/samples/h107.v2.md](samples/h107.v2.md)（h107，14 类 v1 标识符）、[docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md](samples/SampleParadigmsOfTrilateralVerbs.v2.md)（列表/多表并排）和 [docs/samples/README.md](samples/README.md)（对照说明）。
+完整样本见 [blogs/posts/h107.v2.md](../blogs/posts/h107.v2.md)（h107，14 类 v1 标识符）、[blogs/posts/SampleParadigmsOfTrilateralVerbs.v2.md](../blogs/posts/SampleParadigmsOfTrilateralVerbs.v2.md)（列表/多表并排）和 [blogs/posts/README.md](../blogs/posts/README.md)（对照说明）。
 
 ### 7.1 h107：段落、图片、表格
 

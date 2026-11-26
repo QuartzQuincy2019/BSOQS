@@ -8,7 +8,7 @@ const readline = require('readline');
 
 const root = path.resolve(__dirname, '../..');
 const blogsFile = path.join(root, 'blogs/blogs.js');
-const samplesDir = path.join(root, 'docs/samples');
+const samplesDir = path.join(root, 'blogs/posts');
 const testFile = path.join(root, 'tools/v2/test.js');
 
 function fail(message) {
@@ -118,7 +118,7 @@ function syntaxOk(text) {
 // Remove simple single-line fixture tests left behind by a deletion.
 // If a line also contains another fixture's variables, leave everything untouched.
 function removeTestReferences(text, id) {
-    const sourceNeedle = 'docs/samples/' + id + '.v2.md';
+    const sourceNeedle = 'blogs/posts/' + id + '.v2.md';
     const lines = text.split(/\r?\n/);
     const fileLine = lines.findIndex(line => line.includes(sourceNeedle) && line.includes('path.join'));
     if (fileLine < 0) return { removed: false, reason: 'no fixture entry' };
@@ -217,7 +217,7 @@ function deleteBlog(id) {
 function changeTitle(id, title) {
     if (!validId(id)) fail('invalid blog id');
     const sample = v2Path(id);
-    if (!fs.existsSync(sample)) fail('v2 source not found: docs/samples/' + id + '.v2.md');
+    if (!fs.existsSync(sample)) fail('v2 source not found: blogs/posts/' + id + '.v2.md');
     title = String(title || '').trim();
     if (!title) fail('title is empty');
     if (/[\r\n]/.test(title)) fail('title must be one line');
@@ -230,7 +230,7 @@ function changeTitle(id, title) {
     const updatedFront = front[1].replace(titleLine, 'title: ' + JSON.stringify(title));
     const updated = text.replace(front[1], updatedFront);
     fs.writeFileSync(sample, updated, 'utf8');
-    console.log('updated title in docs/samples/' + id + '.v2.md');
+    console.log('updated title in blogs/posts/' + id + '.v2.md');
 
     const legacy = fs.readFileSync(blogsFile, 'utf8');
     const legacyResult = replaceLegacyTitle(legacy, id, title);

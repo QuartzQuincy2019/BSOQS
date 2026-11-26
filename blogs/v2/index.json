@@ -1,6 +1,6 @@
 [
   {
-    "file": "docs/samples/AboutBlogSpaceCalendar.v2.md",
+    "file": "blogs/posts/AboutBlogSpaceCalendar.v2.md",
     "meta": {
       "id": "AboutBlogSpaceCalendar",
       "date": "2026-05-01",
@@ -16,7 +16,7 @@
     "blocks": 17
   },
   {
-    "file": "docs/samples/AboutColumbinaHyposelenia.v2.md",
+    "file": "blogs/posts/AboutColumbinaHyposelenia.v2.md",
     "meta": {
       "id": "AboutColumbinaHyposelenia",
       "date": "2026-01-16",
@@ -48,7 +48,7 @@
     "blocks": 64
   },
   {
-    "file": "docs/samples/BaiGeZhiShi.v2.md",
+    "file": "blogs/posts/BaiGeZhiShi.v2.md",
     "meta": {
       "id": "BaiGeZhiShi",
       "date": "2026-03-20",
@@ -78,7 +78,7 @@
     "blocks": 83
   },
   {
-    "file": "docs/samples/BlogSpaceEditRules.v2.md",
+    "file": "blogs/posts/BlogSpaceEditRules.v2.md",
     "meta": {
       "id": "BlogSpaceEditRules",
       "date": "2026-02-23",
@@ -96,7 +96,7 @@
     "blocks": 64
   },
   {
-    "file": "docs/samples/BuZhuDongCi.v2.md",
+    "file": "blogs/posts/BuZhuDongCi.v2.md",
     "meta": {
       "id": "BuZhuDongCi",
       "date": "2025-10-16",
@@ -119,7 +119,7 @@
     "blocks": 19
   },
   {
-    "file": "docs/samples/Debug.v2.md",
+    "file": "blogs/posts/Debug.v2.md",
     "meta": {
       "id": "Debug",
       "date": "2023-02-25",
@@ -155,7 +155,7 @@
     "blocks": 6
   },
   {
-    "file": "docs/samples/Dex.v2.md",
+    "file": "blogs/posts/Dex.v2.md",
     "meta": {
       "id": "Dex",
       "date": "2026-07-15",
@@ -177,7 +177,7 @@
     "blocks": 48
   },
   {
-    "file": "docs/samples/Epilogue.v2.md",
+    "file": "blogs/posts/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",
       "date": "2026-01-03",
@@ -195,7 +195,7 @@
     "blocks": 1
   },
   {
-    "file": "docs/samples/GGGGSStopUpdateNotice.v2.md",
+    "file": "blogs/posts/GGGGSStopUpdateNotice.v2.md",
     "meta": {
       "id": "GGGGSStopUpdateNotice",
       "date": "2024-08-09",
@@ -214,7 +214,7 @@
     "blocks": 7
   },
   {
-    "file": "docs/samples/GanYing.v2.md",
+    "file": "blogs/posts/GanYing.v2.md",
     "meta": {
       "id": "GanYing",
       "date": "2026-04-19",
@@ -233,7 +233,7 @@
     "blocks": 1
   },
   {
-    "file": "docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
+    "file": "blogs/posts/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
     "meta": {
       "id": "JiJiaChenBaYueShiSiZiShiTianXiang",
       "date": "2024-09-16",
@@ -262,7 +262,7 @@
     "blocks": 7
   },
   {
-    "file": "docs/samples/KaiMiSiQiGuoMingRenMingDan.v2.md",
+    "file": "blogs/posts/KaiMiSiQiGuoMingRenMingDan.v2.md",
     "meta": {
       "id": "KaiMiSiQiGuoMingRenMingDan",
       "date": "2026-03-06",
@@ -283,7 +283,7 @@
     "blocks": 27
   },
   {
-    "file": "docs/samples/LaDingYuFaYinYaoLing.v2.md",
+    "file": "blogs/posts/LaDingYuFaYinYaoLing.v2.md",
     "meta": {
       "id": "LaDingYuFaYinYaoLing",
       "date": "2025-02-10",
@@ -307,7 +307,7 @@
     "blocks": 12
   },
   {
-    "file": "docs/samples/MJDDateConversionTable.v2.md",
+    "file": "blogs/posts/MJDDateConversionTable.v2.md",
     "meta": {
       "id": "MJDDateConversionTable",
       "date": "2026-02-23",
@@ -325,7 +325,7 @@
     "blocks": 6
   },
   {
-    "file": "docs/samples/MouBanHuiLaDingYuJieXi.v2.md",
+    "file": "blogs/posts/MouBanHuiLaDingYuJieXi.v2.md",
     "meta": {
       "id": "MouBanHuiLaDingYuJieXi",
       "date": "2025-04-12",
@@ -348,7 +348,7 @@
     "blocks": 18
   },
   {
-    "file": "docs/samples/MyFirstPost.v2.md",
+    "file": "blogs/posts/MyFirstPost.v2.md",
     "meta": {
       "id": "MyFirstPost",
       "date": "2026-02-18",
@@ -367,7 +367,7 @@
     "blocks": 8
   },
   {
-    "file": "docs/samples/NewBlogEditRules.v2.md",
+    "file": "blogs/posts/NewBlogEditRules.v2.md",
     "meta": {
       "id": "NewBlogEditRules",
       "date": "2026-11-26",
@@ -388,7 +388,7 @@
     "blocks": 46
   },
   {
-    "file": "docs/samples/ParticipleSystemOfLatin.v2.md",
+    "file": "blogs/posts/ParticipleSystemOfLatin.v2.md",
     "meta": {
       "id": "ParticipleSystemOfLatin",
       "date": "2026-01-31",
@@ -414,7 +414,7 @@
     "blocks": 74
   },
   {
-    "file": "docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md",
+    "file": "blogs/posts/SampleParadigmsOfTrilateralVerbs.v2.md",
     "meta": {
       "id": "SampleParadigmsOfTrilateralVerbs",
       "date": "2026-02-20",
@@ -437,7 +437,7 @@
     "blocks": 33
   },
   {
-    "file": "docs/samples/TheThemeSongOfNodKrai.v2.md",
+    "file": "blogs/posts/TheThemeSongOfNodKrai.v2.md",
     "meta": {
       "id": "TheThemeSongOfNodKrai",
       "date": "2025-10-31",
@@ -471,7 +471,7 @@
     "blocks": 88
   },
   {
-    "file": "docs/samples/TighnariPronunciation.v2.md",
+    "file": "blogs/posts/TighnariPronunciation.v2.md",
     "meta": {
       "id": "TighnariPronunciation",
       "date": "2024-02-17",
@@ -498,7 +498,7 @@
     "blocks": 14
   },
   {
-    "file": "docs/samples/XinGanZhiFa.v2.md",
+    "file": "blogs/posts/XinGanZhiFa.v2.md",
     "meta": {
       "id": "XinGanZhiFa",
       "date": "2026-04-15",
@@ -518,7 +518,7 @@
     "blocks": 84
   },
   {
-    "file": "docs/samples/ZhiShuSheng.v2.md",
+    "file": "blogs/posts/ZhiShuSheng.v2.md",
     "meta": {
       "id": "ZhiShuSheng",
       "date": "2026-02-09",
@@ -548,7 +548,7 @@
     "blocks": 1
   },
   {
-    "file": "docs/samples/g106.v2.md",
+    "file": "blogs/posts/g106.v2.md",
     "meta": {
       "id": "g106",
       "date": "2026-06-18",
@@ -565,7 +565,7 @@
     "blocks": 62
   },
   {
-    "file": "docs/samples/h107.v2.md",
+    "file": "blogs/posts/h107.v2.md",
     "meta": {
       "id": "h107",
       "date": "2026-06-24",
@@ -607,7 +607,7 @@
     "blocks": 89
   },
   {
-    "file": "docs/samples/j109.v2.md",
+    "file": "blogs/posts/j109.v2.md",
     "meta": {
       "id": "j109",
       "date": "2026-07-21",
@@ -633,7 +633,7 @@
     "blocks": 3
   },
   {
-    "file": "docs/samples/j110.v2.md",
+    "file": "blogs/posts/j110.v2.md",
     "meta": {
       "id": "j110",
       "date": "2026-07-25",

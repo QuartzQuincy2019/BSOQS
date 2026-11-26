@@ -30,11 +30,11 @@
 - **XinGanZhiFa**：22 个标题、7 表、7 列表、25 项、3 个 quote；
 - **g106**：16 个标题、9 表、64 行、114 个 ruby；
 - **NewBlogEditRules**：v2 DSL 规范说明，按行内元素、块状元素、其他三类组织，11 个标题、3 表、3 代码块；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十七篇样本预览。
+- [Blog Preview](../../tools/blogprev.html)：实时预览单篇 v2 文章。
 
 页面已通过 `blogs/v2/compiled.js` 接入全部 27 篇 v2 正文。
 
-新增文章只需在 `docs/samples/` 添加 `<id>.v2.md`，运行 `node tools/v2/build.js` 即可；不再需要修改 `blogs/blogs.js`。frontmatter 至少要有 `id`、`date`、`title`，并写 `format: 2`。
+新增文章只需在 `blogs/posts/` 添加 `<id>.v2.md`，运行 `node tools/v2/build.js` 即可；不再需要修改 `blogs/blogs.js`。frontmatter 至少要有 `id`、`date`、`title`，并写 `format: 2`。
 
 ## 为什么选 h107
 

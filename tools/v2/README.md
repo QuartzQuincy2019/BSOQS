@@ -1,15 +1,15 @@
 # BlogSpace v2 toolchain
 
-第一阶段是独立的 v2 编译/预览工具，不接入线上 `BlogSpace.html`。
+v2 源文件位于 `blogs/posts/`，构建后由 `BlogSpace.html` 加载。
 
 ## 文件
 
 - `parser.js`：frontmatter、块级组件、列表、表格、行内语法 → AST
 - `render.js`：AST → HTML
-- `build.js`：编译 `docs/samples/*.v2.md`，生成
-  - `docs/samples/v2-preview.html`
-  - `docs/samples/v2-preview.json`
-- `test.js`：两个样本的结构回归
+- `build.js`：编译 `blogs/posts/*.v2.md`，生成
+  - `blogs/v2/compiled.js`
+  - `blogs/v2/index.json`
+- `test.js`：全部 v2 样本的结构回归
 
 ## 使用
 
@@ -21,7 +21,7 @@ node tools/v2/build.js --check
 
 `--check` 只校验生成文件是否与 `.v2.md` 同步，不写入；在 CI 中可在构建后运行。
 
-然后打开 [docs/samples/v2-preview.html](../../docs/samples/v2-preview.html)。
+然后打开 [Blog Preview](../blogprev.html) 检查渲染效果。
 
 ## 已覆盖
 
@@ -45,10 +45,10 @@ node tools/v2/build.js --check
 
 ## 新增文章
 
-只需在 `docs/samples/` 新建一个 `.v2.md` 文件，不再需要修改 `blogs/blogs.js`：
+只需在 `blogs/posts/` 新建一个 `.v2.md` 文件，不再需要修改 `blogs/blogs.js`：
 
 ```text
-docs/samples/my-new-post.v2.md
+blogs/posts/my-new-post.v2.md
 ```
 
 frontmatter 至少包含：

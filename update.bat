@@ -29,8 +29,8 @@ goto menu
 :compile
 call :ask_id
 if errorlevel 1 goto menu
-if not exist "docs\samples\%ID%.v2.md" (
-    echo [error] docs\samples\%ID%.v2.md not found.
+if not exist "blogs\posts\%ID%.v2.md" (
+    echo [error] blogs\posts\%ID%.v2.md not found.
     pause
     goto menu
 )
@@ -47,7 +47,6 @@ if errorlevel 1 goto fail
 echo.
 echo Opening BlogSpace.html ...
 start "" "BlogSpace.html"
-echo Preview: docs\samples\v2-preview.html
 pause
 goto menu
 

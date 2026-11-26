@@ -3,11 +3,11 @@
 const fs = require('fs');
 const path = require('path');
 const { parseDocument } = require('./parser');
-const { renderDocument, escapeText } = require('./render');
+const { renderDocument } = require('./render');
 
 const root = path.resolve(__dirname, '../..');
 const checkOnly = process.argv.includes('--check');
-const sampleDir = path.join(root, 'docs/samples');
+const sampleDir = path.join(root, 'blogs/posts');
 const files = fs.readdirSync(sampleDir)
   .filter(name => name.endsWith('.v2.md'))
   .sort()
@@ -25,47 +25,6 @@ function build() {
     };
   });
 
-  const cards = articles.map(article => {
-    const meta = article.meta || {};
-    return `<section class="card v2-article" data-id="${escapeText(meta.id || '')}">
-  <h1>${escapeText(meta.title || meta.id || '(untitled)')}</h1>
-  <p class="v2-meta">${escapeText(meta.id || '')} · ${escapeText(meta.date || '')} · format ${escapeText(meta.format || 2)} · <a href="${escapeText(article.file)}">source</a> · ${article.blocks} blocks</p>
-  <hr class="body_hr2" />
-  ${article.html}
-</section>`;
-  }).join('\n');
-
-  const html = `<!doctype html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BlogSpace v2 Preview</title>
-  <link rel="stylesheet" href="../../css/general.css" />
-  <link rel="stylesheet" href="../../css/blocks.css" />
-  <link rel="stylesheet" href="../../css/themes/bright.css" />
-  <style>
-    body { padding: 2em 0; }
-    .v2-preview { max-width: 1400px; margin: 0 auto; }
-    .v2-article h1 { font-size: var(--h1-font-size); margin-top: 0; }
-    .v2-meta { color: var(--weak-text-color); font-size: 0.8em; }
-    .v2-article { margin: 2em auto; }
-  </style>
-</head>
-<body>
-<main class="v2-preview">
-  <div class="card">
-    <h1>BlogSpace v2 Preview</h1>
-    <p>Generated from <code>docs/samples/*.v2.md</code> by <code>tools/v2/build.js</code>.</p>
-  </div>
-${cards}
-</main>
-</body>
-</html>`;
-
-  const outHtml = path.join(root, 'docs/samples/v2-preview.html');
-  const outJson = path.join(root, 'docs/samples/v2-preview.json');
-  const v2Dir = path.join(root, 'blogs/v2');
   const byId = {};
   for (const article of articles) {
     const meta = article.meta || {};
@@ -134,11 +93,9 @@ ${cards}
     }
 })();
 `;
-  const previewJson = JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks, html: a.html })), null, 2);
   const indexJson = JSON.stringify(articles.map(a => ({ file: a.file, meta: a.meta, blocks: a.blocks })), null, 2);
+  const v2Dir = path.join(root, 'blogs/v2');
   const outputs = [
-    [outHtml, html],
-    [outJson, previewJson],
     [path.join(v2Dir, 'compiled.js'), runtime],
     [path.join(v2Dir, 'index.json'), indexJson],
   ];
@@ -161,7 +118,6 @@ ${cards}
 
   fs.mkdirSync(v2Dir, { recursive: true });
   for (const [file, content] of outputs) fs.writeFileSync(file, content, 'utf8');
-  console.log('wrote', path.relative(root, outHtml), 'and', path.relative(root, outJson));
   console.log('wrote', path.relative(root, path.join(v2Dir, 'compiled.js')), 'and', path.relative(root, path.join(v2Dir, 'index.json')));
 }
 
