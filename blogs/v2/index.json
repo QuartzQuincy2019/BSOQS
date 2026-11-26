@@ -16,6 +16,29 @@
     "blocks": 17
   },
   {
+    "file": "docs/samples/BuZhuDongCi.v2.md",
+    "meta": {
+      "id": "BuZhuDongCi",
+      "date": "2025-10-16",
+      "title": "初学日语补助动词",
+      "topics": [
+        "日语"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 19
+  },
+  {
     "file": "docs/samples/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",

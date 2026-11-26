@@ -24,6 +24,7 @@ const files = {
   calendar: path.join(root, 'docs/samples/AboutBlogSpaceCalendar.v2.md'),
   ganying: path.join(root, 'docs/samples/GanYing.v2.md'),
   lading: path.join(root, 'docs/samples/LaDingYuFaYinYaoLing.v2.md'),
+  buzhu: path.join(root, 'docs/samples/BuZhuDongCi.v2.md'),
 };
 
 function walk(node, fn) {
@@ -62,6 +63,7 @@ const mjd = parseDocument(fs.readFileSync(files.mjd, 'utf8'));
 const calendar = parseDocument(fs.readFileSync(files.calendar, 'utf8'));
 const ganying = parseDocument(fs.readFileSync(files.ganying, 'utf8'));
 const lading = parseDocument(fs.readFileSync(files.lading, 'utf8'));
+const buzhu = parseDocument(fs.readFileSync(files.buzhu, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -168,6 +170,18 @@ assert.strictEqual(count(lading.blocks, 'quote'), 2);
 assert.strictEqual(count(lading.blocks, 'strong'), 8);
 assert.strictEqual(count(lading.blocks, 'em'), 1);
 
+assert.strictEqual(buzhu.meta.id, 'BuZhuDongCi');
+const buzhuCounts = {};
+walk(buzhu, n => { if (n.type) buzhuCounts[n.type] = (buzhuCounts[n.type] || 0) + 1; });
+assert.strictEqual(buzhuCounts.heading, 5);
+assert.strictEqual(buzhuCounts.paragraph, 23);
+assert.strictEqual(buzhuCounts.list, 5);
+assert.strictEqual(buzhuCounts.quote, 5);
+assert.strictEqual(buzhuCounts.table, 1);
+let buzhuItems = 0;
+walk(buzhu, n => { if (n.type === 'list') buzhuItems += n.items.length; });
+assert.strictEqual(buzhuItems, 20);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -184,6 +198,7 @@ const mjHtml = renderDocument(mjd);
 const calHtml = renderDocument(calendar);
 const ganyingHtml = renderDocument(ganying);
 const ladingHtml = renderDocument(lading);
+const buzhuHtml = renderDocument(buzhu);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -231,6 +246,9 @@ assert(ganyingHtml.includes('<img src="./blogs/resources/e5b0ee.png" alt="濯村
 assert(ladingHtml.includes('<strong>Ii</strong> 在i+元音时'));
 assert(ladingHtml.includes("<strong>'Cae</strong> sar 凯撒"));
 assert.strictEqual((ladingHtml.match(/<blockquote>/g) || []).length, 2);
+assert(buzhuHtml.includes('<li>⏩「ている」类似于英语动词的现在分词（doing），表示状态持续。它的敬语是「ておる」。<blockquote>'));
+assert(buzhuHtml.includes('<q>🆔先生は私に本を買って<span class="alert">くれました</span>。'));
+assert.strictEqual((buzhuHtml.match(/<li>/g) || []).length, 20);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -241,6 +259,9 @@ assert(arabic.includes('class="naskh"'));
 
 const nested = renderDocument(parseDocument('- parent\n  - child A\n  - child B\n- sibling\n'));
 assert.strictEqual(nested, '<ul><li>parent<ul><li>child A</li><li>child B</li></ul></li><li>sibling</li></ul>');
+
+const multiBlock = renderDocument(parseDocument('- first\n\n  second paragraph\n'));
+assert.strictEqual(multiBlock, '<ul><li>first<p>second paragraph</p></li></ul>');
 
 console.log('v2 parser/render tests: OK');
 console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');
@@ -258,5 +279,6 @@ console.log('  MJD: 3 zebtable tables, 32 rows');
 console.log('  Calendar: 5 headings, 11 paragraphs, 2 lists, 15 items');
 console.log('  GanYing: 1 cross container, 2 centered headings, 10 paragraphs, 1 image');
 console.log('  LaDing: 12 paragraphs (10 outer + 2 quote), 2 quotes, 8 strong, 1 em');
+console.log('  BuZhuDongCi: 5 headings, 23 paragraphs, 5 lists/20 items, 5 quotes, 1 table');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

@@ -19,9 +19,10 @@
 - **AboutBlogSpaceCalendar**：标题 + 两列快捷键表 + quote + 字面 `<700`；
 - **GanYing**：`.cross` 容器 + 居中标题 + 长段落 + 题图；
 - **LaDingYuFaYinYaoLing**：quote + 拉丁语重音 + 修正 v1 错误标签；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十六篇样本预览。
+- **BuZhuDongCi**：列表内嵌 quote、行内 q、无表头表格；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的十七篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这十六篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这十七篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 

@@ -563,7 +563,7 @@ function parseBlocks(lines, context = {}) {
           if (isBlank(raw)) {
             let k = i + 1;
             while (k < lines.length && isBlank(lines[k])) k++;
-            if (k < lines.length && lines[k].match(listRegex) && lines[k].match(listRegex)[1].length > baseIndent) {
+            if (k < lines.length && (lines[k].match(/^\s*/) || [''])[0].length > baseIndent) {
               continuation.push('');
               i++;
               continue;
