@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <base href="../" />
+        <title>Blog Preview · BS Markdown</title>
+        <link rel="stylesheet" href="css/general.css" />
+        <link rel="stylesheet" href="css/blocks.css" />
+        <link rel="stylesheet" href="css/candy.css" />
+        <link rel="stylesheet" href="css/external.css" />
+        <link
+            id="ThemeController"
+            rel="stylesheet"
+            href="css/themes/bright.css"
+        />
+        <link rel="icon" href="data/icon/QS.png" />
+        <style>
+            body.blogprev {
+                max-width: 1600px;
+                margin: 0 auto;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            .preview-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 1em;
+                margin-bottom: 1.2em;
+            }
+
+            .preview-header h1 {
+                margin: 0;
+                line-height: 1;
+            }
+
+            .preview-subtitle {
+                margin: 0.35em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.85em;
+            }
+
+            .preview-toolbar {
+                display: flex;
+                gap: 0.5em;
+                flex-wrap: wrap;
+            }
+
+            .preview-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+                gap: 1em;
+                align-items: start;
+            }
+
+            .preview-panel {
+                min-width: 0;
+                padding: 1em;
+                border-radius: var(--default-border-radius);
+                background-color: var(--enhanced-bg-color-1);
+                box-shadow: 0 0 10px var(--card-shadow-1);
+            }
+
+            .preview-panel-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.8em;
+                margin-bottom: 0.6em;
+            }
+
+            .preview-panel-head h2 {
+                margin: 0;
+                font-size: 1.1em;
+            }
+
+            .preview-status {
+                color: var(--weak-text-color);
+                font-size: 0.78em;
+                text-align: right;
+            }
+
+            #preview-source {
+                width: 100%;
+                min-height: 620px;
+                box-sizing: border-box;
+                resize: vertical;
+                font-family: var(--default-code-font-family);
+                font-size: 16px;
+                line-height: 1.65;
+                color: var(--text-color);
+                background-color: var(--background-color);
+                border: 2px solid var(--text-color);
+                border-radius: 10px;
+                padding: 0.7em;
+                outline: none;
+            }
+
+            #preview-source:focus {
+                border-color: var(--independent-emphasis-color);
+            }
+
+            #preview-stage {
+                min-height: 620px;
+                max-height: 82vh;
+                overflow: auto;
+                padding: 0.3em;
+                border: 1px dashed var(--weak-text-color);
+                border-radius: 10px;
+            }
+
+            #preview-article {
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .preview-meta {
+                margin: 0.25em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.8em;
+            }
+
+            .preview-placeholder {
+                padding: 2em 1em;
+                color: var(--weak-text-color);
+                text-align: center;
+            }
+
+            .preview-error {
+                margin: 0;
+                padding: 1em;
+                color: var(--independent-alert-color);
+                border: 1px solid var(--independent-alert-color);
+                border-radius: 10px;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+
+            .preview-hint {
+                margin: 0.6em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.8em;
+                line-height: 1.5;
+            }
+
+            .blogprev button {
+                font-family: var(--default-body-font-family);
+                font-size: 16px;
+                color: var(--text-color);
+                background-color: var(--button-bg-color);
+                border: none;
+                border-radius: 9px;
+                padding: 0.5em 0.9em;
+                cursor: pointer;
+            }
+
+            .blogprev button:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            .blogprev button.primary {
+                background-color: var(--button-bg-color-selected);
+            }
+
+            .blogprev button.primary:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            #preview-file {
+                display: none;
+            }
+
+            @media screen and (max-width: 1000px) {
+                body.blogprev {
+                    padding: 12px;
+                }
+
+                .preview-header {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .preview-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                #preview-source,
+                #preview-stage {
+                    min-height: 420px;
+                }
+            }
+        </style>
+    </head>
+    <body class="blogprev">
+        <header class="preview-header">
+            <div>
+                <h1>Blog Preview</h1>
+                <p class="preview-subtitle">
+                    粘贴或载入 .md，实时渲染 BS Markdown
+                </p>
+            </div>
+            <div class="preview-toolbar">
+                <button id="preview-load" type="button">载入 .md</button>
+                <button id="preview-theme" type="button">切换主题</button>
+                <button id="preview-example" type="button">示例</button>
+                <button id="preview-clear" type="button">清空</button>
+                <button id="preview-refresh" class="primary" type="button">
+                    刷新
+                </button>
+            </div>
+        </header>
+
+        <main class="preview-grid">
+            <section class="preview-panel">
+                <div class="preview-panel-head">
+                    <h2>Markdown / BS 文本</h2>
+                    <span class="preview-status" id="source-status"></span>
+                </div>
+                <textarea
+                    id="preview-source"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="BS Markdown 源文本"
+                ></textarea>
+                <p class="preview-hint">
+                    支持 frontmatter、标题、列表、表格、quote、container、
+                    html、ruby 等 v2 语法。也可以把 .md 文件拖到左侧编辑区。
+                </p>
+                <input
+                    id="preview-file"
+                    type="file"
+                    accept=".md,.markdown,.txt,text/markdown,text/plain"
+                />
+            </section>
+
+            <section class="preview-panel">
+                <div class="preview-panel-head">
+                    <h2>实时预览</h2>
+                    <div>
+                        <span class="preview-status" id="preview-status"></span>
+                        <button id="preview-copy" type="button">复制正文 HTML</button>
+                    </div>
+                </div>
+                <div id="preview-stage">
+                    <article id="preview-article" class="card"></article>
+                </div>
+            </section>
+        </main>
+
+        <script src="tools/v2/parser.js"></script>
+        <script src="tools/v2/render.js"></script>
+        <script>
+            (function () {
+                var source = document.getElementById("preview-source");
+                var article = document.getElementById("preview-article");
+                var stage = document.getElementById("preview-stage");
+                var sourceStatus = document.getElementById("source-status");
+                var previewStatus = document.getElementById("preview-status");
+                var fileInput = document.getElementById("preview-file");
+                var themeButton = document.getElementById("preview-theme");
+                var timer = 0;
+                var lastBodyHtml = "";
+
+                var EXAMPLE = `---
+id: preview-demo
+date: 2026-11-26
+title: 博客预览示例
+topics:
+  - v2
+  - 预览
+authors:
+  - user: BLOG_OWNER
+    role: FirstAuthor
+format: 2
+---
+
+## 段落与行内元素
+
+这是 **粗体**、*斜体*、\`行内代码\`，以及 [链接](./BlogSpace.html){.external target=_blank}。
+
+{.TI} 这是一个带 TI 类的段落。
+
+## 列表
+
+- 第一项
+- 第二项
+  - 嵌套项
+
+## 引用
+
+:::quote
+博客预览会直接复用 v2 的解析器和渲染器。
+:::
+
+## 表格
+
+:::table {.ex}
+| 名字 | 作用 |
+| --- | --- |
+| parser.js | 解析 BS 文本 |
+| render.js | 输出预览 HTML |
+:::
+`;
+
+                function setTheme(theme) {
+                    document.getElementById("ThemeController").setAttribute(
+                        "href",
+                        "css/themes/" + theme + ".css",
+                    );
+                    try {
+                        localStorage.setItem("blogprev-theme", theme);
+                    } catch (error) {
+                        /* ignore */
+                    }
+                }
+
+                function preferredTheme() {
+                    var saved = null;
+                    try {
+                        saved = localStorage.getItem("blogprev-theme");
+                    } catch (error) {
+                        /* ignore */
+                    }
+                    if (saved === "bright" || saved === "dark") return saved;
+                    return window.matchMedia("(prefers-color-scheme: dark)")
+                        .matches
+                        ? "dark"
+                        : "bright";
+                }
+
+                function showEmpty(message) {
+                    article.innerHTML = "";
+                    var p = document.createElement("p");
+                    p.className = "preview-placeholder";
+                    p.textContent = message;
+                    article.appendChild(p);
+                }
+
+                function render() {
+                    var text = source.value;
+                    if (!text.trim()) {
+                        sourceStatus.textContent = "等待输入";
+                        previewStatus.textContent = "";
+                        lastBodyHtml = "";
+                        showEmpty("在左侧输入或载入 .md 文件");
+                        return;
+                    }
+
+                    try {
+                        var doc = BSParser.parseDocument(text);
+                        var meta = doc.meta || {};
+                        var bodyHtml = BSRender.renderDocument(doc);
+                        lastBodyHtml = bodyHtml;
+
+                        article.innerHTML = "";
+                        var head = document.createElement("header");
+                        var title = document.createElement("h1");
+                        title.textContent = meta.title || meta.id || "未命名文章";
+                        head.appendChild(title);
+
+                        var metaText = [];
+                        if (meta.id) metaText.push(meta.id);
+                        if (meta.date) metaText.push(meta.date);
+                        if (Array.isArray(meta.topics) && meta.topics.length) {
+                            metaText.push(meta.topics.map(function (topic) {
+                                return "#" + topic;
+                            }).join(" "));
+                        }
+                        if (metaText.length) {
+                            var metaLine = document.createElement("p");
+                            metaLine.className = "preview-meta";
+                            metaLine.textContent = metaText.join(" · ");
+                            head.appendChild(metaLine);
+                        }
+                        article.appendChild(head);
+                        article.insertAdjacentHTML("beforeend", bodyHtml);
+
+                        sourceStatus.textContent =
+                            text.length + " 字符 · " + doc.blocks.length + " 块";
+                        previewStatus.textContent = "已渲染";
+                    } catch (error) {
+                        article.innerHTML = "";
+                        lastBodyHtml = "";
+                        var pre = document.createElement("pre");
+                        pre.className = "preview-error";
+                        pre.textContent =
+                            (error && error.name ? error.name + ": " : "") +
+                            (error && error.message ? error.message : String(error));
+                        article.appendChild(pre);
+                        sourceStatus.textContent = text.length + " 字符";
+                        previewStatus.textContent = "解析失败";
+                    }
+                }
+
+                function scheduleRender() {
+                    clearTimeout(timer);
+                    timer = setTimeout(render, 120);
+                }
+
+                function saveSource() {
+                    try {
+                        localStorage.setItem("blogprev-source", source.value);
+                    } catch (error) {
+                        /* ignore */
+                    }
+                }
+
+                function loadSourceFile(file) {
+                    if (!file) return;
+                    file.text().then(function (text) {
+                        source.value = text;
+                        render();
+                        saveSource();
+                    });
+                }
+
+                function copyBody() {
+                    var html = lastBodyHtml;
+                    if (!html) return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(html).then(function () {
+                            previewStatus.textContent = "已复制正文 HTML";
+                        }).catch(function () {
+                            previewStatus.textContent = "复制失败";
+                        });
+                    } else {
+                        var ta = document.createElement("textarea");
+                        ta.value = html;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try {
+                            document.execCommand("copy");
+                            previewStatus.textContent = "已复制正文 HTML";
+                        } catch (error) {
+                            previewStatus.textContent = "复制失败";
+                        }
+                        document.body.removeChild(ta);
+                    }
+                }
+
+                document.getElementById("preview-load").addEventListener("click", function () {
+                    fileInput.click();
+                });
+                fileInput.addEventListener("change", function () {
+                    loadSourceFile(fileInput.files[0]);
+                    fileInput.value = "";
+                });
+
+                source.addEventListener("input", function () {
+                    scheduleRender();
+                    saveSource();
+                });
+                source.addEventListener("keydown", function (event) {
+                    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                        event.preventDefault();
+                        clearTimeout(timer);
+                        render();
+                    }
+                });
+                source.addEventListener("dragover", function (event) {
+                    event.preventDefault();
+                });
+                source.addEventListener("drop", function (event) {
+                    event.preventDefault();
+                    loadSourceFile(event.dataTransfer.files[0]);
+                });
+
+                document.getElementById("preview-example").addEventListener("click", function () {
+                    source.value = EXAMPLE;
+                    render();
+                    saveSource();
+                });
+                document.getElementById("preview-clear").addEventListener("click", function () {
+                    source.value = "";
+                    render();
+                    saveSource();
+                    source.focus();
+                });
+                document.getElementById("preview-refresh").addEventListener("click", function () {
+                    clearTimeout(timer);
+                    render();
+                });
+                document.getElementById("preview-copy").addEventListener("click", copyBody);
+                themeButton.addEventListener("click", function () {
+                    var current = document
+                        .getElementById("ThemeController")
+                        .getAttribute("href");
+                    setTheme(current.indexOf("dark.css") >= 0 ? "bright" : "dark");
+                });
+
+                setTheme(preferredTheme());
+                try {
+                    var saved = localStorage.getItem("blogprev-source");
+                    source.value = saved === null ? EXAMPLE : saved;
+                } catch (error) {
+                    source.value = EXAMPLE;
+                }
+                render();
+            })();
+        </script>
+    </body>
+</html>

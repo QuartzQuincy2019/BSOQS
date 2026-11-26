@@ -164,4 +164,10 @@ function renderDocument(doc) {
   return renderBlocks(doc.blocks);
 }
 
-module.exports = { renderDocument, renderInline, renderBlocks, escapeText };
+const renderApi = { renderDocument, renderInline, renderBlocks, escapeText };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = renderApi;
+}
+if (typeof window !== 'undefined') {
+  window.BSRender = renderApi;
+}

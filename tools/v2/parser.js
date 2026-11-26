@@ -657,4 +657,10 @@ function parseDocument(source) {
   return { meta, blocks };
 }
 
-module.exports = { parseDocument, parseInline, parseAttrsBody, ParseError };
+const parserApi = { parseDocument, parseInline, parseAttrsBody, ParseError };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = parserApi;
+}
+if (typeof window !== 'undefined') {
+  window.BSParser = parserApi;
+}
