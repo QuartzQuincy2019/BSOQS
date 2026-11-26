@@ -73,6 +73,56 @@
     color: var(--weak-text-color);
 }
 
+.search-results-card {
+    margin: 1.5em;
+    padding: 0.6em 1.4em;
+}
+
+.search-result {
+    padding: 0.8em 0;
+    border-bottom: 1px solid var(--weak-text-color);
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result-title {
+    display: inline-block;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.search-result-title:hover {
+    color: var(--link-color);
+    text-decoration: underline;
+}
+
+.search-result-meta {
+    margin-top: 0.2em;
+    font-size: 0.78em;
+    color: var(--weak-text-color);
+}
+
+.search-result-topics {
+    color: var(--topic-color);
+}
+
+.search-result-hit {
+    margin-top: 0.15em;
+    font-size: 0.75em;
+    color: var(--weak-text-color);
+}
+
+@media screen and (max-width: 900px) {
+    .search-results-card {
+        margin: 1em 0.2em;
+        padding: 0.4em 0.8em;
+    }
+}
+
 @media screen and (max-width: 900px) {
     #PostSearchArea {
         margin: 1em 0.2em;

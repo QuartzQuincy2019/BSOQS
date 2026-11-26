@@ -137,6 +137,70 @@ function showPageControls() {
     if (pageInfo) pageInfo.style.display = "";
 }
 
+function createSearchResultRow(result) {
+    var row = document.createElement("div");
+    row.className = "search-result";
+
+    var title = document.createElement("a");
+    title.className = "search-result-title";
+    title.href = "#" + result.blog.id + "_h1";
+    title.textContent = result.blog.title;
+    title.addEventListener("click", function (event) {
+        event.preventDefault();
+        openSearchResult(result.blog.id);
+    });
+    row.appendChild(title);
+
+    var meta = document.createElement("div");
+    meta.className = "search-result-meta";
+    meta.textContent = result.blog.date;
+    if (result.blog.topics && result.blog.topics.length) {
+        var topics = document.createElement("span");
+        topics.className = "search-result-topics";
+        topics.textContent = result.blog.topics.map(function (topic) {
+            return "#" + topic;
+        }).join(" ");
+        meta.appendChild(document.createTextNode(" · "));
+        meta.appendChild(topics);
+    }
+    row.appendChild(meta);
+
+    var hits = [];
+    if (result.titleHits) hits.push("标题 " + result.titleHits + " 次");
+    if (result.topicHits) hits.push("主题词 " + result.topicHits + " 次");
+    if (result.contentHits) hits.push("内容 " + result.contentHits + " 次");
+    if (hits.length) {
+        var hitInfo = document.createElement("div");
+        hitInfo.className = "search-result-hit";
+        hitInfo.textContent = "命中：" + hits.join(" · ");
+        row.appendChild(hitInfo);
+    }
+    return row;
+}
+
+function openSearchResult(blogId) {
+    var index = blogs.findIndex(function (blog) {
+        return blog.id === blogId;
+    });
+    if (index < 0) return;
+
+    var elements = getSearchElements();
+    if (elements.input) elements.input.value = "";
+    defaultSearchMeta();
+    searchActive = false;
+    showPageControls();
+
+    currentPage = Math.floor(index / POSTS_IN_ONE_PAGE) + 1;
+    displayStatus[blogId] = false;
+    renderPage(currentPage);
+    unfoldPost(blogId);
+    regeneratePageButtons();
+    generatePageInfo(currentPage);
+
+    var card = document.getElementById(blogId + "_card");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function renderSearchResults(query, results) {
     var elements = getSearchElements();
     destination.innerHTML = "";
@@ -157,13 +221,16 @@ function renderSearchResults(query, results) {
     var titleCount = 0;
     var topicCount = 0;
     var contentCount = 0;
+    var list = document.createElement("div");
+    list.className = "card search-results-card";
+
     results.forEach(function (result) {
         if (result.titleHits) titleCount++;
         if (result.topicHits) topicCount++;
         if (result.contentHits) contentCount++;
-        displayStatus[result.blog.id] = false;
-        generateFoldedPost(result.blog);
+        list.appendChild(createSearchResultRow(result));
     });
+    destination.appendChild(list);
 
     if (elements.meta) {
         elements.meta.textContent =
