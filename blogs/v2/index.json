@@ -355,6 +355,40 @@
     "blocks": 33
   },
   {
+    "file": "docs/samples/TheThemeSongOfNodKrai.v2.md",
+    "meta": {
+      "id": "TheThemeSongOfNodKrai",
+      "date": "2025-10-31",
+      "edited": [
+        ""
+      ],
+      "title": "挪德卡莱主题曲",
+      "topics": [
+        "原神",
+        "挪德卡莱",
+        "拉丁语",
+        "空月之歌",
+        "HoYo-Mix"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        },
+        {
+          "user": "VDelta46",
+          "role": "CoFirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 88
+  },
+  {
     "file": "docs/samples/TighnariPronunciation.v2.md",
     "meta": {
       "id": "TighnariPronunciation",

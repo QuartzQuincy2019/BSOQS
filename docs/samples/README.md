@@ -24,9 +24,10 @@
 - **BaiGeZhiShi**：19 个 quote、18 个分隔线、2 个讲解列表、大量斜体译文；
 - **ParticipleSystemOfLatin**：15 个标题、85 个段落、18 个 quote、2 个列表；
 - **AboutColumbinaHyposelenia**：10 个标题、80 个段落、10 个 quote、`.cross.centered-text` 容器；
-- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十一篇样本预览。
+- **TheThemeSongOfNodKrai**：5 个标题、143 个段落、38 个 quote；
+- [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十二篇样本预览。
 
-页面已通过 `blogs/v2/compiled.js` 接入这二十一篇 v2 正文；其余文章仍使用 v1。
+页面已通过 `blogs/v2/compiled.js` 接入这二十二篇 v2 正文；其余文章仍使用 v1。
 
 ## 为什么选 h107
 
