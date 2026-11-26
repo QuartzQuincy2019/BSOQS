@@ -21,6 +21,7 @@ const files = {
   ggggs: path.join(root, 'docs/samples/GGGGSStopUpdateNotice.v2.md'),
   mouban: path.join(root, 'docs/samples/MouBanHuiLaDingYuJieXi.v2.md'),
   mjd: path.join(root, 'docs/samples/MJDDateConversionTable.v2.md'),
+  calendar: path.join(root, 'docs/samples/AboutBlogSpaceCalendar.v2.md'),
 };
 
 function walk(node, fn) {
@@ -56,6 +57,7 @@ const jijia = parseDocument(fs.readFileSync(files.jijia, 'utf8'));
 const ggggs = parseDocument(fs.readFileSync(files.ggggs, 'utf8'));
 const mouban = parseDocument(fs.readFileSync(files.mouban, 'utf8'));
 const mjd = parseDocument(fs.readFileSync(files.mjd, 'utf8'));
+const calendar = parseDocument(fs.readFileSync(files.calendar, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -141,6 +143,15 @@ let mjdRows = 0;
 walk(mjd, node => { if (node.type === 'table') mjdRows += (node.header ? 1 : 0) + node.rows.length; });
 assert.strictEqual(mjdRows, 32);
 
+assert.strictEqual(calendar.meta.id, 'AboutBlogSpaceCalendar');
+assert.strictEqual(count(calendar.blocks, 'heading'), 5);
+assert.strictEqual(count(calendar.blocks, 'paragraph'), 11);
+assert.strictEqual(count(calendar.blocks, 'list'), 2);
+assert.strictEqual(count(calendar.blocks, 'quote'), 1);
+let calendarItems = 0;
+walk(calendar, node => { if (node.type === 'list') calendarItems += node.items.length; });
+assert.strictEqual(calendarItems, 15);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -154,6 +165,7 @@ const jHtml = renderDocument(jijia);
 const gHtml = renderDocument(ggggs);
 const moHtml = renderDocument(mouban);
 const mjHtml = renderDocument(mjd);
+const calHtml = renderDocument(calendar);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -193,6 +205,9 @@ assert(!moHtml.includes('<p>PPP</p>'));
 assert.strictEqual((mjHtml.match(/<table class="zebtable">/g) || []).length, 3);
 assert.strictEqual((mjHtml.match(/<thead>/g) || []).length, 3);
 assert.strictEqual((mjHtml.match(/<tr>/g) || []).length, 32);
+assert(calHtml.includes('在较窄的(&lt;700像素)'));
+assert(calHtml.includes('<blockquote><p>《三国志·魏书·少帝纪第四》</p>'));
+assert.strictEqual((calHtml.match(/<li>/g) || []).length, 15);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -217,5 +232,6 @@ console.log('  JiJia: 1 cross container, 9 paragraphs, 7 list items');
 console.log('  GGGGS: 7 paragraphs');
 console.log('  MouBan: 1 quote, 7 headings, 11 paragraphs, literal [PPP]');
 console.log('  MJD: 3 zebtable tables, 32 rows');
+console.log('  Calendar: 5 headings, 11 paragraphs, 2 lists, 15 items');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);

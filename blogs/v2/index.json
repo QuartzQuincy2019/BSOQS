@@ -1,5 +1,21 @@
 [
   {
+    "file": "docs/samples/AboutBlogSpaceCalendar.v2.md",
+    "meta": {
+      "id": "AboutBlogSpaceCalendar",
+      "date": "2026-05-01",
+      "title": "关于BlogSpace日历功能的说明",
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 17
+  },
+  {
     "file": "docs/samples/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",

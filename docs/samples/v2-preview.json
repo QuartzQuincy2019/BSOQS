@@ -1,5 +1,22 @@
 [
   {
+    "file": "docs/samples/AboutBlogSpaceCalendar.v2.md",
+    "meta": {
+      "id": "AboutBlogSpaceCalendar",
+      "date": "2026-05-01",
+      "title": "关于BlogSpace日历功能的说明",
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 17,
+    "html": "<p class=\"TI\">关于博客页日历功能有以下几点说明：</p>\n<h1>即时显示</h1>\n<p class=\"TI\">日历功能包括黄历和时钟。黄历信息每隔<code>5</code>秒钟更新一次，时钟每隔<code>1</code>秒更新一次。</p>\n<p class=\"TI\">通过按快捷键<code>0</code>或点击按钮<code>Pause</code>可以暂停黄历的即时显示；在暂停状态下，按<code>0</code>或点击按钮<code>Now</code>可以恢复黄历的即时显示，同时黄历恢复显示当前时间的信息。</p>\n<h1>快捷键</h1>\n<p class=\"TI\">在暂停黄历即时显示的状态下，按键：</p>\n<ul><li><code>=</code> 下一时辰</li><li><code>-</code> 上一时辰</li><li><code>P</code> 下一日</li><li><code>O</code> 上一日</li><li><code>L</code> 下一月</li><li><code>K</code> 上一月</li><li><code>,</code> 下一年</li><li><code>M</code> 上一年</li><li><code>/</code> 下50年</li><li><code>.</code> 上50年</li></ul>\n<p class=\"TI\">或点击按钮：</p>\n<ul><li><code>+20Y/-20Y</code> 下20年/上20年</li><li><code>+Y/-Y</code> 下一年/上一年</li><li><code>+M/-M</code> 上一月/下一月</li><li><code>+D/-D</code> 上一日/下一日</li><li><code>+2H/-2H</code> 下一时辰/上一时辰</li></ul>\n<h1>响应式布局</h1>\n<p class=\"TI\">在较窄的(&lt;700像素)屏幕上将在顶部显示切换按钮。</p>\n<h1>历法问题</h1>\n<p class=\"TI\">格里高利历于1582年10月15日开始实行，在新历法中，1582年10月4日的下一天是10月15日，但是JavaScript的Date对象可以正常处理1582年10月4日和10月15日之间的日期。此外，在格里高利历施行之前，不存在“每400年置闰”的规则，但Date对象无视这一点。因此，为了与实际历法同步，BlogSpace的黄历功能依赖tyme.js库而非JavaScript的Date对象。</p>\n<blockquote><p>《三国志·魏书·少帝纪第四》</p>\n<p class=\"TI\">十二月，诏曰：“烈祖明皇帝以正月弃背天下，臣子永惟忌日之哀，其复用夏正；虽违先帝通三统之义，斯亦礼制所由变改也。又夏正於数为得天正，其以建寅之月为正始元年正月，以建丑月为后十二月。”</p></blockquote>\n<p class=\"TI\">故公元240年恢复，1月12日为十二月初一，之后BlogSpace的农历与实际历法相同。</p>\n<h1>算法库局限</h1>\n<p class=\"TI\">tyme.js所能支持计算的日期范围为<strong>公元2年3月3日</strong>（西汉平帝元始二年二月初一，<code>JD=1721850</code>）至<strong>公元9999年12月15日</strong>（己亥猪年十一月十六日，<code>JD=5373468</code>），因此BlogSpace的黄历功能也仅支持这一范围内的日期。</p>"
+  },
+  {
     "file": "docs/samples/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",
