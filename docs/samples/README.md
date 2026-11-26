@@ -30,7 +30,7 @@
 - **Dex**：5 个标题、3 表、9 列表、48 项、suitcase 多表并排；
 - **XinGanZhiFa**：22 个标题、7 表、7 列表、25 项、3 个 quote；
 - **g106**：16 个标题、9 表、64 行、114 个 ruby；
-- **NewBlogEditRules**：v2 DSL 规范说明，8 个标题、2 表、quote + ruby/RTL 示例；
+- **NewBlogEditRules**：v2 DSL 规范说明，按行内元素、块状元素、其他三类组织，11 个标题、3 表、3 代码块；
 - [v2-preview.html](v2-preview.html)：由 `tools/v2/build.js` 生成的二十八篇样本预览。
 
 页面已通过 `blogs/v2/compiled.js` 接入全部 28 篇 v2 正文。
