@@ -274,6 +274,32 @@
     "blocks": 8
   },
   {
+    "file": "docs/samples/ParticipleSystemOfLatin.v2.md",
+    "meta": {
+      "id": "ParticipleSystemOfLatin",
+      "date": "2026-01-31",
+      "edited": [
+        ""
+      ],
+      "title": "拉丁语分词系统",
+      "topics": [
+        "拉丁语"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 74
+  },
+  {
     "file": "docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md",
     "meta": {
       "id": "SampleParadigmsOfTrilateralVerbs",
