@@ -123,6 +123,28 @@ function searchBlogs(rawQuery) {
     return results;
 }
 
+function getSearchResultsHost() {
+    return document.getElementById("PostSearchResults");
+}
+
+function enterSearchMode() {
+    var host = getSearchResultsHost();
+    if (host) {
+        host.style.display = "";
+        host.innerHTML = "";
+    }
+    destination.style.display = "none";
+}
+
+function leaveSearchMode() {
+    var host = getSearchResultsHost();
+    if (host) {
+        host.innerHTML = "";
+        host.style.display = "none";
+    }
+    destination.style.display = "";
+}
+
 function hidePageControls() {
     var pageButtons = document.getElementById("pageButtonArea");
     var pageInfo = document.getElementById("PageInfo");
@@ -187,6 +209,7 @@ function openSearchResult(blogId) {
     var elements = getSearchElements();
     if (elements.input) elements.input.value = "";
     defaultSearchMeta();
+    leaveSearchMode();
     searchActive = false;
     showPageControls();
 
@@ -203,7 +226,8 @@ function openSearchResult(blogId) {
 
 function renderSearchResults(query, results) {
     var elements = getSearchElements();
-    destination.innerHTML = "";
+    var host = getSearchResultsHost();
+    enterSearchMode();
     hidePageControls();
     searchActive = true;
 
@@ -211,7 +235,7 @@ function renderSearchResults(query, results) {
         var empty = document.createElement("div");
         empty.className = "search-empty";
         empty.textContent = "没有找到与“" + query + "”匹配的帖子。";
-        destination.appendChild(empty);
+        host.appendChild(empty);
         if (elements.meta) {
             elements.meta.textContent = "“" + query + "” 没有匹配结果。";
         }
@@ -230,7 +254,7 @@ function renderSearchResults(query, results) {
         if (result.contentHits) contentCount++;
         list.appendChild(createSearchResultRow(result));
     });
-    destination.appendChild(list);
+    host.appendChild(list);
 
     if (elements.meta) {
         elements.meta.textContent =
@@ -255,6 +279,7 @@ function clearSearch() {
     if (elements.input) elements.input.value = "";
     defaultSearchMeta();
     if (!searchActive) return;
+    leaveSearchMode();
     searchActive = false;
     showPageControls();
     renderPage(currentPage);
@@ -272,7 +297,7 @@ function initSearch() {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(function () {
             runSearch(elements.input.value);
-        }, 140);
+        }, 240);
     });
 
     elements.input.addEventListener("keydown", function (event) {
