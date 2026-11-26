@@ -39,6 +39,42 @@
     "blocks": 19
   },
   {
+    "file": "docs/samples/Debug.v2.md",
+    "meta": {
+      "id": "Debug",
+      "date": "2023-02-25",
+      "title": "测试帖子",
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VDelta702",
+          "role": "CoAuthor"
+        },
+        {
+          "user": "Qolerde",
+          "role": "Contributor"
+        },
+        {
+          "user": "VDelta16",
+          "role": "CoFirstAuthor"
+        },
+        {
+          "user": "VDelta46",
+          "role": "Instructor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CorrespondingAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 6
+  },
+  {
     "file": "docs/samples/Epilogue.v2.md",
     "meta": {
       "id": "Epilogue",

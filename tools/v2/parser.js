@@ -404,7 +404,7 @@ function isBlockStart(line) {
   return /^(#{1,6})\s+/.test(line)
     || /^:::\s*[A-Za-z]/.test(line)
     || /^```/.test(line)
-    || /^\s*([-+*]|\d+[.)])\s+/.test(line)
+    || /^\s*([-+*]|\d+[.)])(?:\s+|$)/.test(line)
     || /^>\s?/.test(line)
     || /^---\s*$/.test(line);
 }
@@ -545,17 +545,17 @@ function parseBlocks(lines, context = {}) {
     }
 
     // list (supports indented nested lists)
-    const listStart = line.match(/^(\s*)([-+*]|\d+[.)])\s+(.*)$/);
+    const listStart = line.match(/^(\s*)([-+*]|\d+[.)])(?:\s+(.*))?$/);
     if (listStart) {
       const baseIndent = listStart[1].length;
       const ordered = /\d/.test(listStart[2]);
       const start = ordered ? parseInt(listStart[2], 10) : null;
       const items = [];
-      const listRegex = /^(\s*)([-+*]|\d+[.)])\s+(.*)$/;
+      const listRegex = /^(\s*)([-+*]|\d+[.)])(?:\s+(.*))?$/;
       while (i < lines.length) {
         const m = lines[i].match(listRegex);
         if (!m || m[1].length !== baseIndent) break;
-        const item = { attrs: emptyAttrs(), children: parseInline(m[3]) };
+        const item = { attrs: emptyAttrs(), children: parseInline(m[3] || '') };
         i++;
         const continuation = [];
         while (i < lines.length) {
