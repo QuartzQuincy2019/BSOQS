@@ -48,7 +48,7 @@ node tools/v2/build.js --check
 
 `BlogSpace.html` 已在 `blogs.js` 之后加载 `blogs/v2/compiled.js`。构建脚本会把样本中匹配的文章标记为 `format: 2` 并注入 `html`；`js/generate.js` 对这类文章直接插入预编译 HTML，其余文章仍走 v1 `parseMixed()`。
 
-当前已接入页面的是 h107、SampleParadigmsOfTrilateralVerbs、k111、j109、j110、Epilogue、TighnariPronunciation、ZhiShuSheng、MyFirstPost 和 JiJiaChenBaYueShiSiZiShiTianXiang；其余 17 篇仍是 v1。
+当前已接入页面的是 h107、SampleParadigmsOfTrilateralVerbs、k111、j109、j110、Epilogue、TighnariPronunciation、ZhiShuSheng、MyFirstPost、JiJiaChenBaYueShiSiZiShiTianXiang、GGGGSStopUpdateNotice 和 MouBanHuiLaDingYuJieXi；其余 15 篇仍是 v1。
 
 ## 当前阶段
 

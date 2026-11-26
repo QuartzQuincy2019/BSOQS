@@ -19,6 +19,26 @@
     "html": "<p class=\"cross\">All of humanity shares a common mind and similar ways of life. Five thousand years ago, just like the ancient Egyptians, we honored heaven and earth, farmed the land, hunted, managed floods, developed skills, studied the stars, celebrated festivals, and fought against invaders.<br> Human civilizations have never been separate islands. They are meant to coexist, to blend, and to grow independently. In our turbulent(动荡的) world today, we must hold firm to the idea of \"a community with a shared future for mankind\" and do our part from China to support the progress of all civilizations and the stability of societies worldwide.</p>"
   },
   {
+    "file": "docs/samples/GGGGSStopUpdateNotice.v2.md",
+    "meta": {
+      "id": "GGGGSStopUpdateNotice",
+      "date": "2024-08-09",
+      "title": "GGGGS停更通知",
+      "topics": [
+        "原神"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 7,
+    "html": "<p>感谢大家半年来对GGGGS项目开发的陪伴与支持！</p>\n<p>半年来，我们共同见证了GGGGS的成长。</p>\n<p>不知不觉，2024年已经过半了。半年前的2月9日，除夕，下午，GGGGS仓库中诞生了第一个发布——v1.0.7，那是难忘的开始的时刻。此后GGGGS保持稳步更新，从优化算法到严密逻辑，从增加功能到美化界面，从角色到“混池”再到武器……GGGGS在180天之内全都做到了。</p>\n<p>站在GGGGS发布半年的时间节点上，回望GGGGS坎坷的开发历程，的确心酸劳苦，但是乐在其中。我们在开发过程中涨了不少经验，吸取了不少教训，也学到了不少新知。这难忘的经历对我们来说是独一无二的最宝贵的财富。</p>\n<p>其实，GGGGS从4月5日更新到v5.0以后——仅仅两个月——我们的使命就已经完成了——GGGGS的全部功能已经齐全。后4个月的更新，主要在于游戏数据跟进和小功能优化。到今天，GGGGS的开发目标已经全部达成，走到了计划的重点。</p>\n<p>GGGGS走到今天，满载着大家的关注与支持，是时候跟大家说一声再见了。GGGGS当前的版本是v5.4.0。从此，我们不再开发新的次级版本。也就是说，v5.4是GGGGS的最后一个版本，以后不会有v5.5、v6.0。以后GGGGS除了小型功能优化更新之外，只是跟进游戏数据。</p>\n<p>GGGGS的时代在今天圆满落下帷幕。再次感谢大家的陪伴与支持！</p>"
+  },
+  {
     "file": "docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
     "meta": {
       "id": "JiJiaChenBaYueShiSiZiShiTianXiang",
@@ -47,6 +67,30 @@
     },
     "blocks": 7,
     "html": "<div class=\"cross\"><p class=\"centered\"><strong>记甲辰八月十四子时天象</strong></p>\n<p class=\"centered\">皎皎玉盘攀南天，瑞星逐月羽垒穿，</p>\n<p class=\"centered\">七斗擎座望帝酒，东升明岁耀人间。</p>\n<p class=\"TI\">（皎洁满月攀上南方夜空，土星穿过羽林军、垒壁阵追逐明月，【南天】北斗七星伏于地平线上托举太微垣与酒杯相望【北天】，木星东升即将照耀人间。【东天】）</p></div>\n<p>------------------观星记录---------------</p>\n<p>观测时间：2024年9月16日（八月十四） 21:00-22:20【东八区】</p>\n<p>地点：山东省烟台市开发区北部、西北部</p>\n<p>光污染：较严重 天气：晴→少云 方式：裸眼 今夜MVP/最佳看点：满月、<strong>土星、织女一（织女星）、河鼓二（牛郎星）、天津四</strong></p>\n<p>可见星体（按可见度降序）：</p>\n<ol><li>【南天】满月</li><li>【南天·满月附近】土星、北落师门</li><li>【天顶】夏季大三角（河鼓二、天津四，织女一）（天鹰座、天鹅座、天琴座）</li><li>【东北天、东天】五车二（御夫座）、秋季四边形（星宿一、星宿二、壁宿一，壁宿二）（飞马座、仙女座）和飞马座诸星、天船三（英仙座）</li><li>【北天】勾陈一（北极星）（小熊座）、仙后座W形（王良四、王良一、策、阁道三、阁道二）、天钩五（仙王座）、北极二（小熊座）、北斗一（大熊座）、北斗五（大熊座）、北斗六（大熊座）</li><li>【西北天】天棓四（天龙座）、天棓三（天龙座）</li><li>【西天】侯（蛇夫座）</li></ol>"
+  },
+  {
+    "file": "docs/samples/MouBanHuiLaDingYuJieXi.v2.md",
+    "meta": {
+      "id": "MouBanHuiLaDingYuJieXi",
+      "date": "2025-04-12",
+      "title": "某班徽拉丁语解析",
+      "topics": [
+        "拉丁语"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 18,
+    "html": "<blockquote><p>verba volant, scripta manent.</p></blockquote>\n<h2>1.极致直译：话飞，写的停留。</h2>\n<h2>2.翻译：从口中说出的字会立即消散，只有亲手写下来的字才会永久留存。（Spoken words fly away, written words remain.）</h2>\n<h2>3.寓意：不要光说不做，要成为一个行动上的巨人。</h2>\n<h2>4.词汇变形解析：</h2>\n<p>(i) verba n.II.N.Nom.Pl./第二变格法中性名词主格复数：字</p>\n<p>(ii) volant v.I.Ind.Act.Pre.3rdPl./第一变位法动词直陈式主动语态现在时第三人称复数：（他们）飞走</p>\n<p>(iii) scripta v.III.[PPP]N.Nom.Pl./第三变位法动词过去被动分词中性形式主格复数：被写下的</p>\n<p>(iv) manent v.II.Ind.Act.Pre.3rdPl./第二变位法动词直陈式主动语态现在时第三人称复数：（他们）停留、存留</p>\n<h2>5.语法解析：</h2>\n<h3>一、过去被动分词（PPP）修饰名词：</h3>\n<p>verba scripta（被写下的字，written words）</p>\n<p>puella amata（被爱过的女孩，a girl that had been loved）</p>\n<h3>二、主语+谓语</h3>\n<p>verba volant（字飞走，words fly away）</p>\n<p>verba manent（字留下来，words remain）</p>\n<p>nos currimus（我们跑，we run）</p>\n<p>eum pereebat（他消失了，he disappeared）</p>"
   },
   {
     "file": "docs/samples/MyFirstPost.v2.md",

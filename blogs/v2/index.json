@@ -18,6 +18,25 @@
     "blocks": 1
   },
   {
+    "file": "docs/samples/GGGGSStopUpdateNotice.v2.md",
+    "meta": {
+      "id": "GGGGSStopUpdateNotice",
+      "date": "2024-08-09",
+      "title": "GGGGS停更通知",
+      "topics": [
+        "原神"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 7
+  },
+  {
     "file": "docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md",
     "meta": {
       "id": "JiJiaChenBaYueShiSiZiShiTianXiang",
@@ -45,6 +64,29 @@
       "format": 2
     },
     "blocks": 7
+  },
+  {
+    "file": "docs/samples/MouBanHuiLaDingYuJieXi.v2.md",
+    "meta": {
+      "id": "MouBanHuiLaDingYuJieXi",
+      "date": "2025-04-12",
+      "title": "某班徽拉丁语解析",
+      "topics": [
+        "拉丁语"
+      ],
+      "authors": [
+        {
+          "user": "BLOG_OWNER",
+          "role": "FirstAuthor"
+        },
+        {
+          "user": "VLambda24",
+          "role": "CoAuthor"
+        }
+      ],
+      "format": 2
+    },
+    "blocks": 18
   },
   {
     "file": "docs/samples/MyFirstPost.v2.md",

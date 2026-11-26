@@ -18,6 +18,8 @@ const files = {
   zhishu: path.join(root, 'docs/samples/ZhiShuSheng.v2.md'),
   myfirst: path.join(root, 'docs/samples/MyFirstPost.v2.md'),
   jijia: path.join(root, 'docs/samples/JiJiaChenBaYueShiSiZiShiTianXiang.v2.md'),
+  ggggs: path.join(root, 'docs/samples/GGGGSStopUpdateNotice.v2.md'),
+  mouban: path.join(root, 'docs/samples/MouBanHuiLaDingYuJieXi.v2.md'),
 };
 
 function walk(node, fn) {
@@ -50,6 +52,8 @@ const tighnari = parseDocument(fs.readFileSync(files.tighnari, 'utf8'));
 const zhishu = parseDocument(fs.readFileSync(files.zhishu, 'utf8'));
 const myfirst = parseDocument(fs.readFileSync(files.myfirst, 'utf8'));
 const jijia = parseDocument(fs.readFileSync(files.jijia, 'utf8'));
+const ggggs = parseDocument(fs.readFileSync(files.ggggs, 'utf8'));
+const mouban = parseDocument(fs.readFileSync(files.mouban, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -121,6 +125,13 @@ assert.strictEqual(count(jijia.blocks, 'paragraph'), 9);
 assert.strictEqual(count(jijia.blocks, 'list'), 1);
 assert.strictEqual(count(jijia.blocks, 'strong'), 2);
 
+assert.strictEqual(ggggs.meta.id, 'GGGGSStopUpdateNotice');
+assert.strictEqual(count(ggggs.blocks, 'paragraph'), 7);
+assert.strictEqual(mouban.meta.id, 'MouBanHuiLaDingYuJieXi');
+assert.strictEqual(count(mouban.blocks, 'quote'), 1);
+assert.strictEqual(count(mouban.blocks, 'heading'), 7);
+assert.strictEqual(count(mouban.blocks, 'paragraph'), 11);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -131,6 +142,8 @@ const tHtml = renderDocument(tighnari);
 const zHtml = renderDocument(zhishu);
 const mHtml = renderDocument(myfirst);
 const jHtml = renderDocument(jijia);
+const gHtml = renderDocument(ggggs);
+const moHtml = renderDocument(mouban);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -163,6 +176,10 @@ assert(mHtml.includes('<code><em>February 18 2026</em></code>'));
 assert(mHtml.includes('<button value="Change Theme" onclick="changeTheme();">Change Theme</button>'));
 assert(jHtml.includes('<div class="cross"><p class="centered"><strong>记甲辰八月十四子时天象</strong></p>'));
 assert.strictEqual((jHtml.match(/<li>/g) || []).length, 7);
+assert.strictEqual((gHtml.match(/<p>/g) || []).length, 7);
+assert(moHtml.includes('<blockquote><p>verba volant, scripta manent.</p></blockquote>'));
+assert(moHtml.includes('v.III.[PPP]N.Nom.Pl.'));
+assert(!moHtml.includes('<p>PPP</p>'));
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -184,5 +201,7 @@ console.log('  Tighnari: 13 paragraphs, 8 ara, 3 naskh, 5 code');
 console.log('  ZhiShuSheng: 1 container, 4 centered headings, 14 br, 2 weak');
 console.log('  MyFirstPost: 7 paragraphs, 1 image, 6 links, raw button');
 console.log('  JiJia: 1 cross container, 9 paragraphs, 7 list items');
+console.log('  GGGGS: 7 paragraphs');
+console.log('  MouBan: 1 quote, 7 headings, 11 paragraphs, literal [PPP]');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
