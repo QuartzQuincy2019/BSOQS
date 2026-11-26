@@ -11,6 +11,9 @@ const files = {
   h107: path.join(root, 'docs/samples/h107.v2.md'),
   sample: path.join(root, 'docs/samples/SampleParadigmsOfTrilateralVerbs.v2.md'),
   k111: path.join(root, 'docs/samples/k111.v2.md'),
+  j110: path.join(root, 'docs/samples/j110.v2.md'),
+  j109: path.join(root, 'docs/samples/j109.v2.md'),
+  epilogue: path.join(root, 'docs/samples/Epilogue.v2.md'),
 };
 
 function walk(node, fn) {
@@ -36,6 +39,9 @@ function count(blocks, type) {
 const h107 = parseDocument(fs.readFileSync(files.h107, 'utf8'));
 const sample = parseDocument(fs.readFileSync(files.sample, 'utf8'));
 const k111 = parseDocument(fs.readFileSync(files.k111, 'utf8'));
+const j110 = parseDocument(fs.readFileSync(files.j110, 'utf8'));
+const j109 = parseDocument(fs.readFileSync(files.j109, 'utf8'));
+const epilogue = parseDocument(fs.readFileSync(files.epilogue, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -62,9 +68,22 @@ assert.strictEqual(k111.meta.format, 2);
 assert.strictEqual(count(k111.blocks, 'paragraph'), 2);
 assert.strictEqual(count(k111.blocks, 'heading'), 0);
 
+for (const doc of [j110, j109]) {
+  assert.strictEqual(doc.meta.format, 2);
+  assert.strictEqual(count(doc.blocks, 'paragraph'), 3);
+  assert.strictEqual(count(doc.blocks, 'strong'), 1);
+  assert.strictEqual(count(doc.blocks, 'link'), 2);
+}
+assert.strictEqual(epilogue.meta.id, 'Epilogue');
+assert.strictEqual(count(epilogue.blocks, 'paragraph'), 1);
+assert.strictEqual(count(epilogue.blocks, 'br'), 1);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
+const j110Html = renderDocument(j110);
+const j109Html = renderDocument(j109);
+const eHtml = renderDocument(epilogue);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -79,6 +98,11 @@ assert(!sHtml.includes('[فَعَلَ]'), 'v1 paragraph brackets must not be ret
 assert(sHtml.includes('<tbody><tr><td>过去式变位</td>'), 'header=false table must not emit thead');
 assert(kHtml.includes('<p>“飞马当空，银河斜挂。”</p>'));
 assert(kHtml.includes('<p class="TI">北半球秋季星空看点是<span class="emphasis">秋季四边形</span>，由<strong>毕宿二</strong>（仙女座α）</p>'));
+assert(j110Html.includes('class="external"'));
+assert(j110Html.includes('target="_blank" rel="noopener"'));
+assert(j109Html.includes('./external/j109.html'));
+assert(eHtml.includes('<p class="cross">'));
+assert(eHtml.includes('<br>'));
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -94,5 +118,7 @@ console.log('v2 parser/render tests: OK');
 console.log('  h107: 16 headings, 5 tables, 83 rows, 5 quotes, 10 images');
 console.log('  sample: 7 headings, 10 tables, 4 columns, 7 lists');
 console.log('  k111: 2 paragraphs, 1 emphasis, 1 strong');
+console.log('  j109/j110: 3 paragraphs, 2 links, 1 strong');
+console.log('  Epilogue: 1 cross paragraph, 1 br');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
