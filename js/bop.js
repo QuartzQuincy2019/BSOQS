@@ -5,7 +5,7 @@ function getBlog(blogId) {
     }
 }
 function getLatestBlog() {
-    var sorted = blogs.toSorted((a, b) => {
+    var sorted = [...blogs].sort((a, b) => {
         let aDate = dateStringToMJD(a.date);
         let bDate = dateStringToMJD(b.date);
         return bDate - aDate;
@@ -25,6 +25,9 @@ function sortBlogsByDate(blogGroup) {
         return bDate - aDate;
     });
 }
+
+// 启动时统一按日期降序排序，分页顺序和“最新”标记都依赖这一顺序
+sortBlogsByDate(blogs);
 
 function isLatestBlog(blogId) {
     var latestId = getLatestBlog().id;

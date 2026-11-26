@@ -187,11 +187,9 @@ function generatePostBody(blog) {
     var bodyHr2 = document.createElement("hr");
     bodyHr2.classList.add("body_hr2");
     bodyArea.append(bodyHr2, bodyHr1);
-    var totalInnerHTML = "";
     var totalText = blog.contents.join(" ");
-    totalInnerHTML += parseMixed(totalText);
-    bodyArea.innerHTML += totalInnerHTML;
-    bodyArea.innerHTML.replaceAll(/(\<tbody\>)|(\<\/tbody\>)/gm, "");
+    // 只解析并追加正文，避免用 innerHTML += 重新解析已生成的作者区和分隔线
+    bodyArea.insertAdjacentHTML("beforeend", parseMixed(totalText));
     return bodyArea;
 }
 

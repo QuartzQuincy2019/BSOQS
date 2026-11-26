@@ -244,10 +244,46 @@ function parseMixed(input) {
   let i = 0;
   // 表格状态
   let inTable = false;
+  let inRow = false;
   let inCell = false;
   let useTh = false; // 当前行是否使用 <th>
   // 列表栈（支持嵌套）
   const listStack = []; // 每个元素 { type: 'ul'|'ol', inItem: boolean }
+  // 结构栈：按实际嵌套顺序记录 table/list，供 | 判断当前归属
+  const structureStack = [];
+
+  // 关闭当前单元格（若开启）
+  function closeCell() {
+    if (inCell) {
+      html += useTh ? '</th>' : '</td>';
+      inCell = false;
+    }
+  }
+
+  // 关闭当前行（会先关闭未闭合的单元格）
+  function closeRow() {
+    closeCell();
+    if (inRow) {
+      html += '</tr>';
+      inRow = false;
+    }
+    useTh = false;
+  }
+
+  // 关闭当前表格（会先关闭行和单元格）
+  function closeTable() {
+    if (!inTable) return;
+    closeRow();
+    html += '</table>';
+    inTable = false;
+    popStructure('table');
+  }
+
+  // 从结构栈中移除最近的一个同类结构
+  function popStructure(kind) {
+    const index = structureStack.lastIndexOf(kind);
+    if (index !== -1) structureStack.splice(index, 1);
+  }
 
   // 所有可能的标记模式（按长度降序）
   const patterns = [
@@ -400,6 +436,7 @@ function parseMixed(input) {
           }
           html += `<${type}${attrStr}>`;
           listStack.push({ type, inItem: false });
+          structureStack.push('list');
           i = newPos;
           matched = true;
           break;
@@ -412,6 +449,7 @@ function parseMixed(input) {
             let list = listStack.pop();
             if (list.inItem) html += '</li>';
             html += `</${expectedType}>`;
+            popStructure('list');
           } else {
             html += pat; // 容错
           }
@@ -423,10 +461,7 @@ function parseMixed(input) {
         // ----- 表格域开启 -----
         if (pat === 't[') {
           if (inTable) {
-            if (inCell) html += useTh ? '</th>' : '</td>';
-            html += '</table>';
-            inTable = false;
-            inCell = false;
+            closeTable();
           }
           let { attrs, newPos } = parseAttributes(input, i + pat.length, 'table');
           let attrStr = '';
@@ -435,8 +470,10 @@ function parseMixed(input) {
           }
           html += `<table${attrStr}>`;
           inTable = true;
+          inRow = false;
           inCell = false;
           useTh = false;
+          structureStack.push('table');
           i = newPos;
           matched = true;
           break;
@@ -445,10 +482,7 @@ function parseMixed(input) {
         // ----- 表格域关闭 -----
         if (pat === ']t') {
           if (inTable) {
-            if (inCell) html += useTh ? '</th>' : '</td>';
-            html += '</table>';
-            inTable = false;
-            inCell = false;
+            closeTable();
           } else {
             html += ']t';
           }
@@ -460,13 +494,14 @@ function parseMixed(input) {
         // ----- 表格多字符：^^（表头行） -----
         if (pat === '^^') {
           if (!inTable) break;
-          if (inCell) html += useTh ? '</th>' : '</td>';
+          closeRow();
           let { attrs, newPos } = parseAttributes(input, i + pat.length, 'tr');
           let attrStr = '';
           for (let key in attrs) {
             if (attrs.hasOwnProperty(key)) attrStr += ` ${key}='${attrs[key]}'`;
           }
           html += `<tr${attrStr}>`;
+          inRow = true;
           useTh = true;
           inCell = false;
           i = newPos;
@@ -477,12 +512,10 @@ function parseMixed(input) {
         // ----- 表格多字符：|| -----
         if (pat === '||') {
           if (!inTable) break;
-          if (inCell) html += useTh ? '</th>' : '</td>';
-          html += '</tr><tr>';
-          useTh = false;
+          closeRow();
           i += pat.length;
           // 解析新行第一个单元格的属性
-          let { attrs, newPos } = parseAttributes(input, i, useTh ? 'th' : 'td');
+          let { attrs, newPos } = parseAttributes(input, i, 'td');
           let attrStr = '';
           for (let key in attrs) {
             if (attrs.hasOwnProperty(key)) {
@@ -493,7 +526,10 @@ function parseMixed(input) {
               }
             }
           }
-          html += useTh ? `<th${attrStr}>` : `<td${attrStr}>`;
+          html += '<tr>';
+          inRow = true;
+          useTh = false;
+          html += `<td${attrStr}>`;
           inCell = true;
           i = newPos;
           matched = true;
@@ -503,6 +539,12 @@ function parseMixed(input) {
         // ----- 空单元格标记：|? -----
         if (pat === '|?') {
           if (!inTable) break;
+          closeCell();
+          if (!inRow) {
+            html += '<tr>';
+            inRow = true;
+            useTh = false;
+          }
           let { attrs, newPos } = parseAttributes(input, i + 2, useTh ? 'th' : 'td');
           let attrStr = '';
           for (let key in attrs) {
@@ -571,13 +613,14 @@ function parseMixed(input) {
         // ----- 表格单字符：^ -----
         if (pat === '^') {
           if (!inTable) break;
-          if (inCell) html += useTh ? '</th>' : '</td>';
+          closeRow();
           let { attrs, newPos } = parseAttributes(input, i + pat.length, 'tr');
           let attrStr = '';
           for (let key in attrs) {
             if (attrs.hasOwnProperty(key)) attrStr += ` ${key}='${attrs[key]}'`;
           }
           html += `<tr${attrStr}>`;
+          inRow = true;
           useTh = false;
           inCell = false;
           i = newPos;
@@ -588,9 +631,7 @@ function parseMixed(input) {
         // ----- 表格单字符：$ -----
         if (pat === '$') {
           if (!inTable) break;
-          if (inCell) html += useTh ? '</th>' : '</td>';
-          html += '</tr>';
-          inCell = false;
+          closeRow();
           i += pat.length;
           matched = true;
           break;
@@ -598,7 +639,11 @@ function parseMixed(input) {
 
         // ----- 表格/列表单字符：| -----
         if (pat === '|') {
-          if (listStack.length > 0) {
+          const currentStructure = structureStack[structureStack.length - 1];
+          if (
+            listStack.length > 0 &&
+            (currentStructure === 'list' || currentStructure === undefined)
+          ) {
             // 列表内的 |
             let currentList = listStack[listStack.length - 1];
             let { attrs, newPos } = parseAttributes(input, i + 1, 'li');
@@ -620,48 +665,40 @@ function parseMixed(input) {
             // 检查下一个字符是否是 '$'
             if (i + 1 < input.length && input[i + 1] === '$') {
               // |$ 情况：关闭当前单元格，不开启新单元格
-              if (inCell) html += useTh ? '</th>' : '</td>';
-              inCell = false;
+              closeCell();
               i += 1; // 只消耗 '|'，'$' 留给下一轮
               matched = true;
               break;
-            } else {
-              // 普通 |：分隔符或行首第一个
-              if (!inCell) {
-                // 行首第一个单元格
-                let { attrs, newPos } = parseAttributes(input, i + 1, useTh ? 'th' : 'td');
-                let attrStr = '';
-                for (let key in attrs) {
-                  if (attrs.hasOwnProperty(key)) {
-                    if (key === 'span') {
-                      attrStr += attrs[key];
-                    } else {
-                      attrStr += ` ${key}='${attrs[key]}'`;
-                    }
-                  }
-                }
-                html += useTh ? `<th${attrStr}>` : `<td${attrStr}>`;
-                inCell = true;
-                i = newPos;
-              } else {
-                // 单元格内分隔符
-                let { attrs, newPos } = parseAttributes(input, i + 1, useTh ? 'th' : 'td');
-                let attrStr = '';
-                for (let key in attrs) {
-                  if (attrs.hasOwnProperty(key)) {
-                    if (key === 'span') {
-                      attrStr += attrs[key];
-                    } else {
-                      attrStr += ` ${key}='${attrs[key]}'`;
-                    }
-                  }
-                }
-                html += useTh ? `</th><th${attrStr}>` : `</td><td${attrStr}>`;
-                i = newPos;
-              }
-              matched = true;
-              break;
             }
+
+            let { attrs, newPos } = parseAttributes(input, i + 1, useTh ? 'th' : 'td');
+            let attrStr = '';
+            for (let key in attrs) {
+              if (attrs.hasOwnProperty(key)) {
+                if (key === 'span') {
+                  attrStr += attrs[key];
+                } else {
+                  attrStr += ` ${key}='${attrs[key]}'`;
+                }
+              }
+            }
+
+            if (!inCell) {
+              // 行首第一个单元格
+              if (!inRow) {
+                html += '<tr>';
+                inRow = true;
+                useTh = false;
+              }
+              html += useTh ? `<th${attrStr}>` : `<td${attrStr}>`;
+              inCell = true;
+            } else {
+              // 单元格内分隔符
+              html += useTh ? `</th><th${attrStr}>` : `</td><td${attrStr}>`;
+            }
+            i = newPos;
+            matched = true;
+            break;
           }
         }
 

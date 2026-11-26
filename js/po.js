@@ -4,7 +4,7 @@
 const ADJACENT_RAGE = 3; //邻近页数范围为ADJACENT_RAGE
 // 决定当前页面显示哪些博客
 function divideBlogs(postsInOnePage) {
-    //blogs已经按照时间顺序排好序了
+    //blogs已在bop.js启动时按日期降序排好序了
     //blog以一维数组形式呈现
     var totalPages = Math.ceil(blogs.length / postsInOnePage);
     var pageBlogs = [];// 二维数组，第一维是页数，第二维是该页的博客列表
@@ -28,14 +28,18 @@ function generatePageButton(pageNumber) {
         generatePageInfo(currentPage);
     });
     let listenerClick = button.addEventListener("click", (e) => {
-        currentPage = pageNumber;
-        renderPage(currentPage);
-        window.scrollTo({
-            top: document.documentElement.scrollHeight,
-            behavior: 'instant'
-        });
+        switchToPage(pageNumber);
     });
     return button;
+}
+
+//生成分页省略号
+function generatePageEllipsis() {
+    let ellipsis = document.createElement("span");
+    ellipsis.classList.add("pageEllipsis");
+    ellipsis.textContent = "…";
+    ellipsis.setAttribute("aria-hidden", "true");
+    return ellipsis;
 }
 
 
@@ -77,37 +81,55 @@ function regeneratePageButtons() {
     var pageButtonArea = document.getElementById("pageButtonArea");
     pageButtonArea.innerHTML = "";
     var totalPages = Math.ceil(blogs.length / POSTS_IN_ONE_PAGE);
+    if (totalPages < 1) return;
+
+    //首尾页常驻，中间只显示当前页附近的页码
+    var pages = [];
     for (let i = 1; i <= totalPages; i++) {
-        if (i >= currentPage - ADJACENT_RAGE && i <= currentPage + ADJACENT_RAGE) {
-            if (i === 1 || i === totalPages) {
-                let button = generatePageButton(i);
-                if (i === 1) {
-                    button.classList.add("left-end");
-                }
-                if (i === totalPages) {
-                    button.classList.add("right-end");
-                }
-                pageButtonArea.appendChild(button);
-            } else if (i === currentPage - ADJACENT_RAGE) {
-                let button = generatePageButton(i);
-                button.classList.add("left-border");
-                pageButtonArea.appendChild(button);
-            } else if (i === currentPage + ADJACENT_RAGE) {
-                let button = generatePageButton(i);
-                button.classList.add("right-border");
-                pageButtonArea.appendChild(button);
-            } else {
-                pageButtonArea.appendChild(generatePageButton(i));
-            }
+        if (
+            i === 1 ||
+            i === totalPages ||
+            (i >= currentPage - ADJACENT_RAGE && i <= currentPage + ADJACENT_RAGE)
+        ) {
+            pages.push(i);
         }
     }
-    var pageButtonArea = document.getElementById("pageButtonArea");
-    var buttons = pageButtonArea.getElementsByTagName("button");
-    for (const button of buttons) {
-        button.removeEventListener("mouseenter", () => { });
-        button.removeEventListener("mouseleave", () => { });
-        button.removeEventListener("click", () => { });
-    }
+
+    var previousPage = 0;
+    pages.forEach((pageNumber, index) => {
+        //页码不连续时插入省略号
+        if (previousPage && pageNumber - previousPage > 1) {
+            pageButtonArea.appendChild(generatePageEllipsis());
+        }
+
+        let button = generatePageButton(pageNumber);
+        if (pageNumber === 1) {
+            button.classList.add("left-end");
+        }
+        if (pageNumber === totalPages) {
+            button.classList.add("right-end");
+        }
+        //仅在省略号旁边保留原有的分段边框样式（首尾页保持端点样式）
+        if (
+            pageNumber !== 1 &&
+            pageNumber !== totalPages &&
+            previousPage &&
+            pageNumber - previousPage > 1
+        ) {
+            button.classList.add("left-border");
+        }
+        let nextPage = pages[index + 1];
+        if (
+            pageNumber !== 1 &&
+            pageNumber !== totalPages &&
+            nextPage &&
+            nextPage - pageNumber > 1
+        ) {
+            button.classList.add("right-border");
+        }
+        pageButtonArea.appendChild(button);
+        previousPage = pageNumber;
+    });
 }
 
 function getPageTimeSpan(pageNumber) {
