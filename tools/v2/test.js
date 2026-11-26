@@ -30,6 +30,7 @@ const files = {
   participle: path.join(root, 'docs/samples/ParticipleSystemOfLatin.v2.md'),
   columbina: path.join(root, 'docs/samples/AboutColumbinaHyposelenia.v2.md'),
   theme: path.join(root, 'docs/samples/TheThemeSongOfNodKrai.v2.md'),
+  rules: path.join(root, 'docs/samples/BlogSpaceEditRules.v2.md'),
 };
 
 function walk(node, fn) {
@@ -74,6 +75,7 @@ const baige = parseDocument(fs.readFileSync(files.baige, 'utf8'));
 const participle = parseDocument(fs.readFileSync(files.participle, 'utf8'));
 const columbina = parseDocument(fs.readFileSync(files.columbina, 'utf8'));
 const theme = parseDocument(fs.readFileSync(files.theme, 'utf8'));
+const rules = parseDocument(fs.readFileSync(files.rules, 'utf8'));
 
 assert.strictEqual(h107.meta.id, 'h107');
 assert.strictEqual(h107.meta.format, 2);
@@ -241,6 +243,17 @@ assert.strictEqual(themeCounts.heading, 5);
 assert.strictEqual(themeCounts.paragraph, 143);
 assert.strictEqual(themeCounts.quote, 38);
 
+assert.strictEqual(rules.meta.id, 'BlogSpaceEditRules');
+const rulesCounts = {};
+walk(rules, n => { if (n.type) rulesCounts[n.type] = (rulesCounts[n.type] || 0) + 1; });
+assert.strictEqual(rulesCounts.heading, 8);
+assert.strictEqual(rulesCounts.paragraph, 54);
+assert.strictEqual(rulesCounts.list, 2);
+assert.strictEqual(rulesCounts.code, 175);
+let rulesItems = 0;
+walk(rules, n => { if (n.type === 'list') rulesItems += n.items.length; });
+assert.strictEqual(rulesItems, 14);
+
 const hHtml = renderDocument(h107);
 const sHtml = renderDocument(sample);
 const kHtml = renderDocument(k111);
@@ -263,6 +276,7 @@ const baigeHtml = renderDocument(baige);
 const participleHtml = renderDocument(participle);
 const columbinaHtml = renderDocument(columbina);
 const themeHtml = renderDocument(theme);
+const rulesHtml = renderDocument(rules);
 
 assert(hHtml.includes('<p class="TI">'));
 assert(hHtml.includes('<strong><em>Castorice</em></strong>'));
@@ -329,6 +343,9 @@ assert.strictEqual((columbinaHtml.match(/<blockquote/g) || []).length, 10);
 assert(themeHtml.includes('<blockquote><p>A luna, cara cantica</p>'));
 assert(themeHtml.includes('<p>adj.形容词 adv.副词 v.动词 v.[Dep.]异相动词'));
 assert.strictEqual((themeHtml.match(/<blockquote>/g) || []).length, 38);
+assert(rulesHtml.includes('<h2>4.2 单字母标识符</h2>'));
+assert(rulesHtml.includes('<code>&lt;p&gt;</code>'));
+assert.strictEqual((rulesHtml.match(/<ul>/g) || []).length, 2);
 
 const ruby = renderInline(parseInline('ruby[这|P]'));
 assert.strictEqual(ruby, '<ruby>这<rp>(</rp><rt>P</rt><rp>)</rp></ruby>');
@@ -365,5 +382,6 @@ console.log('  BaiGe: 19 quotes, 18 hr, 2 lists/10 items, 19 em, 16 code');
 console.log('  Participle: 15 headings, 85 paragraphs, 18 quotes, 2 lists/8 items');
 console.log('  Columbina: 10 headings, 80 paragraphs, 10 quotes, 1 container');
 console.log('  ThemeSong: 5 headings, 143 paragraphs, 38 quotes');
+console.log('  EditRules: 8 headings, 54 paragraphs, 175 code, 2 lists/14 items');
 console.log('  nested list: OK');
 console.log('  rendered chars:', hHtml.length, '+', sHtml.length, '+', kHtml.length);
