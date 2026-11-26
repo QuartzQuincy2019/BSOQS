@@ -52,6 +52,17 @@ function defaultSearchMeta() {
     }
 }
 
+function countOccurrences(text, term) {
+    if (!text || !term) return 0;
+    var count = 0;
+    var position = 0;
+    while ((position = text.indexOf(term, position)) !== -1) {
+        count++;
+        position += term.length;
+    }
+    return count;
+}
+
 function searchBlogs(rawQuery) {
     var query = normalizeSearchText(rawQuery);
     if (!query) return null;
@@ -66,41 +77,47 @@ function searchBlogs(rawQuery) {
 
         for (var i = 0; i < terms.length; i++) {
             var term = terms[i];
-            var inTitle = record.title.indexOf(term) !== -1;
-            var inTopics = record.topics.indexOf(term) !== -1;
-            var inContent = record.content.indexOf(term) !== -1;
+            var inTitle = countOccurrences(record.title, term);
+            var inTopics = countOccurrences(record.topics, term);
+            var inContent = countOccurrences(record.content, term);
             if (!inTitle && !inTopics && !inContent) {
                 matchedAll = false;
                 break;
             }
-            if (inTitle) titleHits++;
-            if (inTopics) topicHits++;
-            if (inContent) contentHits++;
+            titleHits += inTitle;
+            topicHits += inTopics;
+            contentHits += inContent;
         }
         if (!matchedAll) return;
-
-        var exactTitle = record.title.indexOf(query) !== -1;
-        var exactTopics = record.topics.indexOf(query) !== -1;
-        var exactContent = record.content.indexOf(query) !== -1;
-        var score =
-            titleHits * 10000 +
-            topicHits * 1000 +
-            contentHits * 20 +
-            (exactTitle ? 5000 : 0) +
-            (exactTopics ? 500 : 0) +
-            (exactContent ? 5 : 0);
 
         results.push({
             blog: record.blog,
             titleHits: titleHits,
             topicHits: topicHits,
             contentHits: contentHits,
-            score: score,
+            exactTitle: countOccurrences(record.title, query),
+            exactTopics: countOccurrences(record.topics, query),
+            exactContent: countOccurrences(record.content, query),
         });
     });
 
     results.sort(function (a, b) {
-        if (b.score !== a.score) return b.score - a.score;
+        // 先看是否命中更高优先级的字段，再按该字段内的实际出现次数排序。
+        if ((b.titleHits > 0) !== (a.titleHits > 0)) {
+            return b.titleHits > 0 ? 1 : -1;
+        }
+        if (b.titleHits !== a.titleHits) return b.titleHits - a.titleHits;
+        if (b.exactTitle !== a.exactTitle) return b.exactTitle - a.exactTitle;
+
+        if ((b.topicHits > 0) !== (a.topicHits > 0)) {
+            return b.topicHits > 0 ? 1 : -1;
+        }
+        if (b.topicHits !== a.topicHits) return b.topicHits - a.topicHits;
+        if (b.exactTopics !== a.exactTopics) return b.exactTopics - a.exactTopics;
+
+        if (b.contentHits !== a.contentHits) return b.contentHits - a.contentHits;
+        if (b.exactContent !== a.exactContent) return b.exactContent - a.exactContent;
+
         return String(b.blog.date).localeCompare(String(a.blog.date));
     });
     return results;
