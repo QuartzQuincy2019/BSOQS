@@ -82,6 +82,32 @@
                 text-align: right;
             }
 
+            .preview-panel-tools {
+                display: flex;
+                align-items: center;
+                gap: 0.5em;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .view-toggle {
+                display: inline-flex;
+                padding: 2px;
+                border-radius: 9px;
+                background-color: var(--emphasis-bg-color-1);
+            }
+
+            .view-toggle button {
+                font-size: 14px;
+                padding: 0.35em 0.7em;
+                background-color: transparent;
+            }
+
+            .view-toggle button.active {
+                background-color: var(--button-bg-color-selected);
+                cursor: default;
+            }
+
             #preview-source {
                 width: 100%;
                 min-height: 620px;
@@ -109,6 +135,38 @@
                 padding: 0.3em;
                 border: 1px dashed var(--weak-text-color);
                 border-radius: 10px;
+            }
+
+            #preview-frame {
+                display: none;
+                width: 100%;
+                height: 720px;
+                border: 0;
+                background-color: var(--background-color);
+            }
+
+            #preview-stage.mobile-view {
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                overflow: auto;
+                padding: 1em;
+                background-color: var(--enhanced-bg-color-2);
+            }
+
+            #preview-stage.mobile-view #preview-article {
+                display: none;
+            }
+
+            #preview-stage.mobile-view #preview-frame {
+                display: block;
+                width: 390px;
+                max-width: 100%;
+                height: min(720px, 76vh);
+                min-height: 520px;
+                border: 6px solid var(--text-color);
+                border-radius: 24px;
+                box-shadow: 0 8px 24px var(--card-shadow-1);
             }
 
             #preview-article {
@@ -238,13 +296,25 @@
             <section class="preview-panel">
                 <div class="preview-panel-head">
                     <h2>实时预览</h2>
-                    <div>
+                    <div class="preview-panel-tools">
                         <span class="preview-status" id="preview-status"></span>
+                        <div class="view-toggle" role="group" aria-label="预览视图">
+                            <button id="view-pc" type="button" class="active" aria-pressed="true">
+                                PC
+                            </button>
+                            <button id="view-mobile" type="button" aria-pressed="false">
+                                Mobile
+                            </button>
+                        </div>
                         <button id="preview-copy" type="button">复制正文 HTML</button>
                     </div>
                 </div>
                 <div id="preview-stage">
                     <article id="preview-article" class="card"></article>
+                    <iframe
+                        id="preview-frame"
+                        title="Mobile 390px 预览"
+                    ></iframe>
                 </div>
             </section>
         </main>
@@ -260,8 +330,12 @@
                 var previewStatus = document.getElementById("preview-status");
                 var fileInput = document.getElementById("preview-file");
                 var themeButton = document.getElementById("preview-theme");
+                var frame = document.getElementById("preview-frame");
+                var pcButton = document.getElementById("view-pc");
+                var mobileButton = document.getElementById("view-mobile");
                 var timer = 0;
                 var lastBodyHtml = "";
+                var viewMode = "pc";
 
                 var EXAMPLE = `---
 id: preview-demo
@@ -314,6 +388,7 @@ format: 2
                     } catch (error) {
                         /* ignore */
                     }
+                    if (viewMode === "mobile") renderMobileFrame();
                 }
 
                 function preferredTheme() {
@@ -328,6 +403,58 @@ format: 2
                         .matches
                         ? "dark"
                         : "bright";
+                }
+
+                function escapeAttr(value) {
+                    return String(value)
+                        .replace(/&/g, "&amp;")
+                        .replace(/"/g, "&quot;")
+                        .replace(/</g, "&lt;");
+                }
+
+                function renderMobileFrame() {
+                    var theme = document
+                        .getElementById("ThemeController")
+                        .getAttribute("href");
+                    var doc =
+                        "<!doctype html><html lang=\"zh-CN\"><head>" +
+                        "<meta charset=\"utf-8\">" +
+                        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">" +
+                        "<base href=\"" + escapeAttr(document.baseURI) + "\">" +
+                        "<link rel=\"stylesheet\" href=\"css/general.css\">" +
+                        "<link rel=\"stylesheet\" href=\"css/blocks.css\">" +
+                        "<link rel=\"stylesheet\" href=\"css/candy.css\">" +
+                        "<link rel=\"stylesheet\" href=\"css/external.css\">" +
+                        "<link rel=\"stylesheet\" href=\"" + escapeAttr(theme) + "\">" +
+                        "<style>" +
+                        "html,body{margin:0;padding:0;background:var(--background-color);}" +
+                        "#preview-article{margin:0;padding:1.2em 1em 2em;border-radius:0;box-shadow:none;min-height:100vh;box-sizing:border-box;}" +
+                        ".preview-meta{margin:.25em 0 0;color:var(--weak-text-color);font-size:.8em;}" +
+                        ".preview-placeholder{padding:2em 1em;color:var(--weak-text-color);text-align:center;}" +
+                        ".preview-error{margin:0;padding:1em;color:var(--independent-alert-color);border:1px solid var(--independent-alert-color);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;}" +
+                        "</style></head><body>" +
+                        "<article id=\"preview-article\" class=\"card\">" +
+                        article.innerHTML +
+                        "</article></body></html>";
+                    frame.srcdoc = doc;
+                }
+
+                function setView(mode, persist) {
+                    viewMode = mode === "mobile" ? "mobile" : "pc";
+                    var isMobile = viewMode === "mobile";
+                    stage.classList.toggle("mobile-view", isMobile);
+                    pcButton.classList.toggle("active", !isMobile);
+                    mobileButton.classList.toggle("active", isMobile);
+                    pcButton.setAttribute("aria-pressed", String(!isMobile));
+                    mobileButton.setAttribute("aria-pressed", String(isMobile));
+                    if (persist !== false) {
+                        try {
+                            localStorage.setItem("blogprev-view", viewMode);
+                        } catch (error) {
+                            /* ignore */
+                        }
+                    }
+                    if (isMobile) renderMobileFrame();
                 }
 
                 function showEmpty(message) {
@@ -345,6 +472,7 @@ format: 2
                         previewStatus.textContent = "";
                         lastBodyHtml = "";
                         showEmpty("在左侧输入或载入 .md 文件");
+                        if (viewMode === "mobile") renderMobileFrame();
                         return;
                     }
 
@@ -380,6 +508,7 @@ format: 2
                         sourceStatus.textContent =
                             text.length + " 字符 · " + doc.blocks.length + " 块";
                         previewStatus.textContent = "已渲染";
+                        if (viewMode === "mobile") renderMobileFrame();
                     } catch (error) {
                         article.innerHTML = "";
                         lastBodyHtml = "";
@@ -391,6 +520,7 @@ format: 2
                         article.appendChild(pre);
                         sourceStatus.textContent = text.length + " 字符";
                         previewStatus.textContent = "解析失败";
+                        if (viewMode === "mobile") renderMobileFrame();
                     }
                 }
 
@@ -483,6 +613,12 @@ format: 2
                     render();
                 });
                 document.getElementById("preview-copy").addEventListener("click", copyBody);
+                pcButton.addEventListener("click", function () {
+                    setView("pc");
+                });
+                mobileButton.addEventListener("click", function () {
+                    setView("mobile");
+                });
                 themeButton.addEventListener("click", function () {
                     var current = document
                         .getElementById("ThemeController")
@@ -498,6 +634,16 @@ format: 2
                     source.value = EXAMPLE;
                 }
                 render();
+                var initialView = "pc";
+                try {
+                    var savedView = localStorage.getItem("blogprev-view");
+                    if (savedView === "mobile" || savedView === "pc") {
+                        initialView = savedView;
+                    }
+                } catch (error) {
+                    /* ignore */
+                }
+                setView(initialView, false);
             })();
         </script>
     </body>
