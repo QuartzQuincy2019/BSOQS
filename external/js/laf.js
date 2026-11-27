@@ -91,11 +91,11 @@
 
     /**
      * 讲解文本的行内样式：
-     *   {{Class|文本}}        -> <span class="Class">文本</span>
+     *   {{文本|Class}}        -> <span class="Class">文本</span>
      *   **文本**              -> <strong>文本</strong>
      *   *文本*                -> <em>文本</em>
      *   `文本`                -> <code>文本</code>
-     * 支持 {{...}} 嵌套。
+     * 类名统一放在 | 后面，文本在前；支持 {{...}} 嵌套。
      */
     function renderExplain(text) {
         var out = '';
@@ -114,10 +114,10 @@
                 var end = findBraceEnd(text, i);
                 if (end !== -1) {
                     var inner = text.slice(i + 2, end - 2);
-                    var bar = inner.indexOf('|');
+                    var bar = inner.lastIndexOf('|');
                     if (bar !== -1) {
-                        var classes = inner.slice(0, bar).trim();
-                        var content = inner.slice(bar + 1);
+                        var content = inner.slice(0, bar);
+                        var classes = inner.slice(bar + 1).trim();
                         out += classes
                             ? '<span class="' + escapeHtml(classes) + '">' + renderExplain(content) + '</span>'
                             : '<span>' + renderExplain(content) + '</span>';

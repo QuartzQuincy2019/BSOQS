@@ -20,7 +20,7 @@ assert(latin.includes("<span class='dwarf'>.f</span>"));
 assert(latin.includes("<span class='lPred'>est</span>"));
 
 const explain = laf(
-    '@explain\nGallia 作主语，{{Acc|宾格}}；{{emphasis|完成时{{dwarf|.Perf}}}}；**主动**、*斜体*、`code`。',
+    '@explain\nGallia 作主语，{{宾格|Acc}}；{{完成时{{.Perf|dwarf}}|emphasis}}；**主动**、*斜体*、`code`。',
 );
 assert(explain.startsWith("<p class='j109 TI'>"));
 assert(explain.includes('<span class="Acc">宾格</span>'));
