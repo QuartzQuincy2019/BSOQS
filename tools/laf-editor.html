@@ -205,11 +205,12 @@
                     aria-label="Latin 语法标注源文本"
                 ></textarea>
                 <p class="laf-hint">
-                    写法：<code>word{Class l-tag}</code> 或
-                    <code>{Class l-tag}word</code>。<code>l-</code>
-                    开头的标记会变成 <code>.dwarf</code> 后缀。生成的
-                    <code>&lt;p class='latin TI'&gt;</code>
-                    可直接粘贴到 external 页面，或 v2 的
+                    段落首行可写 <code>@latin</code>、<code>@explain</code> 或
+                    <code>@plain</code>。讲解文本支持
+                    <code>{{Class|文本}}</code>、<code>**粗体**</code>、
+                    <code>*斜体*</code> 和 <code>`代码`</code>；
+                    <code>l-</code> 开头的标记会变成 <code>.dwarf</code>
+                    后缀。生成的 HTML 可直接粘贴到 external 页面，或 v2 的
                     <code>:::html</code> 块中。
                 </p>
             </section>
@@ -250,7 +251,7 @@
                 var timer = 0;
 
                 var EXAMPLE =
-                    "Gallia{Nom l-f l-sing} est{lPred l-Ind l-Pres l-p3 l-sing l-A} omnis{Nom lAdj l-f l-sing} divisa{lPred l-PP l-f l-sing} in partes{Acc l-f l-pl} tres{Acc lAdj l-f l-pl}, quarum{Gen lRP l-f l-pl} unam{Acc lPro l-f l-sing} incolunt{lPred l-Ind l-Pres l-p3 l-pl l-A} Belgae{Nom l-m l-pl}, aliam{Acc lPro l-f l-sing} Aquitani{Nom l-m l-pl}, tertiam{Acc lPro l-f l-sing} qui{lRP Nom l-m l-pl} ipsorum{Gen lPro l-m l-pl} lingua{Abl l-f l-sing} Celtae{Nom l-m l-pl}, nostra{Abl lAdj l-f l-sing} Galli{Nom l-m l-pl} appellantur{lPred l-Ind l-Pres l-p3 l-pl l-P}.";
+                    "@latin\nGallia{Nom l-f l-sing} est{lPred l-Ind l-Pres l-p3 l-sing l-A} omnis{Nom lAdj l-f l-sing} divisa{lPred l-PP l-f l-sing} in partes{Acc l-f l-pl} tres{Acc lAdj l-f l-pl}, quarum{Gen lRP l-f l-pl} unam{Acc lPro l-f l-sing} incolunt{lPred l-Ind l-Pres l-p3 l-pl l-A} Belgae{Nom l-m l-pl}, aliam{Acc lPro l-f l-sing} Aquitani{Nom l-m l-pl}, tertiam{Acc lPro l-f l-sing} qui{lRP Nom l-m l-pl} ipsorum{Gen lPro l-m l-pl} lingua{Abl l-f l-sing} Celtae{Nom l-m l-pl}, nostra{Abl lAdj l-f l-sing} Galli{Nom l-m l-pl} appellantur{lPred l-Ind l-Pres l-p3 l-pl l-P}.\n\n@explain\nGallia(阴主单)作主语。{{lPred|est}}是系动词。{{emphasis|完成时{{dwarf|.Perf}}}}常用于历史叙事。**被动迂说式**、`code` 和 *斜体*。";
 
                 function setTheme(theme) {
                     document.getElementById("ThemeController").setAttribute(

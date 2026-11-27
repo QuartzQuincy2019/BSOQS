@@ -72,12 +72,115 @@
     }
 
     /**
-     * 主函数：将 Latin 文本转换为 HTML 字符串
-     * 外层使用 <span>，整体包裹 <p class='j109 TI'>
-     * @param {string} text - 输入文本
-     * @returns {string} HTML 字符串
+     * 查找嵌套的 {{...}} 结束位置。
      */
-    function laf(text) {
+    function findBraceEnd(text, start) {
+        var depth = 0;
+        for (var i = start; i < text.length - 1; i++) {
+            if (text.charAt(i) === '{' && text.charAt(i + 1) === '{') {
+                depth++;
+                i++;
+            } else if (text.charAt(i) === '}' && text.charAt(i + 1) === '}') {
+                depth--;
+                i++;
+                if (depth === 0) return i + 1;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * 讲解文本的行内样式：
+     *   {{Class|文本}}        -> <span class="Class">文本</span>
+     *   **文本**              -> <strong>文本</strong>
+     *   *文本*                -> <em>文本</em>
+     *   `文本`                -> <code>文本</code>
+     * 支持 {{...}} 嵌套。
+     */
+    function renderExplain(text) {
+        var out = '';
+        var i = 0;
+        while (i < text.length) {
+            var ch = text.charAt(i);
+            var next = text.charAt(i + 1);
+
+            if (ch === '\\' && '\\{}*`'.indexOf(next) !== -1) {
+                out += escapeHtml(next);
+                i += 2;
+                continue;
+            }
+
+            if (ch === '{' && next === '{') {
+                var end = findBraceEnd(text, i);
+                if (end !== -1) {
+                    var inner = text.slice(i + 2, end - 2);
+                    var bar = inner.indexOf('|');
+                    if (bar !== -1) {
+                        var classes = inner.slice(0, bar).trim();
+                        var content = inner.slice(bar + 1);
+                        out += classes
+                            ? '<span class="' + escapeHtml(classes) + '">' + renderExplain(content) + '</span>'
+                            : '<span>' + renderExplain(content) + '</span>';
+                        i = end;
+                        continue;
+                    }
+                }
+            }
+
+            if (ch === '*' && next === '*') {
+                var strongEnd = text.indexOf('**', i + 2);
+                if (strongEnd !== -1) {
+                    out += '<strong>' + renderExplain(text.slice(i + 2, strongEnd)) + '</strong>';
+                    i = strongEnd + 2;
+                    continue;
+                }
+            }
+
+            if (ch === '*') {
+                var emEnd = text.indexOf('*', i + 1);
+                if (emEnd !== -1) {
+                    out += '<em>' + renderExplain(text.slice(i + 1, emEnd)) + '</em>';
+                    i = emEnd + 1;
+                    continue;
+                }
+            }
+
+            if (ch === '`') {
+                var codeEnd = text.indexOf('`', i + 1);
+                if (codeEnd !== -1) {
+                    out += '<code>' + escapeHtml(text.slice(i + 1, codeEnd)) + '</code>';
+                    i = codeEnd + 1;
+                    continue;
+                }
+            }
+
+            out += escapeHtml(ch);
+            i++;
+        }
+        return out;
+    }
+
+    function parseBlock(block) {
+        var lines = block.split('\n');
+        var first = lines[0].trim();
+        var directive = first.match(/^@(latin|la|explain|cn|ti|plain)$/i);
+        var mode = 'latin';
+        if (directive) {
+            var name = directive[1].toLowerCase();
+            mode = name === 'explain' || name === 'cn'
+                ? 'explain'
+                : name === 'ti' || name === 'plain'
+                    ? 'plain'
+                    : 'latin';
+            lines.shift();
+        }
+        return {
+            mode: mode,
+            text: lines.join(' ').trim(),
+        };
+    }
+
+    function renderLatinParagraph(text) {
         var units = parseInput(text);
         var parts = [];
         for (var i = 0; i < units.length; i++) {
@@ -88,6 +191,35 @@
             }
         }
         return "<p class='latin TI'>" + parts.join(' ') + "</p>";
+    }
+
+    /**
+     * 主函数：解析一个或多个段落。
+     *
+     * 默认是拉丁标注段落；以 @explain 或 @cn 开头的段落会生成
+     * <p class='j109 TI'>，并支持讲解文本的行内样式。
+     * @param {string} text - 输入文本
+     * @returns {string} HTML 字符串
+     */
+    function laf(text) {
+        var blocks = String(text || '')
+            .replace(/\r\n?/g, '\n')
+            .trim()
+            .split(/\n\s*\n+/)
+            .filter(function (block) { return block.trim(); });
+
+        if (!blocks.length) return '';
+
+        return blocks.map(function (block) {
+            var parsed = parseBlock(block);
+            if (parsed.mode === 'explain') {
+                return "<p class='j109 TI'>" + renderExplain(parsed.text) + '</p>';
+            }
+            if (parsed.mode === 'plain') {
+                return "<p class='TI'>" + renderExplain(parsed.text) + '</p>';
+            }
+            return renderLatinParagraph(parsed.text);
+        }).join('\n');
     }
 
     // 暴露到全局

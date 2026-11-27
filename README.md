@@ -10,5 +10,5 @@
 
 ## 编辑工具
 
-- [laf 编辑器](tools/laf-editor.html)：把拉丁语语法标注的简写转换为 `latin TI` 段落 HTML。
+- [laf 编辑器](tools/laf-editor.html)：把拉丁语语法标注与中文讲解的简写转换为带样式的 HTML 段落。
 - [Blog Preview](tools/blogprev.html)：粘贴或载入 `.md`，实时渲染 BS Markdown，支持 PC 全屏 / Mobile 视图。
