@@ -38,5 +38,8 @@ const plain = laf('@plain\na < b & c');
 assert(plain.startsWith("<p class='TI'>"));
 assert(plain.includes('a &lt; b &amp; c'));
 
+const inherited = laf('@explain\n第一段。\n\n第二段。');
+assert.strictEqual((inherited.match(/<p class='j109 TI'>/g) || []).length, 2);
+
 assert.strictEqual(laf(''), '');
 console.log('laf extended parser tests: OK');

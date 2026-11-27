@@ -6,7 +6,7 @@
 
 - **h107**：本篇，图片 / 表格合并 / 引用出处为主；
 - [SampleParadigmsOfTrilateralVerbs](SampleParadigmsOfTrilateralVerbs.README.md)：列表 / 多表并排 / 合并单元格为主；
-- **j109 / j110**：链接、代码、外部页面入口；
+- **j109 / j110 / j111**：链接、代码、外部页面入口；
 - **Epilogue**：`.cross` 段落 + `<br>`；
 - **TighnariPronunciation**：阿拉伯语 RTL span + 注释；
 - **ZhiShuSheng**：`.cross` 容器 + 居中标题 + `<br>` 诗行；
@@ -32,7 +32,7 @@
 - **NewBlogEditRules**：v2 DSL 规范说明，按行内元素、块状元素、其他三类组织，11 个标题、3 表、3 代码块；
 - [Blog Preview](../../tools/blogprev.html)：实时预览单篇 v2 文章。
 
-页面已通过 `blogs/v2/compiled.js` 接入全部 27 篇 v2 正文。
+页面已通过 `blogs/v2/compiled.js` 接入全部 28 篇 v2 正文。
 
 新增文章只需在 `blogs/posts/` 添加 `<id>.v2.md`，运行 `node tools/v2/build.js` 即可；不再需要修改 `blogs/blogs.js`。frontmatter 至少要有 `id`、`date`、`title`，并写 `format: 2`。
 

@@ -160,11 +160,11 @@
         return out;
     }
 
-    function parseBlock(block) {
+    function parseBlock(block, fallbackMode) {
         var lines = block.split('\n');
         var first = lines[0].trim();
         var directive = first.match(/^@(latin|la|explain|cn|ti|plain)$/i);
-        var mode = 'latin';
+        var mode = fallbackMode || 'latin';
         if (directive) {
             var name = directive[1].toLowerCase();
             mode = name === 'explain' || name === 'cn'
@@ -210,8 +210,10 @@
 
         if (!blocks.length) return '';
 
+        var mode = 'latin';
         return blocks.map(function (block) {
-            var parsed = parseBlock(block);
+            var parsed = parseBlock(block, mode);
+            mode = parsed.mode;
             if (parsed.mode === 'explain') {
                 return "<p class='j109 TI'>" + renderExplain(parsed.text) + '</p>';
             }
