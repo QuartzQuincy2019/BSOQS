@@ -33,7 +33,10 @@
             for (var i = 0; i < attrs.length; i++) {
                 var attr = attrs[i];
                 if (attr.indexOf('f-') === 0) {
-                    extraTags.push(attr.slice(2));
+                    var values = attr.slice(2).split('-');
+                    for (var j = 0; j < values.length; j++) {
+                        if (values[j]) extraTags.push(values[j]);
+                    }
                 } else {
                     mainClasses.push(attr);
                 }

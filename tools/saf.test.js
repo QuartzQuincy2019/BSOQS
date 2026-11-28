@@ -25,6 +25,13 @@ assert(basic.includes("<span class='dwarf'>.3</span>"));
 assert(basic.includes("<span class='dwarf'>.sg</span>"));
 assert(basic.includes("<span class='dwarf'>.m</span>"));
 
+const packed = saf('gacchati{lPred f-Pres-A-3-sg}');
+assert(packed.includes("<span class='dwarf'>.Pres</span>"));
+assert(packed.includes("<span class='dwarf'>.A</span>"));
+assert(packed.includes("<span class='dwarf'>.3</span>"));
+assert(packed.includes("<span class='dwarf'>.sg</span>"));
+assert(!packed.includes('.Pres-A-3-sg'));
+
 const participle = saf(
     'gacchan{lPred Nom f-Pres f-A f-sg f-m} paśyati{lPred f-Pres f-A f-3 f-sg}।',
 );

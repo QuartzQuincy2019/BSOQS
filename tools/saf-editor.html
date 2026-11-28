@@ -208,6 +208,8 @@
                     <code>{lPred f-Pres f-A f-3 f-sg}</code>、
                     <code>{lPred Nom f-Pres f-A f-sg f-m}</code>、
                     <code>{lAdv f-Conv}</code>。
+                    <code>f-Pres-A-3-sg</code> 等价于
+                    <code>f-Pres f-A f-3 f-sg</code>。
                     以 <code>f-</code> 开头的类会自动成为 dwarf 标签。
                     讲解文本支持 <code>{{文本|Class}}</code>、<code>**粗体**</code>、
                     <code>*斜体*</code> 和 <code>`代码`</code>。
@@ -253,9 +255,9 @@
 
                 var EXAMPLE =
                     "@sanskrit\n" +
-                    "rāmaḥ{Nom f-sg f-m} gacchan{lPred Nom f-Pres f-A f-sg f-m} vanaṃ{Acc f-sg f-n} paśyati{lPred f-Pres f-A f-3 f-sg}.\n\n" +
+                    "rāmaḥ{Nom f-sg-m} gacchan{lPred Nom f-Pres-A-sg-m} vanaṃ{Acc f-sg-n} paśyati{lPred f-Pres-A-3-sg}.\n\n" +
                     "@sanskrit\n" +
-                    "rāmaḥ{Nom f-sg f-m} kṛtvā{lAdv f-Conv} gacchati{lPred f-Pres f-A f-3 f-sg}.\n\n" +
+                    "rāmaḥ{Nom f-sg-m} kṛtvā{lAdv f-Conv} gacchati{lPred f-Pres-A-3-sg}.\n\n" +
                     "@explain\n" +
                     "rāmaḥ 是 {{rāma|Nom}} 的体格单数；gacchan 是现在主动分词，修饰 rāmaḥ。";
 
