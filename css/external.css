@@ -70,24 +70,6 @@ hr.j109.separator {
 span.dwarf {
     font-size: 0.4em;
 }
-.saf-verb {
-    font-weight: bold;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    color: var(--independent-emphasis-color);
-}
-.saf-participle {
-    font-style: italic;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-}
-.saf-indecl {
-    font-style: italic;
-}
-.saf-invalid {
-    color: var(--independent-alert-color);
-    text-decoration: wavy underline;
-}
 .lPred {
     /* 谓语 */
     text-decoration: underline;

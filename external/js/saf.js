@@ -1,44 +1,9 @@
 // saf.js - 浏览器端 Sanskrit 语法标注解析器
-// 坐标规范见 docs/Sanskrit-Dimension.html。
+// 花括号内部沿用 laf 的类标注语法；以 f- 开头的类自动成为 dwarf 标签。
 (function (global) {
     'use strict';
 
     var PUNCTUATION_REGEX = /[.,!?;:।॥|]+$/;
-
-    var AXES = {
-        verb: [
-            { name: 'lakara', values: ['Pres', 'Impf', 'Perf', 'PPer', 'Aori', 'Futu', 'Cond', 'Impe', 'Opt', 'Prec', 'PFut'] },
-            { name: 'pada', values: ['A', 'M', '*A', '*M'] },
-            { name: 'purusa', values: ['1', '2', '3'] },
-            { name: 'vacana', values: ['sg', 'du', 'pl'] },
-        ],
-        participle: [
-            { name: 'tense', values: ['Pres', 'Perf', 'Futu', 'Past'] },
-            { name: 'voice', values: ['A', 'M', 'P'] },
-            { name: 'case', values: ['Nom', 'Acc', 'Instr', 'Dat', 'Abl', 'Gen', 'Loc', 'Voc'] },
-            { name: 'vacana', values: ['sg', 'du', 'pl'] },
-            { name: 'linga', values: ['m', 'f', 'n'] },
-        ],
-        noun: [
-            { name: 'case', values: ['Nom', 'Acc', 'Instr', 'Dat', 'Abl', 'Gen', 'Loc', 'Voc'] },
-            { name: 'vacana', values: ['sg', 'du', 'pl'] },
-            { name: 'linga', values: ['m', 'f', 'n'] },
-        ],
-        indecl: [
-            { name: 'type', values: ['Conv', 'Inf'] },
-        ],
-    };
-
-    var BLOCK_ALIASES = {
-        verb: 'verb',
-        v: 'verb',
-        participle: 'participle',
-        part: 'participle',
-        noun: 'noun',
-        n: 'noun',
-        indecl: 'indecl',
-        ind: 'indecl',
-    };
 
     function escapeHtml(value) {
         return String(value)
@@ -49,49 +14,9 @@
             .replace(/'/g, '&#39;');
     }
 
-    function safeClass(value) {
-        return String(value).replace(/\*/g, 'star').replace(/[^A-Za-z0-9_-]/g, '_');
-    }
-
-    function parseAnnotation(annotation) {
-        var raw = String(annotation || '').trim();
-        if (!raw) return { block: null, coords: [], error: null };
-        var parts = raw.split('.');
-        var block = BLOCK_ALIASES[parts.shift()];
-        if (!block) {
-            return { block: null, coords: [], error: '未知块类型: ' + raw };
-        }
-        var axes = AXES[block];
-        if (parts.length !== axes.length) {
-            return {
-                block: block,
-                coords: parts,
-                error:
-                    block +
-                    ' 需要 ' +
-                    axes.length +
-                    ' 个坐标，实际为 ' +
-                    parts.length +
-                    ' 个: ' +
-                    raw,
-            };
-        }
-        for (var i = 0; i < axes.length; i++) {
-            var value = parts[i];
-            if (axes[i].values.indexOf(value) === -1) {
-                return {
-                    block: block,
-                    coords: parts,
-                    error: axes[i].name + ' 的取值无效: ' + value,
-                };
-            }
-        }
-        return { block: block, coords: parts, error: null };
-    }
-
     function parseUnit(token) {
         var attrMatch = token.match(/\{([^}]*)\}/);
-        var annotation = attrMatch ? attrMatch[1].trim() : '';
+        var attrStr = attrMatch ? attrMatch[1].trim() : '';
         var word = attrMatch ? token.replace(/\{[^}]*\}/, '').trim() : token.trim();
 
         var punctuation = '';
@@ -101,46 +26,36 @@
             word = word.slice(0, -punctuation.length);
         }
 
-        var parsed = parseAnnotation(annotation);
+        var mainClasses = [];
+        var extraTags = [];
+        if (attrStr) {
+            var attrs = attrStr.split(/\s+/);
+            for (var i = 0; i < attrs.length; i++) {
+                var attr = attrs[i];
+                if (attr.indexOf('f-') === 0) {
+                    extraTags.push(attr.slice(2));
+                } else {
+                    mainClasses.push(attr);
+                }
+            }
+        }
+
         return {
             word: word,
+            mainClasses: mainClasses,
+            extraTags: extraTags,
             punctuation: punctuation,
-            block: parsed.block,
-            coords: parsed.coords,
-            error: parsed.error,
         };
     }
 
     function generateSpan(data) {
-        var classes = ['saf-word'];
-        if (data.block) classes.push('saf-' + data.block);
-        for (var i = 0; i < data.coords.length; i++) {
-            classes.push('saf-coord-' + safeClass(data.coords[i]));
-        }
-        if (data.error) classes.push('saf-invalid');
-
-        var attrs = '';
-        if (data.block) attrs += " data-block='" + escapeHtml(data.block) + "'";
-        if (data.coords.length) attrs += " data-coords='" + escapeHtml(data.coords.join('.')) + "'";
-        if (data.error) attrs += " data-error='" + escapeHtml(data.error) + "'";
-
-        var html =
-            "<span class='saf-token'" +
-            attrs +
-            "><span class='" +
-            escapeHtml(classes.join(' ')) +
-            "'>" +
-            escapeHtml(data.word) +
-            '</span>';
-
-        if (data.block) {
-            html += "<span class='dwarf'>." + escapeHtml(data.block) + '</span>';
-        }
-        for (var j = 0; j < data.coords.length; j++) {
-            html += "<span class='dwarf'>." + escapeHtml(data.coords[j]) + '</span>';
-        }
-        if (data.error) {
-            html += "<span class='dwarf'>.error</span>";
+        var classAttr =
+            data.mainClasses.length > 0
+                ? " class='" + escapeHtml(data.mainClasses.join(' ')) + "'"
+                : '';
+        var html = "<span><span" + classAttr + '>' + escapeHtml(data.word) + '</span>';
+        for (var i = 0; i < data.extraTags.length; i++) {
+            html += "<span class='dwarf'>." + escapeHtml(data.extraTags[i]) + '</span>';
         }
         html += '</span>';
         return html;
@@ -291,6 +206,6 @@
             .join('\n');
     }
 
-    saf.parseAnnotation = parseAnnotation;
+    saf.parseUnit = parseUnit;
     global.saf = saf;
 })(window);

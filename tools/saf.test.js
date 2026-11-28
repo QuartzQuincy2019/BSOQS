@@ -13,37 +13,32 @@ const saf = sandbox.window.saf;
 
 assert.strictEqual(typeof saf, 'function');
 
-const noun = saf('rāmaḥ{n.Nom.sg.m} gacchati{verb.Pres.A.3.sg}.');
-assert(noun.startsWith("<p class='sanskrit TI'>"));
-assert(noun.includes("data-block='noun'"));
-assert(noun.includes("data-coords='Nom.sg.m'"));
-assert(noun.includes("class='saf-word saf-noun"));
-assert(noun.includes("class='saf-word saf-verb"));
-assert(noun.includes("<span class='dwarf'>.Pres</span>"));
-assert(noun.includes("<span class='dwarf'>.3</span>"));
-assert(noun.includes("<span class='dwarf'>.sg</span>"));
+const basic = saf(
+    'rāmaḥ{Nom f-sg f-m} gacchati{lPred f-Pres f-A f-3 f-sg}.',
+);
+assert(basic.startsWith("<p class='sanskrit TI'>"));
+assert(basic.includes("<span class='Nom'>rāmaḥ</span>"));
+assert(basic.includes("<span class='lPred'>gacchati</span>"));
+assert(basic.includes("<span class='dwarf'>.Pres</span>"));
+assert(basic.includes("<span class='dwarf'>.A</span>"));
+assert(basic.includes("<span class='dwarf'>.3</span>"));
+assert(basic.includes("<span class='dwarf'>.sg</span>"));
+assert(basic.includes("<span class='dwarf'>.m</span>"));
 
 const participle = saf(
-    'gacchan{participle.Pres.A.Nom.sg.m} paśyati{verb.Pres.A.3.sg}।',
+    'gacchan{lPred Nom f-Pres f-A f-sg f-m} paśyati{lPred f-Pres f-A f-3 f-sg}।',
 );
-assert(participle.includes("data-block='participle'"));
-assert(participle.includes("data-coords='Pres.A.Nom.sg.m'"));
-assert(participle.includes('saf-participle'));
-assert(participle.includes('saf-coord-Nom'));
+assert(participle.includes("<span class='lPred Nom'>gacchan</span>"));
+assert(participle.includes("<span class='dwarf'>.Pres</span>"));
 assert(participle.endsWith('।</p>'));
 
-const indecl = saf('kṛtvā{indecl.Conv}');
-assert(indecl.includes("data-block='indecl'"));
-assert(indecl.includes("data-coords='Conv'"));
-assert(indecl.includes('saf-indecl'));
+const indecl = saf('kṛtvā{lAdv f-Conv}');
+assert(indecl.includes("<span class='lAdv'>kṛtvā</span>"));
+assert(indecl.includes("<span class='dwarf'>.Conv</span>"));
 
-const restricted = saf('ās{verb.Pres.*A.3.sg}');
-assert(restricted.includes("data-coords='Pres.*A.3.sg'"));
-assert(restricted.includes('saf-coord-starA'));
-
-const invalid = saf('x{verb.Pres}');
-assert(invalid.includes('saf-invalid'));
-assert(invalid.includes("data-error='verb 需要 4 个坐标"));
+const unknown = saf('x{Foo f-bar}');
+assert(unknown.includes("<span class='Foo'>x</span>"));
+assert(unknown.includes("<span class='dwarf'>.bar</span>"));
 
 const explain = saf(
     '@explain\nrāmaḥ 是 {{rāma|Nom}}，**现在时**，`code`。\n\n第二段。',
@@ -54,7 +49,7 @@ assert(explain.includes('<strong>现在时</strong>'));
 assert(explain.includes('<code>code</code>'));
 
 const mixed = saf(
-    '@sanskrit\nrāmaḥ{n.Nom.sg.m} gacchati{verb.Pres.A.3.sg}.\n\n@explain\n这是解释。',
+    '@sanskrit\nrāmaḥ{Nom f-sg f-m} gacchati{lPred f-Pres f-A f-3 f-sg}.\n\n@explain\n这是解释。',
 );
 assert.strictEqual((mixed.match(/<p /g) || []).length, 2);
 assert(mixed.includes("class='sanskrit TI'"));

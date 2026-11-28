@@ -178,7 +178,7 @@
             <div>
                 <h1>saf</h1>
                 <p class="saf-subtitle">
-                    Sanskrit 语法坐标标注 → 繁复 HTML 标签
+                    Sanskrit 语法标注 → 繁复 HTML 标签
                 </p>
             </div>
             <div class="saf-toolbar">
@@ -203,11 +203,12 @@
                 <p class="saf-hint">
                     段落首行可写 <code>@sanskrit</code> / <code>@sa</code>、
                     <code>@explain</code> / <code>@cn</code> 或
-                    <code>@plain</code>。词后标注坐标：
-                    <code>{verb.Pres.A.3.sg}</code>、
-                    <code>{participle.Pres.A.Nom.sg.m}</code>、
-                    <code>{n.Nom.sg.m}</code>、
-                    <code>{indecl.Conv}</code>。
+                    <code>@plain</code>。词后标注沿用 laf 的类语法：
+                    <code>{Nom f-sg f-m}</code>、
+                    <code>{lPred f-Pres f-A f-3 f-sg}</code>、
+                    <code>{lPred Nom f-Pres f-A f-sg f-m}</code>、
+                    <code>{lAdv f-Conv}</code>。
+                    以 <code>f-</code> 开头的类会自动成为 dwarf 标签。
                     讲解文本支持 <code>{{文本|Class}}</code>、<code>**粗体**</code>、
                     <code>*斜体*</code> 和 <code>`代码`</code>。
                 </p>
@@ -252,9 +253,9 @@
 
                 var EXAMPLE =
                     "@sanskrit\n" +
-                    "rāmaḥ{n.Nom.sg.m} gacchan{participle.Pres.A.Nom.sg.m} vanaṃ{n.Acc.sg.n} paśyati{verb.Pres.A.3.sg}.\n\n" +
+                    "rāmaḥ{Nom f-sg f-m} gacchan{lPred Nom f-Pres f-A f-sg f-m} vanaṃ{Acc f-sg f-n} paśyati{lPred f-Pres f-A f-3 f-sg}.\n\n" +
                     "@sanskrit\n" +
-                    "rāmaḥ{n.Nom.sg.m} kṛtvā{indecl.Conv} gacchati{verb.Pres.A.3.sg}.\n\n" +
+                    "rāmaḥ{Nom f-sg f-m} kṛtvā{lAdv f-Conv} gacchati{lPred f-Pres f-A f-3 f-sg}.\n\n" +
                     "@explain\n" +
                     "rāmaḥ 是 {{rāma|Nom}} 的体格单数；gacchan 是现在主动分词，修饰 rāmaḥ。";
 
@@ -272,11 +273,10 @@
                 function updateStatus() {
                     var length = source.value.length;
                     sourceStatus.textContent = length + " 字符";
-                    var invalid = (preview.innerHTML.match(/saf-invalid/g) || [])
-                        .length;
-                    previewStatus.textContent = invalid
-                        ? invalid + " 处标注错误"
-                        : "坐标检查通过";
+                    var tags = (
+                        preview.innerHTML.match(/class=["']dwarf["']/g) || []
+                    ).length;
+                    previewStatus.textContent = tags + " 个语法标签";
                 }
 
                 function render() {
