@@ -53,11 +53,14 @@ hr.j109.separator {
     margin: 3em 0;
 }
 .latin,
-.latin * {
+.latin *,
+.sanskrit,
+.sanskrit * {
     font-size: calc(var(--default-font-size) * 1.6);
     font-family: Junicode, serif, var(--default-body-font-family);
 }
-.latin {
+.latin,
+.sanskrit {
     display: block;
     background-color: var(--enhanced-bg-color-1);
     padding: 0.6em;
@@ -66,6 +69,24 @@ hr.j109.separator {
 }
 span.dwarf {
     font-size: 0.4em;
+}
+.saf-verb {
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    color: var(--independent-emphasis-color);
+}
+.saf-participle {
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+.saf-indecl {
+    font-style: italic;
+}
+.saf-invalid {
+    color: var(--independent-alert-color);
+    text-decoration: wavy underline;
 }
 .lPred {
     /* 谓语 */

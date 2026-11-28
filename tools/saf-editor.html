@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>saf · Sanskrit 语法标注转换器</title>
+        <link rel="stylesheet" href="../css/general.css" />
+        <link rel="stylesheet" href="../css/external.css" />
+        <link
+            id="ThemeController"
+            rel="stylesheet"
+            href="../css/themes/bright.css"
+        />
+        <link rel="icon" href="../data/icon/QS.png" />
+        <style>
+            body.saf-editor {
+                max-width: 1500px;
+                margin: 0 auto;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            .saf-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 1em;
+                margin-bottom: 1.2em;
+            }
+
+            .saf-header h1 {
+                margin: 0;
+                line-height: 1;
+            }
+
+            .saf-subtitle {
+                margin: 0.35em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.85em;
+            }
+
+            .saf-toolbar {
+                display: flex;
+                gap: 0.5em;
+                flex-wrap: wrap;
+            }
+
+            .saf-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 1em;
+            }
+
+            .saf-panel {
+                min-width: 0;
+                padding: 1em;
+                border-radius: var(--default-border-radius);
+                background-color: var(--enhanced-bg-color-1);
+                box-shadow: 0 0 10px var(--card-shadow-1);
+            }
+
+            .saf-panel-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.8em;
+                margin-bottom: 0.6em;
+            }
+
+            .saf-panel-head h2 {
+                margin: 0;
+                font-size: 1.1em;
+            }
+
+            .saf-status {
+                color: var(--weak-text-color);
+                font-size: 0.78em;
+            }
+
+            #saf-source,
+            #saf-output {
+                width: 100%;
+                box-sizing: border-box;
+                resize: vertical;
+                font-family: var(--default-code-font-family);
+                font-size: 16px;
+                line-height: 1.65;
+                color: var(--text-color);
+                background-color: var(--background-color);
+                border: 2px solid var(--text-color);
+                border-radius: 10px;
+                padding: 0.7em;
+                outline: none;
+            }
+
+            #saf-source {
+                min-height: 360px;
+            }
+
+            #saf-source:focus,
+            #saf-output:focus {
+                border-color: var(--independent-emphasis-color);
+            }
+
+            #saf-preview {
+                min-height: 360px;
+                max-height: 620px;
+                overflow: auto;
+                padding: 0.3em;
+                border: 1px dashed var(--weak-text-color);
+                border-radius: 10px;
+            }
+
+            #saf-preview .sanskrit {
+                margin: 0;
+            }
+
+            .saf-hint {
+                margin: 0.6em 0 0;
+                color: var(--weak-text-color);
+                font-size: 0.8em;
+                line-height: 1.5;
+            }
+
+            .saf-hint code {
+                font-size: 0.95em;
+            }
+
+            .saf-output-panel {
+                margin-top: 1em;
+            }
+
+            #saf-output {
+                min-height: 150px;
+            }
+
+            .saf-editor button {
+                font-family: var(--default-body-font-family);
+                font-size: 16px;
+                color: var(--text-color);
+                background-color: var(--button-bg-color);
+                border: none;
+                border-radius: 9px;
+                padding: 0.5em 0.9em;
+                cursor: pointer;
+            }
+
+            .saf-editor button:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            .saf-editor button.primary {
+                background-color: var(--button-bg-color-selected);
+            }
+
+            .saf-editor button.primary:hover {
+                background-color: var(--emphasis-bg-color-2);
+            }
+
+            @media screen and (max-width: 900px) {
+                body.saf-editor {
+                    padding: 12px;
+                }
+
+                .saf-header {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .saf-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body class="saf-editor">
+        <header class="saf-header">
+            <div>
+                <h1>saf</h1>
+                <p class="saf-subtitle">
+                    Sanskrit 语法坐标标注 → 繁复 HTML 标签
+                </p>
+            </div>
+            <div class="saf-toolbar">
+                <button id="saf-theme" type="button">切换主题</button>
+                <button id="saf-example" type="button">载入示例</button>
+                <button id="saf-clear" type="button">清空</button>
+            </div>
+        </header>
+
+        <main class="saf-grid">
+            <section class="saf-panel">
+                <div class="saf-panel-head">
+                    <h2>源文本</h2>
+                    <span class="saf-status" id="saf-source-status"></span>
+                </div>
+                <textarea
+                    id="saf-source"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="Sanskrit 语法标注源文本"
+                ></textarea>
+                <p class="saf-hint">
+                    段落首行可写 <code>@sanskrit</code> / <code>@sa</code>、
+                    <code>@explain</code> / <code>@cn</code> 或
+                    <code>@plain</code>。词后标注坐标：
+                    <code>{verb.Pres.A.3.sg}</code>、
+                    <code>{participle.Pres.A.Nom.sg.m}</code>、
+                    <code>{n.Nom.sg.m}</code>、
+                    <code>{indecl.Conv}</code>。
+                    讲解文本支持 <code>{{文本|Class}}</code>、<code>**粗体**</code>、
+                    <code>*斜体*</code> 和 <code>`代码`</code>。
+                </p>
+            </section>
+
+            <section class="saf-panel">
+                <div class="saf-panel-head">
+                    <h2>预览</h2>
+                    <span class="saf-status" id="saf-preview-status"></span>
+                </div>
+                <div id="saf-preview" aria-live="polite"></div>
+            </section>
+        </main>
+
+        <section class="saf-panel saf-output-panel">
+            <div class="saf-panel-head">
+                <h2>生成的 HTML</h2>
+                <button id="saf-copy" class="primary" type="button">
+                    复制 HTML
+                </button>
+            </div>
+            <textarea
+                id="saf-output"
+                readonly
+                spellcheck="false"
+                aria-label="生成的 HTML"
+            ></textarea>
+        </section>
+
+        <script src="../external/js/saf.js"></script>
+        <script>
+            (function () {
+                var source = document.getElementById("saf-source");
+                var preview = document.getElementById("saf-preview");
+                var output = document.getElementById("saf-output");
+                var sourceStatus = document.getElementById("saf-source-status");
+                var previewStatus = document.getElementById("saf-preview-status");
+                var themeButton = document.getElementById("saf-theme");
+                var timer = 0;
+                var SOURCE_KEY = "saf-editor-source-v1";
+                var THEME_KEY = "saf-editor-theme";
+
+                var EXAMPLE =
+                    "@sanskrit\n" +
+                    "rāmaḥ{n.Nom.sg.m} gacchan{participle.Pres.A.Nom.sg.m} vanaṃ{n.Acc.sg.n} paśyati{verb.Pres.A.3.sg}.\n\n" +
+                    "@sanskrit\n" +
+                    "rāmaḥ{n.Nom.sg.m} kṛtvā{indecl.Conv} gacchati{verb.Pres.A.3.sg}.\n\n" +
+                    "@explain\n" +
+                    "rāmaḥ 是 {{rāma|Nom}} 的体格单数；gacchan 是现在主动分词，修饰 rāmaḥ。";
+
+                function setTheme(theme) {
+                    document
+                        .getElementById("ThemeController")
+                        .setAttribute("href", "../css/themes/" + theme + ".css");
+                    try {
+                        localStorage.setItem(THEME_KEY, theme);
+                    } catch (error) {
+                        /* file:// may block storage */
+                    }
+                }
+
+                function updateStatus() {
+                    var length = source.value.length;
+                    sourceStatus.textContent = length + " 字符";
+                    var invalid = (preview.innerHTML.match(/saf-invalid/g) || [])
+                        .length;
+                    previewStatus.textContent = invalid
+                        ? invalid + " 处标注错误"
+                        : "坐标检查通过";
+                }
+
+                function render() {
+                    var html = saf(source.value);
+                    preview.innerHTML = html;
+                    output.value = html;
+                    updateStatus();
+                    try {
+                        localStorage.setItem(SOURCE_KEY, source.value);
+                    } catch (error) {
+                        /* file:// may block storage */
+                    }
+                }
+
+                function scheduleRender() {
+                    window.clearTimeout(timer);
+                    timer = window.setTimeout(render, 150);
+                }
+
+                source.addEventListener("input", scheduleRender);
+
+                document
+                    .getElementById("saf-example")
+                    .addEventListener("click", function () {
+                        source.value = EXAMPLE;
+                        render();
+                        source.focus();
+                    });
+
+                document
+                    .getElementById("saf-clear")
+                    .addEventListener("click", function () {
+                        source.value = "";
+                        render();
+                        source.focus();
+                    });
+
+                document
+                    .getElementById("saf-copy")
+                    .addEventListener("click", function () {
+                        var text = output.value;
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(text).then(function () {
+                                var button = document.getElementById("saf-copy");
+                                var old = button.textContent;
+                                button.textContent = "已复制";
+                                window.setTimeout(function () {
+                                    button.textContent = old;
+                                }, 1200);
+                            });
+                        } else {
+                            output.select();
+                            document.execCommand("copy");
+                        }
+                    });
+
+                themeButton.addEventListener("click", function () {
+                    var current = document
+                        .getElementById("ThemeController")
+                        .getAttribute("href");
+                    setTheme(
+                        current.indexOf("dark.css") !== -1 ? "bright" : "dark",
+                    );
+                });
+
+                try {
+                    var savedTheme = localStorage.getItem(THEME_KEY);
+                    if (savedTheme) setTheme(savedTheme);
+                    var savedSource = localStorage.getItem(SOURCE_KEY);
+                    if (savedSource) source.value = savedSource;
+                } catch (error) {
+                    /* file:// may block storage */
+                }
+
+                if (!source.value) source.value = EXAMPLE;
+                render();
+            })();
+        </script>
+    </body>
+</html>
