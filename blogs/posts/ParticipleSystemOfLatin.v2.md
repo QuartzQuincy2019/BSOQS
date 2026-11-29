@@ -259,3 +259,5 @@ Patre vivō, omnia bona erant.
 :::
 
 pater（【第三变格法】父亲）取夺格patre。vivus（adj.活着的）取阳性夺格单数vivō。
+
+主句：omnia（所有的东西，一切）取主格omnia，bonus（adj.好的）取中性主格复数bona，sum（是）取陈述语气未完成时第三人称复数主动态。All things were good.

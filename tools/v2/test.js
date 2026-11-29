@@ -222,7 +222,7 @@ assert.strictEqual(participle.meta.id, 'ParticipleSystemOfLatin');
 const participleCounts = {};
 walk(participle, n => { if (n.type) participleCounts[n.type] = (participleCounts[n.type] || 0) + 1; });
 assert.strictEqual(participleCounts.heading, 15);
-assert.strictEqual(participleCounts.paragraph, 85);
+assert.strictEqual(participleCounts.paragraph, 86);
 assert.strictEqual(participleCounts.list, 2);
 assert.strictEqual(participleCounts.quote, 18);
 let participleItems = 0;
