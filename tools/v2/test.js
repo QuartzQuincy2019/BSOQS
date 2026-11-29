@@ -166,7 +166,7 @@ assert.strictEqual(mjdRows, 32);
 
 assert.strictEqual(calendar.meta.id, 'AboutBlogSpaceCalendar');
 assert.strictEqual(count(calendar.blocks, 'heading'), 5);
-assert.strictEqual(count(calendar.blocks, 'paragraph'), 11);
+assert.strictEqual(count(calendar.blocks, 'paragraph'), 12);
 assert.strictEqual(count(calendar.blocks, 'list'), 2);
 assert.strictEqual(count(calendar.blocks, 'quote'), 1);
 let calendarItems = 0;
