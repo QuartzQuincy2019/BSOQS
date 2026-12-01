@@ -1,0 +1,311 @@
+/* quartz-anniversary.css
+ * Quartz Studio anniversary special skin.
+ * Deep navy / cyan palette taken from the studio mark and anniversary poster.
+ * No violet/purple: the accent set is cyan, mint, steel and champagne.
+ */
+
+:root {
+    --quartz-bg: #01000f;
+    --quartz-surface: #0a0d2b;
+    --quartz-surface-raised: #0f1b3d;
+    --quartz-surface-strong: #14294a;
+    --quartz-cyan: #55ffff;
+    --quartz-mint: #9ffcf4;
+    --quartz-cream: #f4efe2;
+    --quartz-steel: #8fa6b0;
+    --quartz-amber: #d8b86c;
+
+    --skin-hover-border: rgba(85, 255, 255, 0.48);
+    --skin-hover-glow: rgba(85, 255, 255, 0.35);
+    --skin-hover-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.46),
+        0 0 28px rgba(85, 255, 255, 0.09);
+    --skin-particle-color: #55ffff;
+    --skin-particle-glow: rgba(85, 255, 255, 0.62);
+    --skin-emblem-color: #55ffff;
+    --skin-link-hover: #8ffcff;
+    --skin-code-hover-bg: #1b3c52;
+    --skin-code-hover-text: #f4efe2;
+
+    --background-color: #01000f;
+    --enhanced-bg-color-1: #0a0d2b;
+    --enhanced-bg-color-2: #14294a;
+    --button-bg-color: #10213d;
+    --button-bg-color-selected: #55ffff;
+    --code-bg-color: #06152b;
+    --code-bg-color-2: #123a4d;
+    --emphasis-bg-color-1: #0d2038;
+    --emphasis-bg-color-2: #1b3c52;
+    --emphasis-bg-color-reversed-1: #55ffff;
+    --selection-bg-color-1: #55ffff;
+    --selection-bg-color-reversed-1: #01000f;
+    --text-color: #d8d3c4;
+    --weak-text-color: #8fa6b0;
+    --text-color-reversed-1: #01000f;
+    --link-color: #55ffff;
+    --card-shadow-1: #000000;
+    --topic-color: #9ffcf4;
+    --independent-emphasis-color: #55ffff;
+    --independent-emphasis-shadow-color: #2a6f86;
+    --independent-alert-color: #ff8a7a;
+    --independent-alert-shadow-color: #8a2a24;
+    --border-end-color: #55ffff;
+    --notice-bg-color: #0a0d2b;
+    --notice-border-color: #55ffff;
+    --case-nominative: #8ff2bd;
+    --case-accusative: #ff9b8a;
+    --case-genitive: #d8b86c;
+    --case-ablative: #8fb5ff;
+    --case-dative: #55ffff;
+    --case-instrumental: #ffd27a;
+    --case-locative: #8fa6b0;
+    --case-vocative: #b8c6d3;
+
+    --default-border-radius: 12px;
+}
+
+html[data-skin="quartz-anniversary"] body {
+    background-color: var(--background-color);
+    background-image:
+        url("../../data/special-skins/quartz-corner-tl.svg"),
+        url("../../data/special-skins/quartz-corner-br.svg"),
+        radial-gradient(ellipse 900px 680px at 50% 0%, rgba(85, 255, 255, 0.11), transparent 62%),
+        radial-gradient(ellipse 700px 700px at 12% 78%, rgba(37, 100, 120, 0.14), transparent 68%),
+        radial-gradient(rgba(85, 255, 255, 0.085) 1px, transparent 1px);
+    background-position: top left, bottom right, 50% 0, 12% 78%, 0 0;
+    background-size: 270px 270px, 310px 310px, auto, auto, 30px 30px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed, fixed, scroll, scroll, scroll;
+}
+
+html[data-skin="quartz-anniversary"] #Calendar {
+    position: relative;
+    padding: 20px 18px 16px;
+    border: 1px solid rgba(85, 255, 255, 0.4);
+    border-radius: 4px;
+    background-color: var(--quartz-surface);
+    background-image:
+        url("../../data/special-skins/quartz-corner-tl.svg"),
+        url("../../data/special-skins/quartz-corner-br.svg"),
+        linear-gradient(155deg, rgba(15, 27, 61, 0.96), rgba(3, 0, 15, 0.99));
+    background-position: top left, bottom right, center;
+    background-size: 210px 210px, 240px 240px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    box-shadow:
+        0 0 0 1px rgba(85, 255, 255, 0.1),
+        0 24px 64px rgba(0, 0, 0, 0.52),
+        0 0 58px rgba(85, 255, 255, 0.07),
+        inset 0 1px 0 rgba(244, 239, 226, 0.08);
+}
+
+html[data-skin="quartz-anniversary"] #Calendar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 128px;
+    height: 2px;
+    background: var(--quartz-cyan);
+    box-shadow: 0 0 18px rgba(85, 255, 255, 0.55);
+}
+
+html[data-skin="quartz-anniversary"] table#ComprehensiveTimeTable {
+    border-collapse: collapse;
+}
+
+html[data-skin="quartz-anniversary"] table#ComprehensiveTimeTable td {
+    border: 1px solid rgba(85, 255, 255, 0.14);
+    color: var(--text-color);
+}
+
+html[data-skin="quartz-anniversary"] table#ComprehensiveTimeTable td:nth-child(odd) {
+    background-color: rgba(85, 255, 255, 0.055);
+    color: var(--quartz-mint);
+}
+
+html[data-skin="quartz-anniversary"] table#ComprehensiveTimeTable tr:first-child td {
+    background-color: rgba(85, 255, 255, 0.12);
+    color: var(--quartz-cream);
+}
+
+html[data-skin="quartz-anniversary"] #ClockArea {
+    margin-top: 1.2em;
+    padding: 0.35em 1.1em 0.45em;
+    border: 1px solid rgba(85, 255, 255, 0.28);
+    border-radius: 2px;
+    background: rgba(85, 255, 255, 0.045);
+    box-shadow: inset 0 0 22px rgba(85, 255, 255, 0.035);
+}
+
+html[data-skin="quartz-anniversary"] #Julian {
+    color: var(--quartz-cyan);
+}
+html[data-skin="quartz-anniversary"] #Clock {
+    color: var(--quartz-cream);
+}
+
+html[data-skin="quartz-anniversary"] h1:not(.CardHeadTitle),
+html[data-skin="quartz-anniversary"] h2:not(.CardHeadTitle) {
+    font-family: "Junicode", "Tinos", serif;
+    letter-spacing: 0.02em;
+}
+
+html[data-skin="quartz-anniversary"] h1.CardHeadTitle::before,
+html[data-skin="quartz-anniversary"] h1.CardHeadTitle::after {
+    font-family: "Nerd Font";
+    font-weight: normal;
+    font-style: normal;
+}
+
+html[data-skin="quartz-anniversary"] h1,
+html[data-skin="quartz-anniversary"] h1.CardHeadTitle {
+    color: var(--quartz-cream);
+}
+
+html[data-skin="quartz-anniversary"] h1.CardHeadTitle {
+    background-color: var(--enhanced-bg-color-1);
+}
+
+html[data-skin="quartz-anniversary"] h1.CardHeadTitle:hover {
+    background-color: var(--enhanced-bg-color-1);
+}
+
+html[data-skin="quartz-anniversary"] .notice {
+    border-color: var(--quartz-cyan);
+    background-color: var(--quartz-surface-raised);
+    box-shadow:
+        0 0 0 3px rgba(85, 255, 255, 0.08),
+        0 0 24px rgba(85, 255, 255, 0.08);
+}
+
+html[data-skin="quartz-anniversary"] #PostSearchArea,
+html[data-skin="quartz-anniversary"] .card {
+    border: 1px solid rgba(85, 255, 255, 0.16);
+    background-color: var(--quartz-surface);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+html[data-skin="quartz-anniversary"] blockquote {
+    border-left-color: var(--quartz-cyan);
+    background-color: rgba(85, 255, 255, 0.035);
+}
+
+html[data-skin="quartz-anniversary"] .cross {
+    background-color: var(--background-color);
+    opacity: 0.5;
+    background-image:
+        radial-gradient(circle, transparent 20%, var(--background-color) 20%, var(--background-color) 80%, transparent 80%, transparent),
+        radial-gradient(circle, transparent 20%, var(--background-color) 20%, var(--background-color) 80%, transparent 80%, transparent),
+        linear-gradient(rgba(85, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 255, 255, 0.16) 1px, var(--background-color) 1px);
+    background-size: 25px 25px, 25px 25px, 25px 25px, 25px 25px;
+    background-position: 0 0, 12.5px 12.5px, 0 -0.5px, -0.5px 0;
+}
+
+html[data-skin="quartz-anniversary"] .zigzag3d {
+    background-color: var(--background-color);
+    opacity: 1;
+    background-image:
+        linear-gradient(135deg, rgba(85, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(85, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(85, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(85, 255, 255, 0.04) 25%, var(--background-color) 25%);
+    background-size: 32px 32px;
+}
+
+#pageButtonArea button {
+    color: var(--quartz-cream);
+    background-color: #14294a;
+    border: 1px solid rgba(85, 255, 255, 0.18);
+}
+
+#pageButtonArea button:hover {
+    background-color: #1f4562;
+    color: #ffffff;
+}
+
+#pageButtonArea button.currentPageButton {
+    background-color: var(--quartz-cyan);
+    color: var(--quartz-bg);
+    border-color: var(--quartz-cyan);
+    font-weight: 700;
+}
+
+#pageButtonArea .pageEllipsis {
+    color: var(--quartz-steel);
+}
+
+/* The notice is in normal document flow and never covers controls. */
+#SpecialSkinBadge {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    width: fit-content;
+    max-width: min(720px, calc(100vw - 32px));
+    margin: 14px auto 0;
+    padding: 10px 15px 10px 19px;
+    border: 1px solid rgba(85, 255, 255, 0.58);
+    border-radius: 2px;
+    background:
+        linear-gradient(110deg, rgba(20, 41, 74, 0.98), rgba(10, 13, 43, 0.99));
+    color: var(--quartz-cream);
+    box-shadow:
+        5px 5px 0 rgba(0, 0, 0, 0.26),
+        0 0 28px rgba(85, 255, 255, 0.08);
+    font-family: "Junicode", "Tinos", serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+#SpecialSkinBadge::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--quartz-cyan);
+}
+
+#SpecialSkinBadge .special-skin-kicker {
+    color: var(--quartz-cyan);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+}
+
+#SpecialSkinBadge .special-skin-sub {
+    color: var(--quartz-steel);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+}
+
+#SpecialSkinBadge button {
+    margin-left: 4px;
+    padding: 3px 7px;
+    border: 1px solid rgba(85, 255, 255, 0.5);
+    border-radius: 2px;
+    background: rgba(85, 255, 255, 0.04);
+    color: var(--quartz-cyan);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+#SpecialSkinBadge button:hover {
+    background: var(--quartz-cyan);
+    color: var(--quartz-bg);
+}
+
+@media screen and (max-width: 700px) {
+    html[data-skin="quartz-anniversary"] #Calendar {
+        padding: 12px 10px 10px;
+    }
+
+    #SpecialSkinBadge {
+        margin-top: 10px;
+        padding: 8px 10px 8px 14px;
+    }
+}

@@ -48,7 +48,7 @@ table.g106 td:last-of-type {
     }
 }
 
-/* j109 styles */
+/* j109 系列：文章分隔线（系列样式，与讲解段类名 annot-latin / annot-sanskrit 无关） */
 hr.j109.separator {
     margin: 3em 0;
 }
@@ -67,6 +67,50 @@ hr.j109.separator {
     box-shadow: inset 0 0 0.6em var(--enhanced-bg-color-2);
     border-radius: 15px;
 }
+/* saf 生成的梵语 <p>：块级容器 + 右上角 IAST/天城体 切换按钮 */
+p.sanskrit {
+    position: relative;
+}
+
+p.sanskrit[data-sanskrit-script="deva"],
+p.sanskrit[data-sanskrit-script="deva"] * {
+    font-family: Shobhika, serif, var(--default-body-font-family);
+}
+
+/* 天城体模式下，dwarf 里的拉丁注记仍用 Junicode */
+p.sanskrit[data-sanskrit-script="deva"] span.dwarf {
+    font-family: Junicode, serif, var(--default-body-font-family);
+}
+
+/* 联锁：梵语讲解段中带 s 标记的 span，天城体模式下换用 Shobhika */
+p.annot-sanskrit[data-sanskrit-script="deva"] .s,
+p.annot-sanskrit[data-sanskrit-script="deva"] .s * {
+    font-family: Shobhika, serif, var(--default-body-font-family);
+}
+
+p.sanskrit .sanskrit-toggle {
+    position: absolute;
+    top: 0.45em;
+    right: 0.55em;
+    margin: 0;
+    padding: 0.28em 0.55em;
+    font-family: var(--default-body-font-family);
+    font-size: 12px;
+    line-height: 1.1;
+    color: var(--weak-text-color);
+    background-color: var(--background-color);
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+}
+
+p.sanskrit .sanskrit-toggle:hover,
+p.sanskrit .sanskrit-toggle:focus-visible {
+    opacity: 1;
+}
+
 span.dwarf {
     font-size: 0.4em;
 }
@@ -79,29 +123,51 @@ span.dwarf {
     text-decoration-thickness: 2px;
 }
 
+.lPart {
+    /* 分词：动词性形容词。只标加粗与双下划线，颜色一律交给格类 */
+    text-decoration: underline double;
+    font-weight: bold;
+    text-decoration-thickness: 2px;
+}
+
 .Nom {
-    /* 主格 */
-    color: var(--latin-nominative);
+    /* 主格 / 体格 */
+    color: var(--case-nominative);
 }
 
 .Acc {
-    /* 宾格 */
-    color: var(--latin-accusative);
+    /* 宾格 / 业格 */
+    color: var(--case-accusative);
 }
 
 .Gen {
     /* 属格 */
-    color: var(--latin-genetive);
+    color: var(--case-genitive);
 }
 
 .Abl {
-    /* 夺格 */
-    color: var(--latin-ablative);
+    /* 夺格 / 从格 */
+    color: var(--case-ablative);
 }
 
 .Dat {
-    /* 与格 */
-    color: var(--latin-dative);
+    /* 与格 / 为格 */
+    color: var(--case-dative);
+}
+
+.Instr {
+    /* 具格（梵语） */
+    color: var(--case-instrumental);
+}
+
+.Loc {
+    /* 依格（梵语） */
+    color: var(--case-locative);
+}
+
+.Voc {
+    /* 呼格 */
+    color: var(--case-vocative);
 }
 
 .lAdj {

@@ -2,6 +2,10 @@
 const THEMES = ["bright", "dark"];
 
 function changeTheme() {
+    if (window.BS_SPECIAL_SKIN_ACTIVE && window.SpecialSkins) {
+        window.SpecialSkins.dismiss();
+        return;
+    }
     let href = E_ThemeController.getAttribute("href");
     var currentTheme = "";
     E_ThemeController.classList.contains("ExternalCSSLink")
@@ -51,6 +55,7 @@ const darkModeMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 // 定义一个处理变化的函数
 const handleThemeChange = (event) => {
+    if (window.BS_SPECIAL_SKIN_ACTIVE) return;
     if (event.matches) {
         console.log("主题已切换为：暗色");
         setThemeAs("dark");

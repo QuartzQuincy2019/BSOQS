@@ -1,0 +1,264 @@
+/* spring-festival.css
+ * 岁朝 · Spring Festival special skin.
+ * The dark "eve" phase covers 除夕 and 正月初一; the paper phase follows
+ * through 元宵. All decoration is CSS-only and non-interactive.
+ */
+
+:root {
+    --spring-paper: #f8ead2;
+    --spring-paper-deep: #efd8b7;
+    --spring-ink: #2a1513;
+    --spring-cinnabar: #b3261e;
+    --spring-gold: #c79a4b;
+    --spring-jade: #2f6b57;
+
+    --skin-hover-border: rgba(199, 154, 75, 0.62);
+    --skin-hover-glow: rgba(179, 38, 30, 0.18);
+    --skin-hover-shadow:
+        0 16px 34px rgba(42, 21, 19, 0.16),
+        0 0 22px rgba(199, 154, 75, 0.16);
+    --skin-emblem-color: #b3261e;
+    --skin-link-hover: #9c1b14;
+    --skin-code-hover-bg: #ead3ae;
+    --skin-code-hover-text: #2a1513;
+
+    --background-color: #f8ead2;
+    --enhanced-bg-color-1: #fdf4e4;
+    --enhanced-bg-color-2: #efd8b7;
+    --button-bg-color: #ead3ae;
+    --button-bg-color-selected: #c79a4b;
+    --code-bg-color: #f1ddbe;
+    --code-bg-color-2: #e6c78e;
+    --emphasis-bg-color-1: #efe0c8;
+    --emphasis-bg-color-2: #d9bd93;
+    --emphasis-bg-color-reversed-1: #8f1d18;
+    --selection-bg-color-1: #b3261e;
+    --selection-bg-color-reversed-1: #fff1d8;
+    --text-color: #2a1513;
+    --weak-text-color: #7f6a58;
+    --text-color-reversed-1: #fff8ec;
+    --link-color: #a3261d;
+    --card-shadow-1: #b79a72;
+    --topic-color: #b3261e;
+    --independent-emphasis-color: #b3261e;
+    --independent-emphasis-shadow-color: #e7b3a3;
+    --independent-alert-color: #9c1b14;
+    --independent-alert-shadow-color: #e08f82;
+    --border-end-color: #7b2a20;
+    --notice-bg-color: #f4d9bd;
+    --notice-border-color: #c79a4b;
+    --case-nominative: #2f6b57;
+    --case-accusative: #b3261e;
+    --case-genitive: #8a5a2b;
+    --case-ablative: #3d5a80;
+    --case-dative: #2f6b57;
+    --case-instrumental: #a3261d;
+    --case-locative: #9b6a3d;
+    --case-vocative: #6b6259;
+
+    --default-border-radius: 10px;
+}
+
+html[data-skin="spring-festival"][data-skin-phase="eve"] {
+    --spring-paper: #180a0a;
+    --spring-paper-deep: #2a1010;
+    --spring-ink: #f4e3c5;
+    --spring-cinnabar: #d14535;
+    --spring-gold: #e8c27a;
+    --spring-jade: #7da99a;
+
+    --background-color: #180a0a;
+    --enhanced-bg-color-1: #2a1010;
+    --enhanced-bg-color-2: #5b2420;
+    --button-bg-color: #3b1715;
+    --button-bg-color-selected: #b3261e;
+    --code-bg-color: #351413;
+    --code-bg-color-2: #6a2620;
+    --emphasis-bg-color-1: #3a1715;
+    --emphasis-bg-color-2: #5d2420;
+    --emphasis-bg-color-reversed-1: #e8c27a;
+    --selection-bg-color-1: #b3261e;
+    --selection-bg-color-reversed-1: #180a0a;
+    --text-color: #f4e3c5;
+    --weak-text-color: #b79b7d;
+    --text-color-reversed-1: #180a0a;
+    --link-color: #e8c27a;
+    --card-shadow-1: #6a2620;
+    --topic-color: #e8c27a;
+    --independent-emphasis-color: #e8c27a;
+    --independent-emphasis-shadow-color: #6a2620;
+    --independent-alert-color: #ff8d7a;
+    --independent-alert-shadow-color: #8f1d18;
+    --border-end-color: #e8c27a;
+    --notice-bg-color: #2a1010;
+    --notice-border-color: #c79a4b;
+    --case-nominative: #9bc9b5;
+    --case-accusative: #ff9b8a;
+    --case-genitive: #e8c27a;
+    --case-ablative: #9fb8e8;
+    --case-dative: #d6a6df;
+    --case-instrumental: #ffafa0;
+    --case-locative: #e7c18c;
+    --case-vocative: #cfc1b0;
+
+    --skin-hover-border: rgba(232, 194, 122, 0.58);
+    --skin-hover-glow: rgba(232, 194, 122, 0.22);
+    --skin-hover-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.4),
+        0 0 24px rgba(232, 194, 122, 0.1);
+    --skin-emblem-color: #e8c27a;
+    --skin-link-hover: #e8c27a;
+    --skin-code-hover-bg: #5b2420;
+    --skin-code-hover-text: #f4e3c5;
+}
+
+html[data-skin="spring-festival"] body {
+    background-image:
+        url("../../data/special-skins/spring-corner-tl.svg"),
+        url("../../data/special-skins/spring-corner-br.svg"),
+        radial-gradient(circle at 12% 8%, rgba(179, 38, 30, 0.05), transparent 28%),
+        radial-gradient(circle at 88% 88%, rgba(199, 154, 75, 0.07), transparent 30%),
+        linear-gradient(90deg, rgba(199, 154, 75, 0.035) 1px, transparent 1px);
+    background-position: top left, bottom right, 12% 8%, 88% 88%, 0 0;
+    background-size: 260px 260px, 300px 300px, auto, auto, 44px 44px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed, fixed, scroll, scroll, scroll;
+}
+
+html[data-skin="spring-festival"][data-skin-phase="eve"] body {
+    background-image:
+        url("../../data/special-skins/spring-corner-tl.svg"),
+        url("../../data/special-skins/spring-corner-br.svg"),
+        radial-gradient(circle at 50% 0%, rgba(209, 69, 53, 0.18), transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(232, 194, 122, 0.06), transparent 32%),
+        linear-gradient(90deg, rgba(232, 194, 122, 0.035) 1px, transparent 1px);
+    background-position: top left, bottom right, 50% 0, 18% 85%, 0 0;
+    background-size: 260px 260px, 300px 300px, auto, auto, 44px 44px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed, fixed, scroll, scroll, scroll;
+}
+
+html[data-skin="spring-festival"] #Calendar {
+    outline: 2px solid var(--spring-gold);
+    outline-offset: 6px;
+    border-radius: 3px;
+    background-color: var(--enhanced-bg-color-1);
+    background-image:
+        url("../../data/special-skins/spring-corner-tl.svg"),
+        url("../../data/special-skins/spring-corner-br.svg");
+    background-position: top left, bottom right;
+    background-size: 210px 210px, 240px 240px;
+    background-repeat: no-repeat, no-repeat;
+    box-shadow:
+        0 0 0 1px rgba(179, 38, 30, 0.24),
+        0 10px 28px rgba(42, 21, 19, 0.12);
+}
+
+html[data-skin="spring-festival"] #ClockArea {
+    color: var(--spring-cinnabar);
+}
+
+html[data-skin="spring-festival"] h1:not(.CardHeadTitle),
+html[data-skin="spring-festival"] h2:not(.CardHeadTitle) {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    letter-spacing: 0.03em;
+}
+
+html[data-skin="spring-festival"] h1.CardHeadTitle::before,
+html[data-skin="spring-festival"] h1.CardHeadTitle::after {
+    font-family: "Nerd Font";
+    font-weight: normal;
+    font-style: normal;
+}
+
+html[data-skin="spring-festival"] .notice {
+    border-color: var(--spring-gold);
+    box-shadow: 0 0 0 3px rgba(199, 154, 75, 0.12);
+}
+
+html[data-skin="spring-festival"] blockquote {
+    border-left-color: var(--spring-gold);
+    background-color: rgba(199, 154, 75, 0.06);
+}
+
+html[data-skin="spring-festival"] .cross {
+    background-color: var(--background-color);
+    opacity: 1;
+    background-image:
+        radial-gradient(circle, transparent 20%, var(--background-color) 20%, var(--background-color) 80%, transparent 80%, transparent),
+        radial-gradient(circle, transparent 20%, var(--background-color) 20%, var(--background-color) 80%, transparent 80%, transparent),
+        linear-gradient(var(--spring-gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--spring-gold) 1px, var(--background-color) 1px);
+    background-size: 25px 25px, 25px 25px, 25px 25px, 25px 25px;
+    background-position: 0 0, 12.5px 12.5px, 0 -0.5px, -0.5px 0;
+    opacity: 0.55;
+}
+
+html[data-skin="spring-festival"] .zigzag3d {
+    background-color: var(--background-color);
+    opacity: 1;
+    background-image:
+        linear-gradient(135deg, rgba(199, 154, 75, 0.12) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(199, 154, 75, 0.1) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(199, 154, 75, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(179, 38, 30, 0.08) 25%, var(--background-color) 25%);
+    background-size: 32px 32px;
+}
+
+/* Small notice in normal document flow, so it never covers controls. */
+#SpecialSkinBadge {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    width: fit-content;
+    max-width: min(720px, calc(100vw - 32px));
+    margin: 14px auto 0;
+    padding: 9px 14px;
+    border: 1px solid var(--spring-gold);
+    border-radius: 2px;
+    background: var(--enhanced-bg-color-1);
+    color: var(--text-color);
+    box-shadow: 4px 4px 0 rgba(42, 21, 19, 0.14);
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+}
+
+#SpecialSkinBadge .special-skin-kicker {
+    color: var(--spring-cinnabar);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+}
+
+#SpecialSkinBadge .special-skin-sub {
+    color: var(--weak-text-color);
+    font-family: "Junicode", "Tinos", serif;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+#SpecialSkinBadge button {
+    margin-left: 4px;
+    padding: 3px 7px;
+    border: 1px solid var(--spring-gold);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--link-color);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+#SpecialSkinBadge button:hover {
+    background: var(--spring-cinnabar);
+    color: var(--text-color-reversed-1);
+}
+
+@media screen and (max-width: 700px) {
+    #SpecialSkinBadge {
+        margin-top: 10px;
+        padding: 8px 10px;
+    }
+}

@@ -1,0 +1,495 @@
+/* special-skin-effects.css
+ * Shared hover motion and particle layer for date-gated skins.
+ * Only activates while html[data-skin] is set.
+ */
+
+html[data-skin] .card {
+    position: relative;
+    transition:
+        box-shadow 340ms ease,
+        border-color 340ms ease;
+}
+
+html[data-skin] .card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: 0;
+    height: 2px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--skin-hover-border, var(--link-color)),
+        transparent
+    );
+}
+
+html[data-skin] .card::after {
+    content: "";
+    position: absolute;
+    right: 1.1em;
+    top: 0.9em;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    opacity: 0;
+    pointer-events: none;
+    background-color: var(--skin-emblem-color, var(--skin-hover-border));
+}
+
+html[data-skin="quartz-anniversary"] .card::after {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20100%20100'%3E%3Cpolygon%20points%3D'50.00%200.00%2055.87%2031.93%2079.39%209.55%2065.37%2038.83%2097.55%2034.55%2069.00%2050.00%2097.55%2065.45%2065.37%2061.17%2079.39%2090.45%2055.87%2068.07%2050.00%20100.00%2044.13%2068.07%2020.61%2090.45%2034.63%2061.17%202.45%2065.45%2031.00%2050.00%202.45%2034.55%2034.63%2038.83%2020.61%209.55%2044.13%2031.93'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20100%20100'%3E%3Cpolygon%20points%3D'50.00%200.00%2055.87%2031.93%2079.39%209.55%2065.37%2038.83%2097.55%2034.55%2069.00%2050.00%2097.55%2065.45%2065.37%2061.17%2079.39%2090.45%2055.87%2068.07%2050.00%20100.00%2044.13%2068.07%2020.61%2090.45%2034.63%2061.17%202.45%2065.45%2031.00%2050.00%202.45%2034.55%2034.63%2038.83%2020.61%209.55%2044.13%2031.93'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+html[data-skin="spring-festival"] .card::after {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20transform%3D'translate%2850%2050%29'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'3'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%280%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%2872%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28144%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28216%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28288%29'/%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'5'/%3E%3C/g%3E%3C/svg%3E")
+        center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20transform%3D'translate%2850%2050%29'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'3'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%280%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%2872%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28144%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28216%29'/%3E%3Cellipse%20cx%3D'0'%20cy%3D'-26'%20rx%3D'15'%20ry%3D'20'%20transform%3D'rotate%28288%29'/%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'5'/%3E%3C/g%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+html[data-skin] .card {
+    position: relative;
+    transition:
+        box-shadow 340ms ease,
+        border-color 340ms ease;
+}
+
+html[data-skin] .card:hover {
+    border-color: var(--skin-hover-border, var(--link-color));
+    box-shadow: var(--skin-hover-shadow, 0 18px 38px rgba(0, 0, 0, 0.28));
+}
+
+html[data-skin] .card:hover::before {
+    animation: skin-card-sweep 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+
+html[data-skin] .card:hover::after {
+    animation: skin-emblem-flash 720ms ease-out 1;
+}
+
+html[data-skin] #pageButtonArea button {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        background-color 220ms ease,
+        color 220ms ease;
+}
+
+html[data-skin] #pageButtonArea button::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: 2;
+    border: 1px solid var(--skin-hover-border, var(--link-color));
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.82);
+}
+
+html[data-skin] #pageButtonArea button::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -65%;
+    z-index: 1;
+    width: 36%;
+    height: 180%;
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-20deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.38),
+        transparent
+    );
+}
+
+html[data-skin] #pageButtonArea button:hover {
+    animation: skin-button-pop 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 1 forwards;
+    box-shadow: var(--skin-hover-shadow, 0 10px 24px rgba(0, 0, 0, 0.25));
+}
+
+html[data-skin] #pageButtonArea button:hover::before {
+    animation: skin-button-ring 560ms ease-out 1;
+}
+
+html[data-skin] #pageButtonArea button:hover::after {
+    animation: skin-button-shine 620ms ease-out 1;
+}
+
+html[data-skin] #pageButtonArea button.currentPageButton:hover {
+    animation: skin-current-page-pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 1 forwards;
+}
+
+html[data-skin] #pageButtonArea button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+html[data-skin] #SpecialSkinBadge {
+    overflow: hidden;
+    transition:
+        transform 260ms ease,
+        border-color 260ms ease,
+        box-shadow 260ms ease;
+}
+
+html[data-skin] #SpecialSkinBadge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.2) 48%,
+        transparent 78%
+    );
+    transform: translateX(-120%);
+}
+
+html[data-skin] #SpecialSkinBadge:hover {
+    animation: skin-badge-pop 480ms cubic-bezier(0.2, 0.8, 0.2, 1) 1 forwards;
+    border-color: var(--skin-hover-border, var(--link-color));
+}
+
+html[data-skin] #SpecialSkinBadge:hover::after {
+    animation: skin-badge-shine 700ms ease-out 1;
+}
+
+html[data-skin] a {
+    text-decoration-color: var(--skin-hover-border, currentColor);
+    text-underline-offset: 0.16em;
+    transition:
+        color 200ms ease,
+        text-decoration-color 200ms ease,
+        text-decoration-thickness 200ms ease,
+        text-shadow 200ms ease;
+}
+
+html[data-skin] a:hover {
+    color: var(--skin-link-hover, var(--link-color));
+    text-decoration-color: var(--skin-link-hover, var(--link-color));
+    text-decoration-thickness: 2px;
+    text-shadow: 0 0 12px var(--skin-hover-glow, transparent);
+    animation: skin-link-pulse 420ms ease-out 1;
+}
+
+html[data-skin] code {
+    transition:
+        background-color 220ms ease,
+        color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+html[data-skin] code:hover {
+    background-color: var(--skin-code-hover-bg, var(--emphasis-bg-color-2));
+    color: var(--skin-code-hover-text, var(--text-color));
+    box-shadow:
+        0 0 0 1px var(--skin-hover-border, var(--link-color)),
+        0 0 16px var(--skin-hover-glow, transparent);
+    animation: skin-code-lift 480ms ease-out 1;
+}
+
+html[data-skin] h1.CardHeadTitle:hover::before,
+html[data-skin] h1.CardHeadTitle:hover::after {
+    animation: skin-icon-pop 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+
+@keyframes skin-card-sweep {
+    0% {
+        width: 0;
+        opacity: 0.9;
+    }
+    70% {
+        width: 100%;
+        opacity: 0.75;
+    }
+    100% {
+        width: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes skin-emblem-flash {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-18deg);
+    }
+    28% {
+        opacity: 0.88;
+    }
+    64% {
+        opacity: 0.55;
+        transform: scale(1.12) rotate(7deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.4) rotate(18deg);
+    }
+}
+
+@keyframes skin-button-pop {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    45% {
+        transform: translateY(-4px) scale(1.045);
+    }
+    100% {
+        transform: translateY(-2px) scale(1);
+    }
+}
+
+@keyframes skin-current-page-pop {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    38% {
+        transform: translateY(-3px) scale(1.08);
+    }
+    100% {
+        transform: translateY(-2px) scale(1);
+    }
+}
+
+@keyframes skin-button-shine {
+    0% {
+        left: -65%;
+        opacity: 0;
+    }
+    16% {
+        opacity: 0.9;
+    }
+    100% {
+        left: 115%;
+        opacity: 0;
+    }
+}
+
+@keyframes skin-button-ring {
+    0% {
+        opacity: 0;
+        transform: scale(0.72);
+    }
+    26% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes skin-code-lift {
+    0% {
+        transform: translateY(0);
+    }
+    38% {
+        transform: translateY(-2px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes skin-badge-pop {
+    0% {
+        transform: translateY(0);
+    }
+    45% {
+        transform: translateY(-3px);
+    }
+    100% {
+        transform: translateY(-1px);
+    }
+}
+
+@keyframes skin-badge-shine {
+    0% {
+        opacity: 0;
+        transform: translateX(-120%);
+    }
+    16% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+}
+
+@keyframes skin-link-pulse {
+    0% {
+        text-shadow: 0 0 0 transparent;
+    }
+    40% {
+        text-shadow: 0 0 16px var(--skin-hover-glow, transparent);
+    }
+    100% {
+        text-shadow: 0 0 8px var(--skin-hover-glow, transparent);
+    }
+}
+
+@keyframes skin-icon-pop {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    42% {
+        transform: scale(1.18) rotate(-6deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Fixed particle layer. It is deliberately above the page but never accepts
+   pointer events, so links, buttons and text selection keep working. */
+#SpecialSkinParticles {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+#SpecialSkinParticles i {
+    position: absolute;
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    left: var(--x);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+html[data-skin="quartz-anniversary"] #SpecialSkinParticles i {
+    bottom: -8vh;
+    background: var(--skin-particle-color, #55ffff);
+    clip-path: polygon(
+        50% 0%,
+        58% 42%,
+        100% 50%,
+        58% 58%,
+        50% 100%,
+        42% 58%,
+        0% 50%,
+        42% 42%
+    );
+    filter: drop-shadow(0 0 5px var(--skin-particle-glow, rgba(85, 255, 255, 0.55)));
+    animation: skin-particle-rise var(--duration) linear var(--delay) infinite;
+}
+
+html[data-skin="spring-festival"] #SpecialSkinParticles i {
+    top: auto;
+    bottom: -14vh;
+    width: calc(var(--size) * 1.1);
+    height: calc(var(--size) * 1.8);
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%2060%20100'%3E%3Crect%20x%3D'25'%20y%3D'2'%20width%3D'10'%20height%3D'7'%20rx%3D'1'%20fill%3D'%23e0bd75'/%3E%3Crect%20x%3D'15'%20y%3D'10'%20width%3D'30'%20height%3D'7'%20rx%3D'1'%20fill%3D'%23e0bd75'/%3E%3Cpath%20d%3D'M18%2018C7%2027%207%2059%2018%2068H42C53%2059%2053%2027%2042%2018Z'%20fill%3D'%23b3261e'%20stroke%3D'%23e0bd75'%20stroke-width%3D'3'/%3E%3Cpath%20d%3D'M24%2019V67M30%2018V68M36%2019V67'%20stroke%3D'%23e0bd75'%20stroke-opacity%3D'.7'%20stroke-width%3D'1.5'/%3E%3Crect%20x%3D'15'%20y%3D'66'%20width%3D'30'%20height%3D'7'%20rx%3D'1'%20fill%3D'%23e0bd75'/%3E%3Cpath%20d%3D'M30%2073V88'%20stroke%3D'%23e0bd75'%20stroke-width%3D'3'/%3E%3Cpath%20d%3D'M24%2087L30%2098L36%2087'%20fill%3D'none'%20stroke%3D'%23e0bd75'%20stroke-width%3D'2.5'/%3E%3Ccircle%20cx%3D'30'%20cy%3D'48'%20r%3D'2.5'%20fill%3D'%23e0bd75'%20opacity%3D'.9'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 0 2px rgba(199, 154, 75, 0.12));
+    animation: skin-lantern-rise var(--duration) linear var(--delay) infinite;
+}
+
+html[data-skin="spring-festival"][data-skin-phase="eve"] #SpecialSkinParticles i {
+    filter:
+        drop-shadow(0 0 4px rgba(255, 228, 164, 0.95))
+        drop-shadow(0 0 12px rgba(232, 194, 122, 0.7))
+        drop-shadow(0 0 26px rgba(209, 69, 53, 0.42))
+        brightness(1.12);
+}
+
+@keyframes skin-lantern-rise {
+    0% {
+        transform: translate3d(0, 12vh, 0) rotate(-6deg);
+        opacity: 0;
+    }
+    14% {
+        opacity: 0.72;
+    }
+    80% {
+        opacity: 0.42;
+    }
+    100% {
+        transform: translate3d(var(--drift), -118vh, 0) rotate(6deg);
+        opacity: 0;
+    }
+}
+
+@keyframes skin-particle-rise {
+    0% {
+        transform: translate3d(0, 8vh, 0) scale(0.35) rotate(0deg);
+        opacity: 0;
+    }
+    14% {
+        opacity: 0.82;
+    }
+    68% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate3d(var(--drift), -112vh, 0) scale(1.1) rotate(160deg);
+        opacity: 0;
+    }
+}
+
+@keyframes skin-particle-fall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.72;
+    }
+    78% {
+        opacity: 0.42;
+    }
+    100% {
+        transform: translate3d(var(--drift), 116vh, 0) rotate(500deg);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #SpecialSkinParticles {
+        display: none;
+    }
+
+    html[data-skin] .card,
+    html[data-skin] #pageButtonArea button,
+    html[data-skin] #SpecialSkinBadge {
+        transition: none;
+    }
+
+    html[data-skin] .card:hover,
+    html[data-skin] #pageButtonArea button:hover,
+    html[data-skin] #pageButtonArea button.currentPageButton:hover,
+    html[data-skin] #SpecialSkinBadge:hover,
+    html[data-skin] a:hover,
+    html[data-skin] h1.CardHeadTitle:hover::before,
+    html[data-skin] h1.CardHeadTitle:hover::after {
+        animation: none;
+        transform: none;
+    }
+
+    html[data-skin] .card::before,
+    html[data-skin] .card::after,
+    html[data-skin] #pageButtonArea button::after,
+    html[data-skin] #SpecialSkinBadge::after {
+        display: none;
+    }
+}

@@ -19,6 +19,9 @@
             rel="stylesheet"
             href="./css/themes/bright.css"
         />
+        <link rel="stylesheet" href="./css/special-skin-effects.css">
+        <script src="./js/special-skins-data.js"></script>
+        <script src="./js/special-skins.js"></script>
         <title>QK's Blog Space</title>
         <script type="text/javascript" src="./js/plugins/mjd.js"></script>
 
@@ -38,10 +41,12 @@
                           "./css/themes/" + theme + ".css",
                       );
             }
-            if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-                setThemeAs("dark");
-            } else {
-                setThemeAs("bright");
+            if (!window.BS_SPECIAL_SKIN_ACTIVE) {
+                if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    setThemeAs("dark");
+                } else {
+                    setThemeAs("bright");
+                }
             }
         </script>
     </head>

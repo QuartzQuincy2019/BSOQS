@@ -2,3 +2,5 @@
 .vscode/
 docs/*
 ~$*
+__pycache__/
+*.pyc

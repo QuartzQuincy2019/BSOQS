@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>七见断灭智论抄 梵语文本</title>
+        <script src="../js/database.js"></script>
+        <script src="../js/plugins/mjd.js"></script>
+        <script src="../external/js/saf.js"></script>
+        <script src="../external/js/iast.js"></script>
+        <script src="../external/js/sanskrit-toggle.js"></script>
+        <script src="../blogs/blogs.js"></script>
+        <link rel="stylesheet" href="../css/general.css">
+        <link id="ThemeController" class="ExternalCSSLink"  rel="stylesheet" href="../css/themes/bright.css" />
+        <link rel="stylesheet" href="../css/special-skin-effects.css">
+        <script src="../js/special-skins-data.js"></script>
+        <script src="../js/special-skins.js"></script>
+        <link rel="stylesheet" href="../css/external.css">
+        <link rel="icon" href="../data/icon/QS.png" />
+        <script>
+            const fatherBlogId = "k112";
+        </script>
+        <!-- 自动主题选择 -->
+        <script>
+            var E_ThemeController = document.getElementById("ThemeController");
+            function setThemeAs(theme) {
+                E_ThemeController.classList.contains("ExternalCSSLink")
+                    ? E_ThemeController.setAttribute(
+                          "href",
+                          "../css/themes/" + theme + ".css",
+                      )
+                    : E_ThemeController.setAttribute(
+                          "href",
+                          "./css/themes/" + theme + ".css",
+                      );
+            }
+            if (!window.BS_SPECIAL_SKIN_ACTIVE) {
+                if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    setThemeAs("dark");
+                } else {
+                    setThemeAs("bright");
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h1 class="notice" id="ExternalNotice">This external file belongs to the blog "<span id="BlogTitle"></span>" posted on <span id="DateInfo"></span>.</h1>
+        <hr />
+        <!--
+            图例：讲解中重复某词时会复用同一类名，故颜色贯穿原文与讲解。
+            {lPred}谓语 {lPart}分词 {lAdj}形容词 {lAdv}副词 {lPro}代词
+            {Nom}体格 {Acc}业格 {Instr}具格 {Dat}为格 {Abl}从格 {Gen}属格 {Loc}依格 {Voc}呼格
+            {.m}{.f}{.n} 阴阳中 ⋅ {.sg}{.du}{.pl} 单双多
+            {.Pres}{.Impf}{.Perf}{.PPer}{.Aori}{.Futu}{.Cond}{.Impe}{.Opt}{.Prec}{.PFut} 十罗
+            {.A}{.M}{.P} 主动 / 中动 / 被动
+        -->
+        <p class='BA TI'>说明：<span><span class='lPred'>谓语</span></span> <span><span class='lPart'>分词</span></span> <span><span class='lAdj'>形容词</span></span> <span><span class='lAdv'>副词</span></span> <span><span class='lPro'>代词</span></span> <span><span class='Nom'>体格</span></span> <span><span class='Acc'>业格</span></span> <span><span class='Instr'>具格</span></span> <span><span class='Dat'>为格</span></span> <span><span class='Abl'>从格</span></span> <span><span class='Gen'>属格</span></span> <span><span class='Loc'>依格</span></span> <span><span class='Voc'>呼格</span></span> <span><span>阳性</span><span class='dwarf'>.m</span></span> <span><span>阴性</span><span class='dwarf'>.f</span></span> <span><span>中性</span><span class='dwarf'>.n</span></span> <span><span>单数</span><span class='dwarf'>.sg</span></span> <span><span>双数</span><span class='dwarf'>.du</span></span> <span><span>复数</span><span class='dwarf'>.pl</span></span> <span><span>现在时</span><span class='dwarf'>.Pres</span></span> <span><span>完成时</span><span class='dwarf'>.Perf</span></span> <span><span>不定过去</span><span class='dwarf'>.Aori</span></span> <span><span>将来时</span><span class='dwarf'>.Futu</span></span> <span><span>祈愿式</span><span class='dwarf'>.Opt</span></span> <span><span>主动</span><span class='dwarf'>.A</span></span> <span><span>中动</span><span class='dwarf'>.M</span></span> <span><span>被动</span><span class='dwarf'>.P</span></span></p>
+        <hr class="j109 separator" />
+        <h1 class="centered-text BA">Prajnaparamitopadesa to Quell Seven Calamities</h1>
+        <h1 class="centered-text BA">七见断灭智论抄</h1>
+        <h2 class="centered-text BA">梵语文本</h2>
+
+
+
+        <hr class="j109 separator" />
+        <!-- ① 归敬偈：《中论》(Mūlamadhyamakakārikā) 开篇，八不前四 -->
+        <p class='sanskrit TI'><span><span class='Acc'>anirodham</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Acc'>anutpādam</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Acc'>anucchedam</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Acc'>aśāśvatam</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span>।</p>
+        <p class='annot-sanskrit TI'>“不灭、不生、不断、不常”。汉译作“不生亦不灭，不常亦不断”——前两对的次序与梵文相反。</p>
+        <p class='annot-sanskrit TI'>否定前缀 <span class="s">a-</span>“非”，在元音前作 <span class="s">an-</span>“非”。故 <span class="s">a-</span> 加于 <span class="s">nirodha</span>“灭”、加于 <span class="s">śāśvata</span>“永恒的”；<span class="s">an-</span> 加于 <span class="s">utpāda</span>“生起”、加于 <span class="s">uccheda</span>“断灭”。</p>
+        <p class='annot-sanskrit TI'>四个名词的拆解，每支皆给义：<span class="s">nirodha</span>“灭”＝<span class="s">ni-</span>“止住” ＋ √<span class="s">rudh</span>“阻挡” ＋ -a；<span class="s">utpāda</span>“生起”＝<span class="s">ut-</span>“向上” ＋ √<span class="s">pad</span>“生起” ＋ -a；<span class="s">uccheda</span>“断灭”＝<span class="s">ud-</span>“出” ＋ √<span class="s">chid</span>“切断” ＋ -a；<span class="s">śāśvata</span>“永恒的”＝<span class="s">śaśvat</span>“恒常” ＋ -a。</p>
+        <p class='annot-sanskrit TI'>sandhi 与音变：<span class="s">ud-</span>“出”的 d 被后随辅音同化，接 p 变 t，成 <span class="s">utpāda</span>；接 ch 变 c，成 <span class="s">uccheda</span>。词根元音在派生中变级：√<span class="s">rudh</span> → rodh，√<span class="s">chid</span> → ched，√<span class="s">pad</span> → pād。</p>
+        <p class='annot-sanskrit TI'>结构：四词皆业格单数，是 <span class="s">pratītyasamutpāda</span>“缘起”的定语。该词要到下一颂才出现（<span class="s">yaḥ pratītyasamutpādaṃ deśayām āsa</span>“他宣说缘起”），故此半颂无谓语，是一串悬空的定语。</p>
+
+        <hr class="j109 separator" />
+        <!-- ② 藤原道长和歌的梵译（拉丁语插部：Quaeso domine nos plene salva tam）
+             原文作 pūrṇenduvat akhaṇḍam，连声未做；此处校正为 pūrṇenduvad -->
+        <p class='sanskrit TI'><span><span>hi</span></span> <span><span class='Gen'>mama</span><span class='dwarf'>.sg</span></span> <span><span class='Nom'>jagad</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='Nom'>idaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='lAdv'>pūrṇenduvad</span></span> <span><span class='Nom'>akhaṇḍam</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span>।</p>
+        <p class='annot-sanskrit TI'>“唯愿此世为我之世，如满月般无有亏缺。”此为藤原道长和歌的梵译，和歌原作“此世即我世，望月无缺”。</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">pūrṇendu</span>“满月”＝<span class="s">pūrṇa</span>“满” ＋ <span class="s">indu</span>“月”；再加 <span class="s">-vat</span>“如”，成 <span class="s">pūrṇenduvad</span>“如满月”，作副词。<span class="s">akhaṇḍam</span>“无缺”＝<span class="s">a-</span>“非” ＋ <span class="s">khaṇḍa</span>“碎片” ＋ -m。</p>
+        <p class='annot-sanskrit TI'>其余各词：<span class="s">jagad</span>“世间”，本为 √<span class="s">gam</span>“行”的现在分词，指流转不息者；<span class="s">idam</span>“此”；<span class="s">mama</span>“我的”，是 <span class="s">aham</span>“我”的属格；<span class="s">hi</span>“确实”，语气助词。</p>
+        <p class='annot-sanskrit TI'>sandhi：<span class="s">-vat</span> 的 -t 在浊音前转 d，故 <span class="s">pūrṇenduvad</span> ＋ <span class="s">akhaṇḍam</span>。原文作 pūrṇenduvat akhaṇḍam 未作此变，此本已校正。</p>
+
+        <hr class="j109 separator" />
+        <!-- ③ 《中论》21.2ab 成坏品 -->
+        <p class='sanskrit TI'><span><span class='lPred'>bhaviṣyati</span><span class='dwarf'>.Futu</span><span class='dwarf'>.A</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span> <span><span class='lAdv'>kathaṃ</span></span> <span><span class='lAdv'>nāma</span></span> <span><span class='Nom'>vibhavaḥ</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Acc'>saṃbhavaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='lAdv'>vinā</span></span>।</p>
+        <p class='annot-sanskrit TI'>“若无生起，云何而有坏灭？”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">vibhava</span>“坏灭”＝<span class="s">vi-</span>“离、无” ＋ <span class="s">bhava</span>“有” ＋ -a，其中 <span class="s">bhava</span> 出自 √<span class="s">bhū</span>“存在”。<span class="s">saṃbhava</span>“生起”＝<span class="s">saṃ-</span>“合、共” ＋ <span class="s">bhava</span>“有” ＋ -a。</p>
+        <p class='annot-sanskrit TI'>其余各词：<span class="s">bhaviṣyati</span>“将有”，√<span class="s">bhū</span> 的将来时三单；<span class="s">kathaṃ</span>“如何”；<span class="s">nāma</span>“名为、即”；<span class="s">vinā</span>“无、离”。</p>
+        <p class='annot-sanskrit TI'>语法：<span class="s">vinā</span>“离”支配所离之物，故 <span class="s">saṃbhavaṃ</span>“生起”用业格。<span class="s">kathaṃ</span> <span class="s">nāma</span> 连用，是“云何”的固定说法。</p>
+
+        <hr class="j109 separator" />
+        <!-- ④ 《中论》21.3cd（删 caivaṃ / hi）；拉丁语插部：A domine quaeso salva… -->
+        <p class='sanskrit TI'><span><span>na</span></span> <span><span class='Nom'>janma</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='Nom'>maraṇaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='lAdv'>tulyakālaṃ</span></span> <span><span class='lPred'>vidyate</span><span class='dwarf'>.Pres</span><span class='dwarf'>.P</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span>।</p>
+        <p class='annot-sanskrit TI'>“生与死，非同时而有。”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">janma</span>“生”＝√<span class="s">jan</span>“生” ＋ -man；<span class="s">maraṇa</span>“死”＝√<span class="s">mṛ</span>“死” ＋ -ana。二字皆为动作名词，指的是“产生”“死去”这两个过程。</p>
+        <p class='annot-sanskrit TI'>其余各词：<span class="s">tulyakālaṃ</span>“同时”＝<span class="s">tulya</span>“相等” ＋ <span class="s">kāla</span>“时” ＋ -m，整体作副词；<span class="s">vidyate</span>“存在”，√<span class="s">vid</span>“存在”的现在被动三单；<span class="s">na</span>“不”。</p>
+        <p class='annot-sanskrit TI'>校记：原偈作 na janma maraṇaṃ caivaṃ tulyakālaṃ hi vidyate，此处删 <span class="s">caivaṃ</span>“如是”与 <span class="s">hi</span>“确实”以就声律，所删为副词与语气词，句法不受影响。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑤ 《中论》21.7ab -->
+        <p class='sanskrit TI'><span><span class='Gen'>kṣayasya</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Nom'>saṃbhavo</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='lPred'>nāsti</span><span class='dwarf'>.Pres</span><span class='dwarf'>.A</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span> <span><span class='Gen'>nākṣayasya</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Nom'>saṃbhavaḥ</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span>।</p>
+        <p class='annot-sanskrit TI'>“坏灭者无生起，不坏灭者亦无生起。”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">kṣaya</span>“坏灭”＝√<span class="s">kṣi</span>“坏” ＋ -a；<span class="s">akṣaya</span>“不坏灭”＝<span class="s">a-</span>“非” ＋ <span class="s">kṣaya</span>“坏灭”；<span class="s">saṃbhava</span>“生起”＝<span class="s">saṃ-</span>“合” ＋ <span class="s">bhava</span>“有” ＋ -a。</p>
+        <p class='annot-sanskrit TI'>sandhi：na ＋ <span class="s">asti</span>“有” → <span class="s">nāsti</span>“无”；na ＋ <span class="s">akṣayasya</span>“不坏灭的” → <span class="s">nākṣayasya</span>。两处同为 a + a → ā。</p>
+        <p class='annot-sanskrit TI'>语法：属格 <span class="s">kṣayasya</span>“坏灭者的”、<span class="s">nākṣayasya</span>“不坏灭者的”，限定 <span class="s">saṃbhavo</span>“生起”。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑥ 《中论》12.4ab 苦品 -->
+        <p class='sanskrit TI'><span><span class='Nom'>svapudgalakṛtaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='Nom'>duḥkhaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span>yadi</span></span> <span><span class='Nom'>duḥkhaṃ</span><span class='dwarf'>.sg</span><span class='dwarf'>.n</span></span> <span><span class='lAdv'>punar</span></span> <span><span class='lAdv'>vinā</span></span>।</p>
+        <p class='annot-sanskrit TI'>“若苦为自、他所作，则离于作者亦无苦。”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">svapudgalakṛta</span>“自或他人所作的”＝<span class="s">sva</span>“自” ＋ <span class="s">pudgala</span>“人” ＋ <span class="s">kṛta</span>“所作”，末支 <span class="s">kṛta</span> 出于 √<span class="s">kṛ</span>“作”。<span class="s">duḥkha</span>“苦”＝<span class="s">dus-</span>“恶” ＋ <span class="s">kha</span>“空、孔”。</p>
+        <p class='annot-sanskrit TI'>其余各词：<span class="s">yadi</span>“若”；<span class="s">punar</span>“则、复”；<span class="s">vinā</span>“离”。全句是“若……则……”的推证式，<span class="s">vinā</span>“离”支配业格。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑦ 《中论》16.5ab 缚解品 -->
+        <p class='sanskrit TI'><span><span>na</span></span> <span><span class='lPred'>badhyante</span><span class='dwarf'>.Pres</span><span class='dwarf'>.P</span><span class='dwarf'>.3</span><span class='dwarf'>.pl</span></span> <span><span>na</span></span> <span><span class='lPred'>mucyanta</span><span class='dwarf'>.Pres</span><span class='dwarf'>.P</span><span class='dwarf'>.3</span><span class='dwarf'>.pl</span></span> <span><span class='Nom'>udayavyayadharmiṇaḥ</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span>।</p>
+        <p class='annot-sanskrit TI'>“以生灭为性者，不缚亦不解。”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">udaya</span>“生起”＝<span class="s">ud-</span>“上” ＋ √<span class="s">i</span>“行” ＋ -a；<span class="s">vyaya</span>“坏灭”＝<span class="s">vi-</span>“离” ＋ √<span class="s">i</span>“行” ＋ -a；<span class="s">dharmin</span>“有……性者”＝<span class="s">dharma</span>“法、性” ＋ <span class="s">-in</span>“有……的”。三者合成 <span class="s">udayavyayadharmin</span>“以生灭为性者”。</p>
+        <p class='annot-sanskrit TI'>谓语：<span class="s">badhyante</span>“被缚”，√<span class="s">bandh</span>“缚”的现在被动三复；<span class="s">mucyanta</span>“解脱”，√<span class="s">muc</span>“解”的现在被动三复。<span class="s">na</span>“不”各冠其前。</p>
+        <p class='annot-sanskrit TI'>语法：<span class="s">udayavyayadharmiṇaḥ</span>“以生灭为性者”为体格，作 <span class="s">badhyante</span>“被缚”的主语。既以生灭为性，则能缚所缚皆不可得，故说“不缚不解”。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑧ 《中论》21.10ab -->
+        <p class='sanskrit TI'><span><span class='Nom'>saṃbhavo</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Nom'>vibhavaś</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>caiva</span></span> <span><span class='Nom'>naika</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>ity</span></span> <span><span class='lPred'>upapadyate</span><span class='dwarf'>.Pres</span><span class='dwarf'>.M</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span>।</p>
+        <p class='annot-sanskrit TI'>“生起与坏灭，非一，如是乃得成立。”</p>
+        <p class='annot-sanskrit TI'>词义：<span class="s">saṃbhava</span>“生起”；<span class="s">vibhava</span>“坏灭”；<span class="s">eka</span>“一”，加 <span class="s">na</span>“不”成 <span class="s">naika</span>“非一”；<span class="s">upapadyate</span>“得成立”＝<span class="s">upa-</span>“近” ＋ √<span class="s">pad</span>“成立”的 Ā 现在三单；<span class="s">iti</span>“如是”，收束所立之语。</p>
+        <p class='annot-sanskrit TI'>sandhi：na ＋ <span class="s">eka</span> → <span class="s">naika</span>（a + e → ai）；ca ＋ <span class="s">eva</span>“正、即” → <span class="s">caiva</span>（a + e → ai）。故 <span class="s">caiva</span>“与、并且”。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑨ 《中论》21.7d（截取） -->
+        <p class='sanskrit TI'><span><span class='Nom'>vibhavo</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span class='Gen'>nākṣayasya</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>ca</span></span>।</p>
+        <p class='annot-sanskrit TI'>“不坏灭者亦有坏灭。”（自 21.7cd 截出）</p>
+        <p class='annot-sanskrit TI'>词义：<span class="s">vibhava</span>“坏灭”；<span class="s">akṣaya</span>“不坏灭”，<span class="s">nākṣayasya</span> 为其属格；<span class="s">ca</span>“与、亦”。</p>
+        <p class='annot-sanskrit TI'>sandhi：na ＋ <span class="s">akṣayasya</span> → <span class="s">nākṣayasya</span>（a + a → ā）；<span class="s">vibhavaḥ</span> → <span class="s">vibhavo</span>（-as → -o，于浊音前）。</p>
+        <p class='annot-sanskrit TI'>此句与第⑤句互为表里：彼言“不灭者无生”，此言“不灭者有灭”，合观方见其破斥之旨。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑩ 《中论》16.8ab -->
+        <p class='sanskrit TI'><span><span class='Nom'>baddho</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>na</span></span> <span><span class='lPred'>mucyate</span><span class='dwarf'>.Pres</span><span class='dwarf'>.P</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span> <span><span class='lAdv'>tāvad</span></span> <span><span class='Nom'>abaddho</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>naiva</span></span> <span><span class='lPred'>mucyate</span><span class='dwarf'>.Pres</span><span class='dwarf'>.P</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span>।</p>
+        <p class='annot-sanskrit TI'>“缚者不解，未缚者亦不解。”</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">baddha</span>“被缚的”＝√<span class="s">bandh</span>“缚”的过去被动分词；<span class="s">abaddha</span>“未缚的”＝<span class="s">a-</span>“非” ＋ <span class="s">baddha</span>“被缚的”；<span class="s">mucyate</span>“解脱”＝√<span class="s">muc</span>“解”的现在被动三单。</p>
+        <p class='annot-sanskrit TI'>其余各词：<span class="s">tāvat</span>“暂且、直到”；<span class="s">naiva</span>“亦不”＝na ＋ <span class="s">eva</span>“正”。</p>
+        <p class='annot-sanskrit TI'>sandhi：na ＋ <span class="s">eva</span> → <span class="s">naiva</span>（a + e → ai）；<span class="s">baddhaḥ</span> → <span class="s">baddho</span>、<span class="s">abaddhaḥ</span> → <span class="s">abaddho</span>（-as → -o，于浊音前）。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑪ 角色台词，非佛典；拉丁语插部：Lunae falsae dissolvere nequeunt nobis fatum
+             原文作 kevalaṃ mocayiṣyāmeham，i + a 未按连声作 -y aham；此处校正 -->
+        <p class='sanskrit TI'><span><span class='lAdv'>kevalaṃ</span></span> <span><span class='lPred'>mocayiṣyāmi</span><span class='dwarf'>.Futu</span><span class='dwarf'>.A</span><span class='dwarf'>.1</span><span class='dwarf'>.sg</span></span> <span><span class='Nom'>aham</span><span class='dwarf'>.sg</span></span>।</p>
+        <p class='annot-sanskrit TI'>“唯我将令他们解脱。”此为剧中人物台词，非佛典。</p>
+        <p class='annot-sanskrit TI'>构词：<span class="s">kevalaṃ</span>“唯”＝<span class="s">kevala</span>“唯独的” ＋ -m，作副词；<span class="s">aham</span>“我”。<span class="s">mocayiṣyāmi</span>“将令解脱”是三层叠加：√<span class="s">muc</span>“解” → 致使 <span class="s">mocaya</span>“使……解” → 将来 <span class="s">mocayiṣyāmi</span>，词尾 -iṣyāmi。</p>
+        <p class='annot-sanskrit TI'>校记：原文作 mocayiṣyāmeham，把 i 与 a 直接并写。此处应作 sandhi：i ＋ a → -y a，故正写为 <span class="s">mocayiṣyāmy</span> ＋ <span class="s">aham</span>。</p>
+
+        <hr class="j109 separator" />
+        <!-- ⑫ 和歌系统的变体句 -->
+        <p class='sanskrit TI'><span><span class='Nom'>pūrṇendur</span><span class='dwarf'>.sg</span><span class='dwarf'>.m</span></span> <span><span>iva</span></span> <span><span class='lPred'>śobhate</span><span class='dwarf'>.Pres</span><span class='dwarf'>.M</span><span class='dwarf'>.3</span><span class='dwarf'>.sg</span></span>।</p>
+        <p class='annot-sanskrit TI'>“如满月般明净。”</p>
+        <p class='annot-sanskrit TI'>词义：<span class="s">pūrṇendu</span>“满月”＝<span class="s">pūrṇa</span>“满” ＋ <span class="s">indu</span>“月”；<span class="s">iva</span>“如”；<span class="s">śobhate</span>“明净、庄严”＝√<span class="s">śubh</span>“放光”的 Ā 现在三单。</p>
+        <p class='annot-sanskrit TI'>sandhi：<span class="s">pūrṇenduḥ</span> 的 -s 在浊音前转 r，故作 <span class="s">pūrṇendur</span> iva。</p>
+
+
+        <hr class="j109 separator" />
+        <p class="BA centered-text">梵语文本 总览</p>
+        <!-- 原文照录，不作校订：pūrṇenduvat / mocayiṣyāmeham 等一律保留原样 -->
+        <p class="BA TI">anirodham anutpādam anucchedam aśāśvatam hi mama jagad idaṃ pūrṇenduvat akhaṇḍam bhaviṣyati kathaṃ nāma vibhavaḥ saṃbhavaṃ vinā na janma maraṇaṃ tulyakālaṃ vidyate kṣayasya saṃbhavo nāsti nākṣayasyāsti saṃbhavaḥ svapudgalakṛtaṃ duḥkhaṃ yadi duḥkhaṃ punar vinā na badhyante na mucyanta udayavyayadharmiṇaḥ saṃbhavo vibhavaś caiva naika ity upapadyate vibhavo nākṣayasya ca baddho na mucyate tāvad abaddho naiva mucyate na mucyate kevalaṃ mocayiṣyāmeham pūrṇendur iva śobhate</p>
+
+
+        <script src="../js/themes.js"></script>
+        <script>
+            const fatherBlog = blogs.find(blog => blog.id === fatherBlogId);
+            if (fatherBlog) {
+                document.getElementById("DateInfo").textContent = stringifyDateString(fatherBlog.date);
+                document.getElementById("BlogTitle").textContent = fatherBlog.title;
+            } else {
+                document.getElementById("ExternalNotice").style.display = "none";
+            }
+        </script>
+    </body>
+</html>

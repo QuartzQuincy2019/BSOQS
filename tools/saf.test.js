@@ -50,7 +50,7 @@ assert(unknown.includes("<span class='dwarf'>.bar</span>"));
 const explain = saf(
     '@explain\nrāmaḥ 是 {{rāma|Nom}}，**现在时**，`code`。\n\n第二段。',
 );
-assert.strictEqual((explain.match(/<p class='j109 TI'>/g) || []).length, 2);
+assert.strictEqual((explain.match(/<p class='annot-sanskrit TI'>/g) || []).length, 2);
 assert(explain.includes('<span class="Nom">rāma</span>'));
 assert(explain.includes('<strong>现在时</strong>'));
 assert(explain.includes('<code>code</code>'));
@@ -60,7 +60,7 @@ const mixed = saf(
 );
 assert.strictEqual((mixed.match(/<p /g) || []).length, 2);
 assert(mixed.includes("class='sanskrit TI'"));
-assert(mixed.includes("class='j109 TI'"));
+assert(mixed.includes("class='annot-sanskrit TI'"));
 
 const plain = saf('@plain\na < b & c');
 assert(plain.startsWith("<p class='TI'>"));

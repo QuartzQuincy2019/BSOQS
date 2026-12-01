@@ -25,11 +25,14 @@
     --border-end-color: #80e8ff;
     --notice-bg-color: #003848;
     --notice-border-color: #009bc2;
-    --latin-nominative: #adff3a;
-    --latin-accusative: #ff7449;
-    --latin-genetive: #cb8fff;
-    --latin-ablative: #8896ff;
-    --latin-dative: #39ebe8;
+    --case-nominative: #adff3a;
+    --case-accusative: #ff7449;
+    --case-genitive: #cb8fff;
+    --case-ablative: #8896ff;
+    --case-dative: #39ebe8;
+    --case-instrumental: #ffcf4d;
+    --case-locative: #ff7cae;
+    --case-vocative: #a8c7d4;
 }
 
 .cross {

@@ -197,7 +197,7 @@
      * 主函数：解析一个或多个段落。
      *
      * 默认是拉丁标注段落；以 @explain 或 @cn 开头的段落会生成
-     * <p class='j109 TI'>，并支持讲解文本的行内样式。
+     * <p class='annot-latin TI'>，并支持讲解文本的行内样式。
      * @param {string} text - 输入文本
      * @returns {string} HTML 字符串
      */
@@ -215,7 +215,7 @@
             var parsed = parseBlock(block, mode);
             mode = parsed.mode;
             if (parsed.mode === 'explain') {
-                return "<p class='j109 TI'>" + renderExplain(parsed.text) + '</p>';
+                return "<p class='annot-latin TI'>" + renderExplain(parsed.text) + '</p>';
             }
             if (parsed.mode === 'plain') {
                 return "<p class='TI'>" + renderExplain(parsed.text) + '</p>';

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="petalRed" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#d55243"/>
+      <stop offset="0.66" stop-color="#b3261e"/>
+      <stop offset="1" stop-color="#8e1c17"/>
+    </radialGradient>
+    <linearGradient id="branchInk" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5f1715"/>
+      <stop offset="0.7" stop-color="#8f2a22"/>
+      <stop offset="1" stop-color="#b54837"/>
+    </linearGradient>
+    <g id="springBlossom">
+      <g fill="url(#petalRed)" stroke="#c79a4b" stroke-width="1.1" stroke-opacity=".9">
+        <path d="M0 -2 C-10 -8 -14 -19 -8 -28 C-3 -35 5 -33 9 -25 C14 -16 9 -6 0 -2 Z"/>
+        <path d="M0 -2 C-10 -8 -14 -19 -8 -28 C-3 -35 5 -33 9 -25 C14 -16 9 -6 0 -2 Z" transform="rotate(72)"/>
+        <path d="M0 -2 C-10 -8 -14 -19 -8 -28 C-3 -35 5 -33 9 -25 C14 -16 9 -6 0 -2 Z" transform="rotate(144)"/>
+        <path d="M0 -2 C-10 -8 -14 -19 -8 -28 C-3 -35 5 -33 9 -25 C14 -16 9 -6 0 -2 Z" transform="rotate(216)"/>
+        <path d="M0 -2 C-10 -8 -14 -19 -8 -28 C-3 -35 5 -33 9 -25 C14 -16 9 -6 0 -2 Z" transform="rotate(288)"/>
+      </g>
+      <g stroke="#e0bd75" stroke-width=".9" stroke-opacity=".9">
+        <line x1="0" y1="0" x2="0" y2="-9"/>
+        <line x1="0" y1="0" x2="7" y2="-6"/>
+        <line x1="0" y1="0" x2="-7" y2="-6"/>
+        <line x1="0" y1="0" x2="6" y2="4"/>
+        <line x1="0" y1="0" x2="-6" y2="4"/>
+      </g>
+      <circle cx="0" cy="0" r="3.6" fill="#e0bd75"/>
+      <circle cx="0" cy="-9" r="1.1" fill="#f4d99b"/>
+      <circle cx="7" cy="-6" r="1.1" fill="#f4d99b"/>
+      <circle cx="-7" cy="-6" r="1.1" fill="#f4d99b"/>
+    </g>
+    <g id="springBud">
+      <path d="M0 0 C-6 -6 -8 -15 -3 -22 C2 -27 8 -22 8 -14 C8 -7 5 -2 0 0 Z"
+            fill="url(#petalRed)" stroke="#c79a4b" stroke-width=".9" stroke-opacity=".85"/>
+      <path d="M0 0 C1 -6 2 -13 5 -19" stroke="#c79a4b" stroke-opacity=".55" stroke-width=".7"/>
+    </g>
+  </defs>
+
+  <g id="springCorner" transform="rotate(180 180 180)">
+    <!-- 回纹 / double corner lattice -->
+    <g stroke="#c79a4b" stroke-opacity=".65">
+      <path d="M0 76 L0 0 L76 0" stroke-width="1.6"/>
+      <path d="M0 94 L0 16 L76 16" stroke-opacity=".28"/>
+      <path d="M26 0 L26 26 L0 26" stroke-opacity=".32"/>
+      <path d="M0 124 L0 44 L44 44" stroke-opacity=".2"/>
+      <path d="M54 0 L54 12 L66 12" stroke-opacity=".24"/>
+    </g>
+    <g stroke="#c79a4b" stroke-opacity=".22">
+      <path d="M116 0 L116 10 M0 116 L10 116"/>
+      <path d="M152 0 L152 7 M0 152 L7 152"/>
+      <path d="M196 0 L196 6 M0 196 L6 196"/>
+    </g>
+
+    <!-- ink branch: tapered silhouette plus fine contour -->
+    <path d="M-8 348 C36 304 62 265 101 225 C150 174 198 148 249 126 C294 106 326 92 368 82"
+          stroke="url(#branchInk)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M-8 348 C36 304 62 265 101 225 C150 174 198 148 249 126 C294 106 326 92 368 82"
+          stroke="#d06a51" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>
+    <g stroke="#7a211c" stroke-linecap="round">
+      <path d="M108 218 C90 188 88 160 100 136" stroke-width="3.5"/>
+      <path d="M191 166 C201 139 220 120 246 108" stroke-width="3"/>
+      <path d="M270 116 C289 129 303 149 309 174" stroke-width="2.4"/>
+      <path d="M54 287 C38 264 36 240 44 220" stroke-width="2.1"/>
+      <path d="M165 185 C158 204 158 220 165 235" stroke-width="1.8"/>
+    </g>
+    <!-- fine gold branch accents -->
+    <g stroke="#c79a4b" stroke-opacity=".5" stroke-width=".8">
+      <path d="M99 136 C111 146 124 155 139 160"/>
+      <path d="M247 108 C255 122 260 138 260 153"/>
+      <path d="M44 220 C56 215 68 215 80 219"/>
+      <path d="M165 235 C177 240 188 242 200 241"/>
+    </g>
+
+    <!-- blossoms and buds -->
+    <use href="#springBlossom" transform="translate(101 136) scale(1.2)"/>
+    <use href="#springBlossom" transform="translate(190 158) scale(.92)"/>
+    <use href="#springBlossom" transform="translate(260 108) scale(.76)"/>
+    <use href="#springBlossom" transform="translate(69 260) scale(.62)"/>
+    <use href="#springBlossom" transform="translate(309 174) scale(.5)"/>
+    <use href="#springBud" transform="translate(139 160) scale(.85)"/>
+    <use href="#springBud" transform="translate(211 111) scale(.7)"/>
+    <use href="#springBud" transform="translate(44 220) scale(.6)"/>
+    <use href="#springBud" transform="translate(236 171) scale(.55)"/>
+
+    <!-- fallen petals / gold speckles -->
+    <g fill="#b3261e" fill-opacity=".55">
+      <ellipse cx="84" cy="306" rx="4.2" ry="2.4" transform="rotate(-24 84 306)"/>
+      <ellipse cx="146" cy="282" rx="3.2" ry="1.8" transform="rotate(33 146 282)"/>
+      <ellipse cx="292" cy="230" rx="2.6" ry="1.4" transform="rotate(-41 292 230)"/>
+    </g>
+    <g fill="#c79a4b" fill-opacity=".48">
+      <circle cx="122" cy="206" r="1.6"/>
+      <circle cx="176" cy="132" r="1.2"/>
+      <circle cx="230" cy="98" r="1"/>
+      <circle cx="54" cy="238" r="1.3"/>
+      <circle cx="318" cy="202" r="1"/>
+    </g>
+
+    <!-- small seal, abstract 春-like lattice -->
+    <g transform="translate(282 294) rotate(-5)">
+      <rect x="0" y="0" width="36" height="36" rx="1" fill="#b3261e" fill-opacity=".08" stroke="#c79a4b" stroke-opacity=".6"/>
+      <g transform="translate(18 18) scale(0.113709 -0.113709) translate(-132.050 -91.130)">
+        <path d="M94 103Q75 99 67.5 97.5Q60 96 51.0 102.0Q42 108 55 108Q68 108 98 113Q103 124 105 134Q97 133 90.5 131.5Q84 130 77.0 135.5Q70 141 80.0 141.5Q90 142 106 145Q108 152 109 163Q103 162 96 162Q89 162 82.0 165.5Q75 169 86.0 170.0Q97 171 110 174Q111 192 108.5 199.5Q106 207 113.0 205.0Q120 203 125.5 200.0Q131 197 128.5 193.0Q126 189 125 177Q149 183 160.5 185.5Q172 188 179.0 182.0Q186 176 171.5 173.5Q157 171 124 165L121 146Q142 150 151.5 153.0Q161 156 168.5 150.5Q176 145 163.0 143.0Q150 141 119 136Q116 123 113 115Q132 118 145.5 121.0Q159 124 170.5 126.5Q182 129 191.0 121.5Q200 114 184.5 113.5Q169 113 140 109Q155 98 175.5 83.5Q196 69 208.0 62.0Q220 55 237.5 49.5Q255 44 238.0 41.5Q221 39 209.5 39.5Q198 40 190.0 50.0Q182 60 169.0 73.5Q156 87 133 108L109 104Q103 89 89 71H90Q96 71 100.5 70.5Q105 70 121.5 73.0Q138 76 143.0 79.0Q148 82 155.0 78.5Q162 75 167.5 70.0Q173 65 169.0 58.5Q165 52 165 37Q165 23 166.0 13.0Q167 3 165.5 -5.0Q164 -13 159.5 -20.0Q155 -27 152.0 -18.5Q149 -10 148.0 -7.0Q147 -4 145.5 -0.5Q144 3 132.5 2.5Q121 2 102 -1Q100 -14 96.5 -14.5Q93 -15 91.5 -7.0Q90 1 90.5 11.5Q91 22 91.5 38.0Q92 54 90 63Q87 66 87 68Q85 67 84 65Q57 35 34.0 27.0Q11 19 20.5 25.0Q30 31 46.5 44.5Q63 58 73.0 70.0Q83 82 94 103ZM102 7Q115 9 126.5 12.0Q138 15 141.5 13.0Q145 11 147.5 9.0Q150 7 151.0 14.0Q152 21 151.5 43.0Q151 65 146.5 66.5Q142 68 133.5 67.5Q125 67 103 63V40Q117 42 124.5 44.5Q132 47 137.5 42.0Q143 37 127.0 34.0Q111 31 103 34Q102 20 102 7Z" fill="#c79a4b" fill-opacity=".88"/>
+      </g>
+    </g>
+  </g>
+</svg>

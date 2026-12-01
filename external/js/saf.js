@@ -199,7 +199,7 @@
                 var parsed = parseBlock(block, mode);
                 mode = parsed.mode;
                 if (parsed.mode === 'explain') {
-                    return "<p class='j109 TI'>" + renderExplain(parsed.text) + '</p>';
+                    return "<p class='annot-sanskrit TI'>" + renderExplain(parsed.text) + '</p>';
                 }
                 if (parsed.mode === 'plain') {
                     return "<p class='TI'>" + renderExplain(parsed.text) + '</p>';
