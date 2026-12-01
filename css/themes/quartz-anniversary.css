@@ -144,12 +144,6 @@ html[data-skin="quartz-anniversary"] #Clock {
     color: var(--quartz-cream);
 }
 
-html[data-skin="quartz-anniversary"] h1:not(.CardHeadTitle),
-html[data-skin="quartz-anniversary"] h2:not(.CardHeadTitle) {
-    font-family: "Junicode", "Tinos", serif;
-    letter-spacing: 0.02em;
-}
-
 html[data-skin="quartz-anniversary"] h1.CardHeadTitle::before,
 html[data-skin="quartz-anniversary"] h1.CardHeadTitle::after {
     font-family: "Nerd Font";
